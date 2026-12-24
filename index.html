@@ -17,18 +17,23 @@
   #knob{position:absolute;left:34px;top:34px;width:48px;height:48px;border-radius:50%;background:#fff;border:2px solid #5556;box-shadow:0 2px 8px #0003}
   #jump{position:fixed;right:24px;bottom:32px;width:76px;height:76px;border:0;border-radius:50%;background:#ffb52e;color:#34220b;font-weight:900;font-size:14px;box-shadow:0 4px 0 #bd7410}
   #note{position:fixed;left:50%;bottom:8px;transform:translateX(-50%);font-size:10px;color:#fff;text-shadow:0 1px 3px #333;white-space:nowrap}
+  #money{position:fixed;right:12px;top:12px;background:#fffde8e8;color:#3b2b12;padding:8px 12px;border-radius:12px;font-weight:900;font-size:15px}
+  #shopbtn{position:fixed;right:18px;bottom:125px;padding:12px 14px;border:0;border-radius:14px;background:#ffe08a;color:#49320c;font-weight:900;display:none;box-shadow:0 3px 0 #bd913c}#talkbtn{position:fixed;right:18px;bottom:198px;padding:12px 16px;border:0;border-radius:14px;background:#8ed8ff;color:#12334a;font-weight:900;display:none;box-shadow:0 3px 0 #397e9e}#dialog{position:fixed;left:50%;bottom:155px;transform:translateX(-50%);width:min(82vw,360px);background:#fffdf0;color:#2d261b;padding:13px 15px;border:3px solid #9a7045;border-radius:14px;font-weight:700;font-size:14px;display:none;box-shadow:0 4px 12px #0004;z-index:5}
 </style>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script>
 </head>
 <body>
 <canvas id="game"></canvas>
 <div id="hud">ADANA BAYRAMCAN</div>
-<div id="help">İlk prototip<br>Sol taraftan hareket et.<br>Turuncu düğme: zıpla.</div>
+<div id="money">PARA: 0 TL</div>
+<button id="shopbtn">MARKET: SU AL – 30 TL</button>
+<button id="talkbtn">KONUŞ</button><div id="dialog"></div>
+<div id="help">Mahallede dolaş.<br>ARABA: yakında bin / in.<br>Market: su al, para harca.<br>Mahalleli: yaklaş ve KONUŞ.<br>Sağ tarafı sürükle: kamerayı döndür.</div>
 <div id="joy"><div id="knob"></div></div>
 <button id="jump">ZIPLA</button>
 <button id="carbtn" style="position:fixed;right:112px;bottom:42px;width:82px;height:58px;border:0;border-radius:16px;background:#37c879;color:#07351d;font-weight:900;box-shadow:0 4px 0 #16864b">ARABA</button>
 <div id="mission" style="position:fixed;left:50%;top:48px;transform:translateX(-50%);background:#fffde8e8;color:#382b16;padding:8px 13px;border-radius:12px;font-weight:800;font-size:13px;text-align:center">GÖREV: Marketin önüne git</div>
-<div id="note">Sol joystick: hareket • ARABA: bin/in • ZIPLA: zıpla</div>
+<div id="note">Sol joystick: yürü / sür • Sağ taraf: kamera • ARABA: bin/in • KONUŞ: mahalleliyle sohbet • Market: alışveriş</div>
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 <script>
 (() => {
@@ -39,18 +44,26 @@
  renderer.shadowMap.enabled=true;
  renderer.shadowMap.type=THREE.PCFSoftShadowMap;
  const scene=new THREE.Scene(); scene.background=new THREE.Color(0x91d5f0);
- scene.fog=new THREE.Fog(0x91d5f0,35,95);
+ scene.fog=new THREE.Fog(0x91d5f0,55,155);
  const camera=new THREE.PerspectiveCamera(62,innerWidth/innerHeight,.1,150);
  const hemi=new THREE.HemisphereLight(0xffffff,0x9a855f,2.1);scene.add(hemi);
  const sun=new THREE.DirectionalLight(0xffffff,2.2);sun.position.set(-15,25,12);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);scene.add(sun);
  const mat=(c)=>new THREE.MeshStandardMaterial({color:c,roughness:.9});
- const ground=new THREE.Mesh(new THREE.PlaneGeometry(120,120),mat(0x91b96d));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
+ const ground=new THREE.Mesh(new THREE.PlaneGeometry(180,180),mat(0x91b96d));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
  function box(x,y,z,sx,sy,sz,color){const m=new THREE.Mesh(new THREE.BoxGeometry(sx,sy,sz),mat(color));m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;scene.add(m);return m;}
  // Roads and sidewalks
  box(0,.035,0,12,.07,100,0x55585b);box(0,.08,0,3,.02,100,0x686b6d);
  for(let z=-46;z<50;z+=8) box(0,.095,z,0.18,.025,3.2,0xf5e7a0);
  box(-7,.12,0,2,.24,100,0xc9bda0);box(7,.12,0,2,.24,100,0xc9bda0);
- // Buildings in a compact neighborhood
+ // New cross streets make the neighborhood wider
+ for(const z of [-42,-14,14,42]){
+   box(0,.035,z,100,.07,10,0x55585b);
+   box(0,.08,z,100,.02,2.5,0x686b6d);
+   box(0,.12,z-6,100,.24,1.5,0xc9bda0);
+   box(0,.12,z+6,100,.24,1.5,0xc9bda0);
+   for(let x=-46;x<50;x+=8) box(x,.095,z,.18,.025,3.2,0xf5e7a0);
+ }
+ // Buildings in the original compact neighborhood
  const colors=[0xe7b47d,0xf0d18a,0xd98f79,0xb7c9a4,0xd6c4e8,0xe4dfd0];
  for(let z=-42;z<=42;z+=14){
    for(const side of [-1,1]){
@@ -68,6 +81,37 @@
  // trees
  function tree(x,z){const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.18,.25,1.5,7),mat(0x80502e));trunk.position.set(x,.75,z);trunk.castShadow=true;scene.add(trunk);const crown=new THREE.Mesh(new THREE.IcosahedronGeometry(1.05,1),mat(0x3d914c));crown.position.set(x,2,z);crown.castShadow=true;scene.add(crown);}
  for(let z=-40;z<=40;z+=10){tree(-8.5,z);tree(8.5,z+4);}
+ // Expanded neighborhood blocks: extra homes on both sides
+ for(const side of [-1,1]){
+   for(const xOffset of [25,39]){
+     for(const z of [-35,-7,21,49]){
+       const x=side*xOffset, h=5.2+((Math.abs(z)+xOffset)%3)*.65;
+       box(x,h/2,z,8,h,9,colors[(Math.abs(z/7)+xOffset)%colors.length]);
+       box(x,h+.3,z,8.5,.6,9.5,0x985444);
+       for(const yy of [1.8,3.8]){
+         box(x-2,yy,z+4.56,1,1.15,.08,0x78bfe0);
+         box(x+2,yy,z+4.56,1,1.15,.08,0x78bfe0);
+       }
+       box(x,h*.5,z-4.58,1.2,2.3,.12,0x65452f);
+     }
+   }
+ }
+ // Small neighborhood park with grass, path, benches and lamps
+ const park=new THREE.Group();scene.add(park);park.position.set(27,0,0);
+ const parkGrass=new THREE.Mesh(new THREE.BoxGeometry(17,.12,18),mat(0x72ad59));parkGrass.position.y=.08;park.add(parkGrass);
+ const parkPath=new THREE.Mesh(new THREE.BoxGeometry(2,.14,18),mat(0xd7c69b));parkPath.position.set(0,.16,0);park.add(parkPath);
+ function parkBench(x,z){
+   const seat=new THREE.Mesh(new THREE.BoxGeometry(2,.16,.55),mat(0x8a552f));seat.position.set(x,.75,z);park.add(seat);
+   const back=new THREE.Mesh(new THREE.BoxGeometry(2,.65,.14),mat(0x8a552f));back.position.set(x,1.08,z-.22);park.add(back);
+   for(const dx of [-.72,.72]){const leg=new THREE.Mesh(new THREE.BoxGeometry(.12,.7,.12),mat(0x444444));leg.position.set(x+dx,.38,z);park.add(leg);}
+ }
+ parkBench(-4,-4);parkBench(4,4);
+ function lamp(x,z){
+   const pole=new THREE.Mesh(new THREE.CylinderGeometry(.07,.1,3.8,8),mat(0x45484b));pole.position.set(x,1.9,z);park.add(pole);
+   const head=new THREE.Mesh(new THREE.SphereGeometry(.25,8,8),mat(0xffe6a0));head.position.set(x,3.9,z);park.add(head);
+ }
+ lamp(-7,-7);lamp(7,-7);lamp(-7,7);lamp(7,7);
+ for(const [x,z] of [[-6,-6],[6,-6],[-6,6],[6,6]]){const t=new THREE.Mesh(new THREE.IcosahedronGeometry(1.15,1),mat(0x3d914c));t.position.set(x,1.5,z);park.add(t);}
  // Player: youthful cartoon Bayramcan, black shirt, blue jeans, sneakers
  const player=new THREE.Group();scene.add(player);
  const skin=mat(0xd99b70),black=mat(0x17191d),blue=mat(0x285b9b),shoe=mat(0xf1eee7),hair=mat(0x201812);
@@ -90,7 +134,7 @@
  const car=new THREE.Group();scene.add(car);car.position.set(-4,0,-8);
  const body=new THREE.Mesh(new THREE.BoxGeometry(2.7,.75,4.4),mat(0xd94a3d));body.position.y=.75;body.castShadow=true;car.add(body);
  const cabin=new THREE.Mesh(new THREE.BoxGeometry(2.05,.85,2.1),mat(0x9bd4e8));cabin.position.set(0,1.48,-.2);cabin.castShadow=true;car.add(cabin);
- for(const x of [-1.15,1.15])for(const z of [-1.4,1.4]){const w=new THREE.Mesh(new THREE.CylinderGeometry(.38,.38,.22,12),mat(0x222222));w.rotation.z=Math.PI/2;w.position.set(x,.4,z);car.add(w);}
+ const wheels=[];for(const x of [-1.15,1.15])for(const z of [-1.4,1.4]){const w=new THREE.Mesh(new THREE.CylinderGeometry(.38,.38,.22,12),mat(0x222222));w.rotation.z=Math.PI/2;w.position.set(x,.4,z);car.add(w);wheels.push(w);}
  // camera and movement
  const joy=document.getElementById('joy'),knob=document.getElementById('knob'),jump=document.getElementById('jump');
  let input={x:0,y:0},drag=false,jumping=false,vy=0;
@@ -108,12 +152,17 @@
    const body=new THREE.Mesh(new THREE.BoxGeometry(.62,1,.38),mat(shirt));body.position.y=1.15;g.add(body);
    const h=new THREE.Mesh(new THREE.SphereGeometry(.27,12,10),skin);h.position.y=1.9;g.add(h);
    const pants=new THREE.Mesh(new THREE.BoxGeometry(.5,.65,.34),blue);pants.position.y=.48;g.add(pants);
-   people.push({g,originX:x,originZ:z,phase:Math.random()*6});
+   people.push({g,originX:x,originZ:z,phase:Math.random()*6,lines:["Selam! Mahalleye hoş geldin.","Marketin önünden geçersen güzel şeyler bulursun.","Adana sıcağında bol bol su iç!"],talks:0});
  }
  makePerson(-2.5,-15,0x4d82c4);makePerson(2.6,4,0xd36b43);makePerson(-2.2,23,0x548c57);
+ const talkBtn=document.getElementById('talkbtn'),dialog=document.getElementById('dialog');
+ let nearbyPerson=null,dialogTimer=0;
+ talkBtn.addEventListener('pointerdown',e=>{e.preventDefault();if(!nearbyPerson)return;const line=nearbyPerson.lines[nearbyPerson.talks%nearbyPerson.lines.length];nearbyPerson.talks++;dialog.textContent='Mahalleli: '+line;dialog.style.display='block';dialogTimer=5;});
  const carBtn=document.getElementById('carbtn');
  const mission=document.getElementById('mission');
  let driving=false, missionDone=false;
+ let money=0;const moneyEl=document.getElementById('money');const shopBtn=document.getElementById('shopbtn');
+ function addMoney(amount){money+=amount;moneyEl.textContent=`PARA: ${money} TL`;}
  carBtn.addEventListener('pointerdown',e=>{
    e.preventDefault();
    const distance=Math.hypot(player.position.x-car.position.x,player.position.z-car.position.z);
@@ -126,6 +175,12 @@
      mission.textContent='Arabaya yaklaşınca ARABA düğmesine bas';
    }
  });
+ let cameraYaw=0, cameraPointer=null, lastPointerX=0;
+ addEventListener('pointerdown',e=>{if(e.clientX>innerWidth*.42 && !['BUTTON'].includes(e.target.tagName) && e.target.id!=='joy'){cameraPointer=e.pointerId;lastPointerX=e.clientX;}});
+ addEventListener('pointermove',e=>{if(cameraPointer===e.pointerId){const dx=e.clientX-lastPointerX;cameraYaw-=dx*.008;lastPointerX=e.clientX;}});
+ addEventListener('pointerup',e=>{if(cameraPointer===e.pointerId)cameraPointer=null;});
+ addEventListener('pointercancel',e=>{if(cameraPointer===e.pointerId)cameraPointer=null;});
+ shopBtn.addEventListener('pointerdown',e=>{e.preventDefault();if(money>=30){addMoney(-30);mission.textContent='SU ALDIN! -30 TL';}else{mission.textContent='YETERLİ PARAN YOK! 30 TL GEREKİYOR';}});
  const clock=new THREE.Clock();
  function animate(){
    requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);
@@ -135,14 +190,17 @@
    const moving=Math.hypot(ix,iz)>.08;
    const mover=driving?car:player;
    if(moving){const l=Math.hypot(ix,iz);ix/=l;iz/=l;mover.position.x+=ix*(driving?9:6)*dt;mover.position.z+=iz*(driving?9:6)*dt;mover.rotation.y=Math.atan2(ix,iz);}
-   mover.position.x=THREE.MathUtils.clamp(mover.position.x,-5.1,5.1);
-   mover.position.z=THREE.MathUtils.clamp(mover.position.z,-48,48);
+   mover.position.x=THREE.MathUtils.clamp(mover.position.x,-48,48);
+   mover.position.z=THREE.MathUtils.clamp(mover.position.z,-68,68);
    if(!driving && (jumping||player.position.y>.001)){vy-=16*dt;player.position.y+=vy*dt;if(player.position.y<=0){player.position.y=0;vy=0;jumping=false;}}
    people.forEach((p,i)=>{p.g.position.x=p.originX+Math.sin(clock.elapsedTime*.55+p.phase)*.75;p.g.position.z=p.originZ+Math.cos(clock.elapsedTime*.4+p.phase)*.8;});
+   nearbyPerson=null;let nearest=Infinity;if(!driving){people.forEach(p=>{const d=Math.hypot(player.position.x-p.g.position.x,player.position.z-p.g.position.z);if(d<nearest){nearest=d;nearbyPerson=p;}});}if(nearest<4){talkBtn.style.display='block';}else{talkBtn.style.display='none';}if(dialogTimer>0){dialogTimer-=dt;if(dialogTimer<=0)dialog.style.display='none';}
    const distToMarket=Math.hypot(mover.position.x-market.position.x,mover.position.z-market.position.z);
-   if(distToMarket<5 && !missionDone){missionDone=true;mission.textContent='GÖREV TAMAMLANDI! +100 TL';}
+   if(distToMarket<5 && !missionDone){missionDone=true;addMoney(100);mission.textContent='GÖREV TAMAMLANDI! +100 TL KAZANDIN';}
+   shopBtn.style.display=distToMarket<7?'block':'none';
+   if(driving && moving){wheels.forEach(w=>w.rotation.x+=dt*9);}
    const target=new THREE.Vector3(mover.position.x,2.1,mover.position.z);
-   const desired=new THREE.Vector3(mover.position.x,6.2,mover.position.z+9.5);
+   const desired=new THREE.Vector3(mover.position.x+Math.sin(cameraYaw)*12,8.2,mover.position.z+Math.cos(cameraYaw)*12);
    camera.position.lerp(desired,1-Math.pow(.001,dt));camera.lookAt(target);
    renderer.render(scene,camera);
  }
