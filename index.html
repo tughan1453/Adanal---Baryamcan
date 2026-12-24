@@ -25,17 +25,33 @@
   #talkbtn{bottom:190px;z-index:7} #shopbtn{bottom:112px;z-index:7}
   #joy{z-index:6} #jump{z-index:6} #carbtn{z-index:6}
   @media (orientation:landscape){#mission{max-width:38vw!important} #help{top:54px;left:12px;right:auto} #dialog{bottom:90px}}
+  #startMenu{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(ellipse at center,#42576a 0%,#17232f 58%,#090f17 100%);color:#fff;text-align:center}
+  #startMenu:before,#startMenu:after{content:"";position:absolute;top:48%;width:34vw;height:9px;background:linear-gradient(90deg,#8b9aa5,#e5edf2,#596875);box-shadow:0 0 18px #c9e6ff88}
+  #startMenu:before{left:-5vw;transform:rotate(18deg);transform-origin:right center}#startMenu:after{right:-5vw;transform:rotate(-18deg);transform-origin:left center}
+  .menuTitle{position:absolute;top:10%;left:0;right:0;font-size:clamp(30px,6vw,64px);font-weight:1000;letter-spacing:2px;text-shadow:0 5px 0 #8e2d1c,0 9px 20px #000;z-index:2}
+  .menuTitle span{color:#ffc34e}.maskGuy{position:absolute;top:32%;width:clamp(76px,15vw,150px);height:clamp(120px,29vh,230px);border-radius:48% 48% 20% 20%;background:linear-gradient(145deg,#273442,#101820);box-shadow:0 12px 24px #0008;z-index:2}
+  .maskGuy:before{content:"";position:absolute;top:12%;left:16%;width:68%;height:42%;border-radius:45% 45% 35% 35%;background:var(--mask);box-shadow:inset 0 -10px 0 #0004}
+  .maskGuy:after{content:"••";position:absolute;top:24%;left:0;right:0;color:#fff;font-size:clamp(24px,5vw,42px);letter-spacing:8px;text-shadow:0 2px 3px #000}
+  #redGuy{left:8%;--mask:linear-gradient(#b91f2d,#71101c)}#greenGuy{right:8%;--mask:linear-gradient(#28a85e,#126b3a)}
+  #menuCar{position:absolute;bottom:16%;font-size:clamp(42px,9vw,84px);filter:drop-shadow(0 8px 8px #0009);z-index:2}
+  #startBtn{position:absolute;bottom:5%;z-index:4;border:0;border-radius:18px;padding:14px 48px;background:linear-gradient(#ffd76b,#e18b24);color:#2b1906;font-size:clamp(20px,4vw,30px);font-weight:1000;box-shadow:0 6px 0 #8b4d12}
+  body:not(.playing) #hud,body:not(.playing) #money,body:not(.playing) #help,body:not(.playing) #joy,body:not(.playing) #jump,body:not(.playing) #note,body:not(.playing) #shopbtn,body:not(.playing) #talkbtn,body:not(.playing) #kebabBuy,body:not(.playing) #carbtn,body:not(.playing) #mission{display:none!important}
+  #shopPanel{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:18;display:none;width:min(88vw,420px);padding:16px;background:#fff7df;color:#302315;border:4px solid #8a5730;border-radius:18px;box-shadow:0 10px 30px #0008}
+  #shopPanel h2{margin:0 0 10px;text-align:center}#shopItems{display:grid;grid-template-columns:1fr 1fr;gap:8px}#shopItems button,#closeShop{border:0;border-radius:12px;padding:12px 8px;font-weight:900;background:#f0c36d;color:#38230b}#closeShop{display:block;width:100%;margin-top:10px;background:#a94b37;color:white}
   #rotateNotice{display:none;position:fixed;inset:0;background:#17212bee;color:white;z-index:20;align-items:center;justify-content:center;text-align:center;padding:28px;font-weight:800;font-size:20px}
   @media (orientation:portrait){#rotateNotice{display:flex}}
 </style>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script>
 </head>
 <body>
-<canvas id="game"></canvas><div id="rotateNotice">Adana Bayramcan yatay oynanır.<br>Telefonunu yana çevir! ↻</div>
+<canvas id="game"></canvas>
+<div id="startMenu"><div class="menuTitle">ADANALI <span>BAYRAMCAN</span></div><div id="redGuy" class="maskGuy"></div><div id="greenGuy" class="maskGuy"></div><div id="menuCar">🚓</div><button id="startBtn">BAŞLA</button></div>
+<div id="shopPanel"><h2>MAHALLE MARKETİ</h2><div id="shopItems"><button data-item="Ekmek" data-price="20">EKMEK · 20 TL</button><button data-item="Su" data-price="10">SU · 10 TL</button><button data-item="Kola" data-price="30">KOLA · 30 TL</button><button data-item="Çekirdek" data-price="20">ÇEKİRDEK · 20 TL</button></div><button id="closeShop">KAPAT</button></div>
+<div id="rotateNotice">Adana Bayramcan yatay oynanır.<br>Telefonunu yana çevir! ↻</div>
 <div id="hud">ADANA BAYRAMCAN</div>
 <div id="money">PARA: 0 TL</div>
 <button id="shopbtn">MARKET: SU AL – 30 TL</button>
-<button id="talkbtn">KONUŞ</button><div id="dialog"></div>
+<button id="talkbtn">KONUŞ</button><button id="kebabBuy" style="position:fixed;right:18px;bottom:270px;padding:12px 14px;border:0;border-radius:14px;background:#f2a35b;color:#3a1b08;font-weight:900;display:none;z-index:7">KEBAP AL · 120 TL</button><div id="dialog"></div>
 <div id="help">5 görevi istediğin sırayla yap, para kazan.<br>ARABA: yakında bin / in.<br>Mahalleli: yaklaş ve KONUŞ.<br>Sağ tarafı sürükle: kamera.</div>
 <div id="joy"><div id="knob"></div></div>
 <button id="jump">ZIPLA</button>
@@ -114,7 +130,7 @@
  for(let z=-40;z<=40;z+=10){tree(-8.5,z);tree(8.5,z+4);}
  // Keep the neighborhood open: four homes only, with clear space around shops.
  // Small neighborhood park with grass, path, benches and lamps
- const park=new THREE.Group();scene.add(park);park.position.set(30,0,7);
+ const park=new THREE.Group();scene.add(park);park.position.set(31,0,3);
  const parkGrass=new THREE.Mesh(new THREE.BoxGeometry(17,.12,18),mat(0x72ad59));parkGrass.position.y=.08;park.add(parkGrass);
  const parkPath=new THREE.Mesh(new THREE.BoxGeometry(2,.14,18),mat(0xd7c69b));parkPath.position.set(0,.16,0);park.add(parkPath);
  function parkBench(x,z){
@@ -156,16 +172,26 @@
  const marketTrim=new THREE.Mesh(new THREE.BoxGeometry(5.45,.18,.18),mat(0x8d5838));marketTrim.position.set(0,2.85,2.13);market.add(marketTrim);
  makeSign(market,'MARKET','#b83227','#fff5cf',4.05,2.23);
  addSolid(11.5,8,5.2,4.2,.75);
- // Adana kebab shop in a separate open lot, away from roads and houses
+ // Adana kebab shop: open doorway and walkable interior
  const kebabShop=new THREE.Group();scene.add(kebabShop);kebabShop.position.set(-11.5,0,8);
- const kebabBuilding=new THREE.Mesh(new THREE.BoxGeometry(5.8,3.6,4.8),mat(0xe9c28f));kebabBuilding.position.y=1.8;kebabBuilding.castShadow=true;kebabShop.add(kebabBuilding);
- const kebabAwning=new THREE.Mesh(new THREE.BoxGeometry(6.05,.58,4.95),mat(0x9d3027));kebabAwning.position.set(0,3.5,0);kebabShop.add(kebabAwning);
- const kebabDoor=new THREE.Mesh(new THREE.BoxGeometry(1,2,.12),mat(0x68452f));kebabDoor.position.set(0,1,2.46);kebabShop.add(kebabDoor);
+ const kebabWall=mat(0xe9c28f),kebabRoof=mat(0x9d3027);
+ // side and rear walls leave the front doorway open
+ const sideL=new THREE.Mesh(new THREE.BoxGeometry(.22,3.6,4.8),kebabWall);sideL.position.set(-2.8,1.8,0);kebabShop.add(sideL);
+ const sideR=sideL.clone();sideR.position.x=2.8;kebabShop.add(sideR);
+ const backWall=new THREE.Mesh(new THREE.BoxGeometry(5.8,3.6,.22),kebabWall);backWall.position.set(0,1.8,-2.3);kebabShop.add(backWall);
+ const frontL=new THREE.Mesh(new THREE.BoxGeometry(2.0,3.6,.22),kebabWall);frontL.position.set(-1.9,1.8,2.3);kebabShop.add(frontL);
+ const frontR=frontL.clone();frontR.position.x=1.9;kebabShop.add(frontR);
+ const lintel=new THREE.Mesh(new THREE.BoxGeometry(1.8,.55,.22),kebabWall);lintel.position.set(0,3.32,2.3);kebabShop.add(lintel);
+ const kebabAwning=new THREE.Mesh(new THREE.BoxGeometry(6.05,.58,4.95),kebabRoof);kebabAwning.position.set(0,3.72,0);kebabShop.add(kebabAwning);
+ const kebabFloor=new THREE.Mesh(new THREE.BoxGeometry(5.55,.12,4.55),mat(0xbca58a));kebabFloor.position.set(0,.02,0);kebabShop.add(kebabFloor);
+ const counter=new THREE.Mesh(new THREE.BoxGeometry(3.5,1.05,.75),mat(0x815033));counter.position.set(0,.58,-.65);kebabShop.add(counter);
+ const counterTop=new THREE.Mesh(new THREE.BoxGeometry(3.7,.12,.85),mat(0xe4d2b0));counterTop.position.set(0,1.16,-.65);kebabShop.add(counterTop);
  const kebabTrim=new THREE.Mesh(new THREE.BoxGeometry(6,.18,.18),mat(0x855037));kebabTrim.position.set(0,2.9,2.42);kebabShop.add(kebabTrim);
- makeSign(kebabShop,'ADANA KEBAP','#a52c22','#fff0c9',4.12,2.5);
- // Decorative shop windows
- for(const x of [-1.8,1.8]){const win=new THREE.Mesh(new THREE.BoxGeometry(1.15,1.25,.1),mat(0x83c8df));win.position.set(x,2.05,2.46);kebabShop.add(win);}
- addSolid(-11.5,8,5.8,4.8,.8);
+ makeSign(kebabShop,'ADANA KEBAP','#a52c22','#fff0c9',4.22,2.5);
+ for(const x of [-2.8,2.8]){const post=new THREE.Mesh(new THREE.BoxGeometry(.18,3.7,.18),mat(0x805037));post.position.set(x,1.85,2.35);kebabShop.add(post);}
+ // collision only on walls; the entrance and interior stay open
+ addSolid(-14.3,8,.3,4.8,.1);addSolid(-8.7,8,.3,4.8,.1);addSolid(-11.5,5.55,5.8,.3,.1);
+ addSolid(-13.5,10.3,2.0,.3,.1);addSolid(-9.5,10.3,2.0,.3,.1);
  // parked cartoon car
  const car=new THREE.Group();scene.add(car);car.position.set(-4,0,-8);
  const body=new THREE.Mesh(new THREE.BoxGeometry(2.7,.75,4.4),mat(0xd94a3d));body.position.y=.75;body.castShadow=true;car.add(body);
@@ -191,9 +217,10 @@
    people.push({g,originX:x,originZ:z,phase:Math.random()*6,lines:["Selam! Mahalleye hoş geldin.","Marketin önünden geçersen güzel şeyler bulursun.","Adana sıcağında bol bol su iç!"],talks:0});
  }
  makePerson(-2.5,-15,0x4d82c4);makePerson(2.6,4,0xd36b43);makePerson(-2.2,23,0x548c57);
- const kebabSeller={g:new THREE.Group(),originX:-7.5,originZ:8,phase:0,lines:['Buyur evlat, Adana’nın kebapçısıyız. Kebaplar adamın enerjisini yerine getirir!'],talks:0};scene.add(kebabSeller.g);kebabSeller.g.position.set(kebabSeller.originX,0,kebabSeller.originZ);
+ const kebabSeller={g:new THREE.Group(),originX:-11.5,originZ:8.7,phase:0,lines:['Buyur evlat, Adana’nın kebapçısıyız. Kebaplar adamın enerjisini yerine getirir!'],talks:0};scene.add(kebabSeller.g);kebabSeller.g.position.set(kebabSeller.originX,0,kebabSeller.originZ);
  const sellerBody=new THREE.Mesh(new THREE.CapsuleGeometry(.32,.58,5,10),mat(0x8b3d2c));sellerBody.position.y=1.2;kebabSeller.g.add(sellerBody);const sellerHead=new THREE.Mesh(new THREE.SphereGeometry(.3,16,12),skin);sellerHead.position.y=2;kebabSeller.g.add(sellerHead);const sellerHair=new THREE.Mesh(new THREE.SphereGeometry(.305,16,8,0,Math.PI*2,0,Math.PI*.48),hair);sellerHair.position.y=2.12;kebabSeller.g.add(sellerHair);people.push(kebabSeller);
  const talkBtn=document.getElementById('talkbtn'),dialog=document.getElementById('dialog');
+ const kebabBuy=document.getElementById('kebabBuy');
  let nearbyPerson=null,dialogTimer=0;
  talkBtn.addEventListener('pointerdown',e=>{e.preventDefault();if(!nearbyPerson)return;const line=nearbyPerson.lines[nearbyPerson.talks%nearbyPerson.lines.length];nearbyPerson.talks++;dialog.textContent='Mahalleli: '+line;dialog.style.display='block';dialogTimer=5;});
  const carBtn=document.getElementById('carbtn');
@@ -226,12 +253,19 @@
  addEventListener('pointermove',e=>{if(cameraPointer===e.pointerId){const dx=e.clientX-lastPointerX;cameraYaw-=dx*.008;lastPointerX=e.clientX;}});
  addEventListener('pointerup',e=>{if(cameraPointer===e.pointerId)cameraPointer=null;});
  addEventListener('pointercancel',e=>{if(cameraPointer===e.pointerId)cameraPointer=null;});
- shopBtn.addEventListener('pointerdown',e=>{e.preventDefault();if(money>=30){addMoney(-30);mission.textContent='SU ALDIN! -30 TL';}else{mission.textContent='YETERLİ PARAN YOK! 30 TL GEREKİYOR';}});
+ const shopPanel=document.getElementById('shopPanel');
+ document.querySelectorAll('#shopItems button').forEach(b=>b.addEventListener('pointerdown',e=>{e.preventDefault();const price=Number(b.dataset.price),item=b.dataset.item;if(money>=price){addMoney(-price);mission.textContent=item.toUpperCase()+' ALDIN! -'+price+' TL';}else{mission.textContent='YETERLİ PARAN YOK! '+price+' TL GEREKİYOR';}}));
+ shopBtn.addEventListener('pointerdown',e=>{e.preventDefault();shopPanel.style.display='block';});
+ document.getElementById('closeShop').addEventListener('pointerdown',e=>{e.preventDefault();shopPanel.style.display='none';});
+ kebabBuy.addEventListener('pointerdown',e=>{e.preventDefault();if(money>=120){addMoney(-120);dialog.textContent='Afiyet olsun evlat! Adana kebabın hazır.';dialog.style.display='block';dialogTimer=5;}else{dialog.textContent='Bir Adana kebap 120 TL evlat. Paran yetmiyor.';dialog.style.display='block';dialogTimer=5;}});
+ const startMenu=document.getElementById('startMenu');let gameStarted=false;
+ document.getElementById('startBtn').addEventListener('pointerdown',e=>{e.preventDefault();gameStarted=true;startMenu.style.display='none';document.body.classList.add('playing');});
  refreshMissions();
  const clock=new THREE.Clock();
  function animate(){
    requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);
-   let ix=input.x, iz=input.y;
+   let ix=gameStarted?input.x:0, iz=gameStarted?input.y:0;
+   if(!gameStarted){ix=0;iz=0;}
    if(keys.a||keys.arrowleft)ix=-1;if(keys.d||keys.arrowright)ix=1;
    if(keys.w||keys.arrowup)iz=-1;if(keys.s||keys.arrowdown)iz=1;
    const moving=Math.hypot(ix,iz)>.08;
@@ -269,7 +303,9 @@
    if(distToPark<8)completeMission('park',75);
    if(driving)completeMission('car',100);
    if(nearbyPerson===kebabSeller && nearest<3.5 && dialogTimer>0)completeMission('kebab',125);
-   shopBtn.style.display=distToMarket<7?'block':'none';
+   shopBtn.style.display=gameStarted&&distToMarket<7?'block':'none';
+   const nearKebab=Math.hypot(player.position.x-kebabShop.position.x,player.position.z-kebabShop.position.z)<4.2;
+   kebabBuy.style.display=gameStarted&&nearKebab?'block':'none';
    if(driving && moving){wheels.forEach(w=>w.rotation.x+=dt*9);}
    const target=new THREE.Vector3(mover.position.x,2.1,mover.position.z);
    const desired=new THREE.Vector3(mover.position.x+Math.sin(cameraYaw)*12,8.2,mover.position.z+Math.cos(cameraYaw)*12);
