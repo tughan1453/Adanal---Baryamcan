@@ -12,18 +12,26 @@
   html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#9ed8ef;font-family:system-ui,Arial;touch-action:none}
   #game{display:block;width:100%;height:100%}
   #hud{position:fixed;left:12px;top:10px;color:#fff;text-shadow:0 2px 4px #333;font-weight:800;font-size:18px;pointer-events:none}
-  #help{position:fixed;right:12px;top:12px;background:#ffffffd9;color:#263238;padding:8px 11px;border-radius:12px;font-size:12px;max-width:145px}
+  #help{position:fixed;right:12px;top:54px;background:#ffffffd9;color:#263238;padding:8px 11px;border-radius:12px;font-size:12px;max-width:145px}
   #joy{position:fixed;left:20px;bottom:22px;width:116px;height:116px;border-radius:50%;background:#ffffff55;border:2px solid #fff9;touch-action:none}
   #knob{position:absolute;left:34px;top:34px;width:48px;height:48px;border-radius:50%;background:#fff;border:2px solid #5556;box-shadow:0 2px 8px #0003}
   #jump{position:fixed;right:24px;bottom:32px;width:76px;height:76px;border:0;border-radius:50%;background:#ffb52e;color:#34220b;font-weight:900;font-size:14px;box-shadow:0 4px 0 #bd7410}
   #note{position:fixed;left:50%;bottom:8px;transform:translateX(-50%);font-size:10px;color:#fff;text-shadow:0 1px 3px #333;white-space:nowrap}
-  #money{position:fixed;right:12px;top:12px;background:#fffde8e8;color:#3b2b12;padding:8px 12px;border-radius:12px;font-weight:900;font-size:15px}
-  #shopbtn{position:fixed;right:18px;bottom:125px;padding:12px 14px;border:0;border-radius:14px;background:#ffe08a;color:#49320c;font-weight:900;display:none;box-shadow:0 3px 0 #bd913c}#talkbtn{position:fixed;right:18px;bottom:198px;padding:12px 16px;border:0;border-radius:14px;background:#8ed8ff;color:#12334a;font-weight:900;display:none;box-shadow:0 3px 0 #397e9e}#dialog{position:fixed;left:50%;bottom:155px;transform:translateX(-50%);width:min(82vw,360px);background:#fffdf0;color:#2d261b;padding:13px 15px;border:3px solid #9a7045;border-radius:14px;font-weight:700;font-size:14px;display:none;box-shadow:0 4px 12px #0004;z-index:5}
+  #money{position:fixed;right:12px;top:10px;background:#fffde8e8;color:#3b2b12;padding:8px 12px;border-radius:12px;font-weight:900;font-size:15px}
+  #shopbtn{position:fixed;right:18px;bottom:125px;padding:12px 14px;border:0;border-radius:14px;background:#ffe08a;color:#49320c;font-weight:900;display:none;box-shadow:0 3px 0 #bd913c}#talkbtn{position:fixed;right:18px;bottom:198px;padding:12px 16px;border:0;border-radius:14px;background:#8ed8ff;color:#12334a;font-weight:900;display:none;box-shadow:0 3px 0 #397e9e}#dialog{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);width:min(82vw,360px);background:#fffdf0;color:#2d261b;padding:13px 15px;border:3px solid #9a7045;border-radius:14px;font-weight:700;font-size:14px;display:none;box-shadow:0 4px 12px #0004;z-index:5}
+
+  #mission{left:12px!important;top:52px!important;transform:none!important;max-width:42vw;z-index:4}
+  #money{z-index:6} #help{z-index:3;max-width:155px}
+  #talkbtn{bottom:122px;z-index:6} #shopbtn{bottom:54px;z-index:6}
+  #joy{z-index:6} #jump{z-index:6} #carbtn{z-index:6}
+  @media (orientation:landscape){#mission{max-width:38vw!important} #help{top:52px;right:12px} #dialog{bottom:90px}}
+  #rotateNotice{display:none;position:fixed;inset:0;background:#17212bee;color:white;z-index:20;align-items:center;justify-content:center;text-align:center;padding:28px;font-weight:800;font-size:20px}
+  @media (orientation:portrait){#rotateNotice{display:flex}}
 </style>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script>
 </head>
 <body>
-<canvas id="game"></canvas>
+<canvas id="game"></canvas><div id="rotateNotice">Adana Bayramcan yatay oynanır.<br>Telefonunu yana çevir! ↻</div>
 <div id="hud">ADANA BAYRAMCAN</div>
 <div id="money">PARA: 0 TL</div>
 <button id="shopbtn">MARKET: SU AL – 30 TL</button>
@@ -38,6 +46,8 @@
 <script>
 (() => {
  const canvas=document.getElementById('game');
+ const requestLandscape=()=>{try{if(screen.orientation&&screen.orientation.lock)screen.orientation.lock('landscape').catch(()=>{});}catch(e){}};
+ document.addEventListener('pointerdown',requestLandscape,{once:true});
  const renderer=new THREE.WebGLRenderer({canvas,antialias:true});
  renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));
  renderer.setSize(innerWidth,innerHeight);
@@ -50,7 +60,9 @@
  const sun=new THREE.DirectionalLight(0xffffff,2.2);sun.position.set(-15,25,12);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);scene.add(sun);
  const mat=(c)=>new THREE.MeshStandardMaterial({color:c,roughness:.9});
  const ground=new THREE.Mesh(new THREE.PlaneGeometry(180,180),mat(0x91b96d));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
+ const solidRects=[];
  function box(x,y,z,sx,sy,sz,color){const m=new THREE.Mesh(new THREE.BoxGeometry(sx,sy,sz),mat(color));m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;scene.add(m);return m;}
+ function addSolid(x,z,w,d,pad=.55){solidRects.push({minX:x-w/2-pad,maxX:x+w/2+pad,minZ:z-d/2-pad,maxZ:z+d/2+pad});}
  // Roads and sidewalks
  box(0,.035,0,12,.07,100,0x55585b);box(0,.08,0,3,.02,100,0x686b6d);
  for(let z=-46;z<50;z+=8) box(0,.095,z,0.18,.025,3.2,0xf5e7a0);
@@ -76,6 +88,7 @@
        }
      }
      box(x,h*.52,z-4.58,1.25,2.4,.12,0x65452f);
+     addSolid(x,z,w,9,.65);
    }
  }
  // trees
@@ -93,6 +106,7 @@
          box(x+2,yy,z+4.56,1,1.15,.08,0x78bfe0);
        }
        box(x,h*.5,z-4.58,1.2,2.3,.12,0x65452f);
+       addSolid(x,z,8,9,.65);
      }
    }
  }
@@ -115,12 +129,12 @@
  // Player: youthful cartoon Bayramcan, black shirt, blue jeans, sneakers
  const player=new THREE.Group();scene.add(player);
  const skin=mat(0xd99b70),black=mat(0x17191d),blue=mat(0x285b9b),shoe=mat(0xf1eee7),hair=mat(0x201812);
- const torso=new THREE.Mesh(new THREE.BoxGeometry(.95,1.15,.52),black);torso.position.y=1.65;torso.castShadow=true;player.add(torso);
+ const torso=new THREE.Mesh(new THREE.CapsuleGeometry(.43,.48,5,10),black);torso.position.y=1.65;torso.castShadow=true;player.add(torso);
  const head=new THREE.Mesh(new THREE.SphereGeometry(.39,16,12),skin);head.position.y=2.55;head.castShadow=true;player.add(head);
  const haircap=new THREE.Mesh(new THREE.SphereGeometry(.395,16,8,0,Math.PI*2,0,Math.PI*.48),hair);haircap.position.y=2.68;player.add(haircap);
- const leg1=new THREE.Mesh(new THREE.BoxGeometry(.34,.9,.38),blue);leg1.position.set(-.25,.58,0);leg1.castShadow=true;player.add(leg1);
+ const leg1=new THREE.Mesh(new THREE.CapsuleGeometry(.16,.55,4,8),blue);leg1.position.set(-.25,.58,0);leg1.castShadow=true;player.add(leg1);
  const leg2=leg1.clone();leg2.position.x=.25;player.add(leg2);
- const arm1=new THREE.Mesh(new THREE.BoxGeometry(.28,.88,.3),black);arm1.position.set(-.65,1.65,0);arm1.rotation.z=-.12;player.add(arm1);
+ const arm1=new THREE.Mesh(new THREE.CapsuleGeometry(.14,.52,4,8),black);arm1.position.set(-.65,1.65,0);arm1.rotation.z=-.12;player.add(arm1);
  const arm2=arm1.clone();arm2.position.x=.65;arm2.rotation.z=.12;player.add(arm2);
  const foot1=new THREE.Mesh(new THREE.BoxGeometry(.38,.2,.58),shoe);foot1.position.set(-.25,.13,.08);player.add(foot1);
  const foot2=foot1.clone();foot2.position.x=.25;player.add(foot2);
@@ -130,6 +144,7 @@
  const shop=new THREE.Mesh(new THREE.BoxGeometry(4.8,3.4,3.8),mat(0xf0d49a));shop.position.y=1.7;shop.castShadow=true;market.add(shop);
  const awning=new THREE.Mesh(new THREE.BoxGeometry(5,.55,4),mat(0xc84b38));awning.position.set(0,3.35,0);market.add(awning);
  const door=new THREE.Mesh(new THREE.BoxGeometry(.9,1.9,.12),mat(0x694a32));door.position.set(0,.95,1.96);market.add(door);
+ addSolid(3.8,-23,4.8,3.8,.65);
  // parked cartoon car
  const car=new THREE.Group();scene.add(car);car.position.set(-4,0,-8);
  const body=new THREE.Mesh(new THREE.BoxGeometry(2.7,.75,4.4),mat(0xd94a3d));body.position.y=.75;body.castShadow=true;car.add(body);
@@ -149,7 +164,7 @@
  const people=[];
  function makePerson(x,z,shirt){
    const g=new THREE.Group();scene.add(g);g.position.set(x,0,z);
-   const body=new THREE.Mesh(new THREE.BoxGeometry(.62,1,.38),mat(shirt));body.position.y=1.15;g.add(body);
+   const body=new THREE.Mesh(new THREE.CapsuleGeometry(.29,.48,4,8),mat(shirt));body.position.y=1.15;g.add(body);
    const h=new THREE.Mesh(new THREE.SphereGeometry(.27,12,10),skin);h.position.y=1.9;g.add(h);
    const pants=new THREE.Mesh(new THREE.BoxGeometry(.5,.65,.34),blue);pants.position.y=.48;g.add(pants);
    people.push({g,originX:x,originZ:z,phase:Math.random()*6,lines:["Selam! Mahalleye hoş geldin.","Marketin önünden geçersen güzel şeyler bulursun.","Adana sıcağında bol bol su iç!"],talks:0});
@@ -176,7 +191,7 @@
    }
  });
  let cameraYaw=0, cameraPointer=null, lastPointerX=0;
- addEventListener('pointerdown',e=>{if(e.clientX>innerWidth*.42 && !['BUTTON'].includes(e.target.tagName) && e.target.id!=='joy'){cameraPointer=e.pointerId;lastPointerX=e.clientX;}});
+ addEventListener('pointerdown',e=>{if(e.clientX>innerWidth*.52 && !['BUTTON'].includes(e.target.tagName) && !['joy','talkbtn','shopbtn','money','mission','help'].includes(e.target.id)){cameraPointer=e.pointerId;lastPointerX=e.clientX;}});
  addEventListener('pointermove',e=>{if(cameraPointer===e.pointerId){const dx=e.clientX-lastPointerX;cameraYaw-=dx*.008;lastPointerX=e.clientX;}});
  addEventListener('pointerup',e=>{if(cameraPointer===e.pointerId)cameraPointer=null;});
  addEventListener('pointercancel',e=>{if(cameraPointer===e.pointerId)cameraPointer=null;});
@@ -189,7 +204,22 @@
    if(keys.w||keys.arrowup)iz=-1;if(keys.s||keys.arrowdown)iz=1;
    const moving=Math.hypot(ix,iz)>.08;
    const mover=driving?car:player;
-   if(moving){const l=Math.hypot(ix,iz);ix/=l;iz/=l;mover.position.x+=ix*(driving?9:6)*dt;mover.position.z+=iz*(driving?9:6)*dt;mover.rotation.y=Math.atan2(ix,iz);}
+   if(moving){
+     const l=Math.hypot(ix,iz);ix/=l;iz/=l;
+     // Movement follows the camera: joystick up always moves away from the camera.
+     const wx=ix*Math.cos(cameraYaw)+iz*Math.sin(cameraYaw);
+     const wz=-ix*Math.sin(cameraYaw)+iz*Math.cos(cameraYaw);
+     const speed=driving?9:6, nx=mover.position.x+wx*speed*dt, nz=mover.position.z+wz*speed*dt;
+     const radius=driving?1.35:.48;
+     const blocked=solidRects.some(r=>nx+radius>r.minX&&nx-radius<r.maxX&&nz+radius>r.minZ&&nz-radius<r.maxZ);
+     if(!blocked){mover.position.x=nx;mover.position.z=nz;}
+     else { // slide along the obstacle instead of passing through it
+       const bx=solidRects.some(r=>nx+radius>r.minX&&nx-radius<r.maxX&&mover.position.z+radius>r.minZ&&mover.position.z-radius<r.maxZ);
+       const bz=solidRects.some(r=>mover.position.x+radius>r.minX&&mover.position.x-radius<r.maxX&&nz+radius>r.minZ&&nz-radius<r.maxZ);
+       if(!bx)mover.position.x=nx;if(!bz)mover.position.z=nz;
+     }
+     mover.rotation.y=Math.atan2(wx,wz);
+   }
    mover.position.x=THREE.MathUtils.clamp(mover.position.x,-48,48);
    mover.position.z=THREE.MathUtils.clamp(mover.position.z,-68,68);
    if(!driving && (jumping||player.position.y>.001)){vy-=16*dt;player.position.y+=vy*dt;if(player.position.y<=0){player.position.y=0;vy=0;jumping=false;}}
