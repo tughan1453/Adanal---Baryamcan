@@ -75,9 +75,31 @@
    box(0,.12,z+3.5,100,.24,1.5,0xc9bda0);
    for(let x=-46;x<50;x+=8) box(x,.095,z,.18,.025,2.2,0xf5e7a0);
  }
+ // Rounded U-turn connectors at both ends of the neighborhood.
+ function addUTurn(cx,cz,dir){
+   const points=[];
+   for(let i=0;i<=32;i++){
+     const a=-Math.PI/2+(Math.PI*i/32);
+     points.push(new THREE.Vector3(cx+dir*7*Math.cos(a),.09,cz+7*Math.sin(a)));
+   }
+   const verts=[],indices=[];
+   for(let i=0;i<points.length;i++){
+     const p=points[i],prev=points[Math.max(0,i-1)],next=points[Math.min(points.length-1,i+1)];
+     const dx=next.x-prev.x,dz=next.z-prev.z,len=Math.hypot(dx,dz)||1;
+     const nx=-dz/len*2.5,nz=dx/len*2.5;
+     verts.push(p.x+nx,p.y,p.z+nz,p.x-nx,p.y,p.z-nz);
+     if(i<points.length-1){const k=i*2;indices.push(k,k+1,k+2,k+1,k+3,k+2);}
+   }
+   const geo=new THREE.BufferGeometry();
+   geo.setAttribute('position',new THREE.Float32BufferAttribute(verts,3));
+   geo.setIndex(indices);geo.computeVertexNormals();
+   const road=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:0x55585b,roughness:.95,side:THREE.DoubleSide}));
+   road.receiveShadow=true;scene.add(road);
+ }
+ addUTurn(43,0,1);addUTurn(-43,0,-1);
  // Buildings in the original compact neighborhood
  const colors=[0xe7b47d,0xf0d18a,0xd98f79,0xb7c9a4,0xd6c4e8,0xe4dfd0];
- for(let z=-42;z<=42;z+=14){
+ for(const z of [-42,-14,14,42]){
    for(const side of [-1,1]){
      const x=side*13, h=5+(Math.abs(z)%3)*1.2, w=7;
      box(x,h/2,z,w,h,9,colors[(Math.abs(z/14)+(side===1?2:0))%colors.length]);
@@ -96,8 +118,8 @@
  for(let z=-40;z<=40;z+=10){tree(-8.5,z);tree(8.5,z+4);}
  // Expanded neighborhood blocks: extra homes on both sides
  for(const side of [-1,1]){
-   for(const xOffset of [25,39]){
-     for(const z of [-42,-28,-14,14,28,42]){
+   for(const xOffset of [25]){
+     for(const z of [-42,-28,28,42]){
        const x=side*xOffset, h=5.2+((Math.abs(z)+xOffset)%3)*.65;
        box(x,h/2,z,8,h,9,colors[(Math.abs(z/7)+xOffset)%colors.length]);
        box(x,h+.3,z,8.5,.6,9.5,0x985444);
@@ -111,21 +133,22 @@
    }
  }
  // Small neighborhood park with grass, path, benches and lamps
- const park=new THREE.Group();scene.add(park);park.position.set(27,0,0);
- const parkGrass=new THREE.Mesh(new THREE.BoxGeometry(17,.12,18),mat(0x72ad59));parkGrass.position.y=.08;park.add(parkGrass);
- const parkPath=new THREE.Mesh(new THREE.BoxGeometry(2,.14,18),mat(0xd7c69b));parkPath.position.set(0,.16,0);park.add(parkPath);
+ const park=new THREE.Group();scene.add(park);park.position.set(32,0,14);
+ const parkGrass=new THREE.Mesh(new THREE.BoxGeometry(11,.12,10),mat(0x72ad59));parkGrass.position.y=.08;park.add(parkGrass);
+ const parkPath=new THREE.Mesh(new THREE.BoxGeometry(1.5,.14,10),mat(0xd7c69b));parkPath.position.set(0,.16,0);park.add(parkPath);
  function parkBench(x,z){
    const seat=new THREE.Mesh(new THREE.BoxGeometry(2,.16,.55),mat(0x8a552f));seat.position.set(x,.75,z);park.add(seat);
    const back=new THREE.Mesh(new THREE.BoxGeometry(2,.65,.14),mat(0x8a552f));back.position.set(x,1.08,z-.22);park.add(back);
    for(const dx of [-.72,.72]){const leg=new THREE.Mesh(new THREE.BoxGeometry(.12,.7,.12),mat(0x444444));leg.position.set(x+dx,.38,z);park.add(leg);}
  }
- parkBench(-4,-4);parkBench(4,4);
+ parkBench(-2.5,-2.5);parkBench(2.5,2.5);
  function lamp(x,z){
    const pole=new THREE.Mesh(new THREE.CylinderGeometry(.07,.1,3.8,8),mat(0x45484b));pole.position.set(x,1.9,z);park.add(pole);
    const head=new THREE.Mesh(new THREE.SphereGeometry(.25,8,8),mat(0xffe6a0));head.position.set(x,3.9,z);park.add(head);
  }
- lamp(-7,-7);lamp(7,-7);lamp(-7,7);lamp(7,7);
- for(const [x,z] of [[-6,-6],[6,-6],[-6,6],[6,6]]){const t=new THREE.Mesh(new THREE.IcosahedronGeometry(1.15,1),mat(0x3d914c));t.position.set(x,1.5,z);park.add(t);}
+ lamp(-4,-4);lamp(4,-4);lamp(-4,4);lamp(4,4);
+ for(const [x,z] of [[-3.5,-3.5],[3.5,-3.5],[-3.5,3.5],[3.5,3.5]]){const t=new THREE.Mesh(new THREE.IcosahedronGeometry(1.15,1),mat(0x3d914c));t.position.set(x,1.5,z);park.add(t);}
+ addSolid(32,14,11,10,.35);
  // Player: youthful cartoon Bayramcan, black shirt, blue jeans, sneakers
  const player=new THREE.Group();scene.add(player);
  const skin=mat(0xd99b70),black=mat(0x17191d),blue=mat(0x285b9b),shoe=mat(0xf1eee7),hair=mat(0x201812);
