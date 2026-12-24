@@ -36,7 +36,7 @@
 <div id="money">PARA: 0 TL</div>
 <button id="shopbtn">MARKET: SU AL – 30 TL</button>
 <button id="talkbtn">KONUŞ</button><div id="dialog"></div>
-<div id="help">Görevleri tamamla, para kazan.<br>ARABA: yakında bin / in.<br>Mahalleli: yaklaş ve KONUŞ.<br>Sağ tarafı sürükle: kamera.</div>
+<div id="help">5 görevi istediğin sırayla yap, para kazan.<br>ARABA: yakında bin / in.<br>Mahalleli: yaklaş ve KONUŞ.<br>Sağ tarafı sürükle: kamera.</div>
 <div id="joy"><div id="knob"></div></div>
 <button id="jump">ZIPLA</button>
 <button id="carbtn" style="position:fixed;right:112px;bottom:42px;width:82px;height:58px;border:0;border-radius:16px;background:#37c879;color:#07351d;font-weight:900;box-shadow:0 4px 0 #16864b">ARABA</button>
@@ -51,6 +51,8 @@
  const renderer=new THREE.WebGLRenderer({canvas,antialias:true});
  renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));
  renderer.setSize(innerWidth,innerHeight);
+ renderer.outputColorSpace=THREE.SRGBColorSpace;
+ renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;
  renderer.shadowMap.enabled=true;
  renderer.shadowMap.type=THREE.PCFSoftShadowMap;
  const scene=new THREE.Scene(); scene.background=new THREE.Color(0x91d5f0);
@@ -58,60 +60,61 @@
  const camera=new THREE.PerspectiveCamera(62,innerWidth/innerHeight,.1,150);
  const hemi=new THREE.HemisphereLight(0xffffff,0x9a855f,2.1);scene.add(hemi);
  const sun=new THREE.DirectionalLight(0xffffff,2.2);sun.position.set(-15,25,12);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);scene.add(sun);
- const mat=(c)=>new THREE.MeshStandardMaterial({color:c,roughness:.9});
+ const mat=(c)=>new THREE.MeshStandardMaterial({color:c,roughness:.82});
  const ground=new THREE.Mesh(new THREE.PlaneGeometry(180,180),mat(0x91b96d));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
  const solidRects=[];
  function box(x,y,z,sx,sy,sz,color){const m=new THREE.Mesh(new THREE.BoxGeometry(sx,sy,sz),mat(color));m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;scene.add(m);return m;}
  function addSolid(x,z,w,d,pad=.55){solidRects.push({minX:x-w/2-pad,maxX:x+w/2+pad,minZ:z-d/2-pad,maxZ:z+d/2+pad});}
  // Roads and sidewalks
- box(0,.035,0,12,.07,100,0x55585b);box(0,.08,0,3,.02,100,0x686b6d);
+ box(0,.035,0,16,.07,100,0x55585b);box(0,.08,0,4,.02,100,0x686b6d);
  for(let z=-46;z<50;z+=8) box(0,.095,z,0.18,.025,3.2,0xf5e7a0);
- box(-7,.12,0,2,.24,100,0xc9bda0);box(7,.12,0,2,.24,100,0xc9bda0);
+ box(-9,.12,0,2,.24,100,0xc9bda0);box(9,.12,0,2,.24,100,0xc9bda0);
  // New cross streets make the neighborhood wider
- for(const z of [-35,-21,-7,7,21,35]){
-   box(0,.035,z,100,.07,5,0x55585b);
-   box(0,.08,z,100,.02,1.8,0x686b6d);
-   box(0,.12,z-3.5,100,.24,1.5,0xc9bda0);
-   box(0,.12,z+3.5,100,.24,1.5,0xc9bda0);
-   for(let x=-46;x<50;x+=8) box(x,.095,z,.18,.025,2.2,0xf5e7a0);
+ for(const z of [-35,-7,21,35]){
+   box(0,.035,z,100,.07,9,0x55585b);
+   box(0,.08,z,100,.02,3,0x686b6d);
+   box(0,.12,z-5.5,100,.24,1.5,0xc9bda0);
+   box(0,.12,z+5.5,100,.24,1.5,0xc9bda0);
+   for(let x=-46;x<50;x+=10) box(x,.095,z,.18,.025,3,0xf5e7a0);
  }
- // Buildings in the original compact neighborhood
+ // Broad U-turn loops at both ends of the main neighborhood road.
+ function addUTurn(centerZ, direction){
+   const radius=14, count=20;
+   for(let i=0;i<count;i++){
+     const a=(i+.5)*Math.PI/count;
+     const x=radius*Math.cos(a), z=centerZ+direction*radius*Math.sin(a);
+     const seg=new THREE.Mesh(new THREE.BoxGeometry(9,.075,3.2),mat(0x55585b));
+     seg.position.set(x,.04,z); seg.rotation.y=direction*Math.atan2(-Math.sin(a),Math.cos(a));
+     seg.receiveShadow=true; scene.add(seg);
+   }
+ }
+ addUTurn(-35,-1); addUTurn(35,1);
+ // Fewer homes with more open space around the shops and roads
  const colors=[0xe7b47d,0xf0d18a,0xd98f79,0xb7c9a4,0xd6c4e8,0xe4dfd0];
- for(let z=-42;z<=42;z+=14){
+ for(const z of [-28,28]){
    for(const side of [-1,1]){
-     const x=side*13, h=5+(Math.abs(z)%3)*1.2, w=7;
+     const x=side*25, h=5.4, w=8;
      box(x,h/2,z,w,h,9,colors[(Math.abs(z/14)+(side===1?2:0))%colors.length]);
-     box(x,h+0.35,z,7.5,.7,9.5,0x9a5140);
-     for(let yy=1.8;yy<h-0.5;yy+=2.1){
-       for(let xx=-2.1;xx<=2.1;xx+=4.2){
-         box(x+xx,yy,z+4.56,.95,1.15,.08,0x78bfe0);
-       }
-     }
+     box(x,h+.35,z,8.5,.7,9.5,0x9a5140);
+     for(const yy of [1.8,3.8]) for(const xx of [-2.1,2.1]) box(x+xx,yy,z+4.56,.95,1.15,.08,0x78bfe0);
      box(x,h*.52,z-4.58,1.25,2.4,.12,0x65452f);
      addSolid(x,z,w,9,.65);
    }
  }
- // trees
- function tree(x,z){const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.18,.25,1.5,7),mat(0x80502e));trunk.position.set(x,.75,z);trunk.castShadow=true;scene.add(trunk);const crown=new THREE.Mesh(new THREE.IcosahedronGeometry(1.05,1),mat(0x3d914c));crown.position.set(x,2,z);crown.castShadow=true;scene.add(crown);}
- for(let z=-40;z<=40;z+=10){tree(-8.5,z);tree(8.5,z+4);}
- // Expanded neighborhood blocks: extra homes on both sides
- for(const side of [-1,1]){
-   for(const xOffset of [25,39]){
-     for(const z of [-42,-28,-14,14,28,42]){
-       const x=side*xOffset, h=5.2+((Math.abs(z)+xOffset)%3)*.65;
-       box(x,h/2,z,8,h,9,colors[(Math.abs(z/7)+xOffset)%colors.length]);
-       box(x,h+.3,z,8.5,.6,9.5,0x985444);
-       for(const yy of [1.8,3.8]){
-         box(x-2,yy,z+4.56,1,1.15,.08,0x78bfe0);
-         box(x+2,yy,z+4.56,1,1.15,.08,0x78bfe0);
-       }
-       box(x,h*.5,z-4.58,1.2,2.3,.12,0x65452f);
-       addSolid(x,z,8,9,.65);
-     }
-   }
+ // Pitched terracotta roof caps and front-door steps give the homes a softer, lived-in look.
+ for(const z of [-28,28]) for(const side of [-1,1]){
+   const x=side*25;
+   const roofMat=mat(0x98513d);
+   const ridge=new THREE.Mesh(new THREE.ConeGeometry(6.2,2.1,4),roofMat);
+   ridge.rotation.y=Math.PI/4; ridge.scale.set(1.0,.55,1.0); ridge.position.set(x,6.25,z); ridge.castShadow=true; scene.add(ridge);
+   const step=new THREE.Mesh(new THREE.BoxGeometry(1.8,.22,.65),mat(0xb9a58a));step.position.set(x,0.12,z-5.05);scene.add(step);
  }
+ // trees
+ function tree(x,z){const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.18,.25,1.5,7),mat(0x80502e));trunk.position.set(x,.75,z);trunk.castShadow=true;scene.add(trunk);const crown=new THREE.Mesh(new THREE.SphereGeometry(1.05,18,14),mat(0x3d914c));crown.position.set(x,2,z);crown.castShadow=true;scene.add(crown);}
+ for(let z=-40;z<=40;z+=10){tree(-8.5,z);tree(8.5,z+4);}
+ // Keep the neighborhood open: four homes only, with clear space around shops.
  // Small neighborhood park with grass, path, benches and lamps
- const park=new THREE.Group();scene.add(park);park.position.set(27,0,0);
+ const park=new THREE.Group();scene.add(park);park.position.set(30,0,7);
  const parkGrass=new THREE.Mesh(new THREE.BoxGeometry(17,.12,18),mat(0x72ad59));parkGrass.position.y=.08;park.add(parkGrass);
  const parkPath=new THREE.Mesh(new THREE.BoxGeometry(2,.14,18),mat(0xd7c69b));parkPath.position.set(0,.16,0);park.add(parkPath);
  function parkBench(x,z){
@@ -125,12 +128,14 @@
    const head=new THREE.Mesh(new THREE.SphereGeometry(.25,8,8),mat(0xffe6a0));head.position.set(x,3.9,z);park.add(head);
  }
  lamp(-7,-7);lamp(7,-7);lamp(-7,7);lamp(7,7);
- for(const [x,z] of [[-6,-6],[6,-6],[-6,6],[6,6]]){const t=new THREE.Mesh(new THREE.IcosahedronGeometry(1.15,1),mat(0x3d914c));t.position.set(x,1.5,z);park.add(t);}
+ for(const [x,z] of [[-6,-6],[6,-6],[-6,6],[6,6]]){const t=new THREE.Mesh(new THREE.SphereGeometry(1.15,18,14),mat(0x3d914c));t.position.set(x,1.5,z);park.add(t);}
  // Player: youthful cartoon Bayramcan, black shirt, blue jeans, sneakers
  const player=new THREE.Group();scene.add(player);
  const skin=mat(0xd99b70),black=mat(0x17191d),blue=mat(0x285b9b),shoe=mat(0xf1eee7),hair=mat(0x201812);
  const torso=new THREE.Mesh(new THREE.CapsuleGeometry(.43,.48,5,10),black);torso.position.y=1.65;torso.castShadow=true;player.add(torso);
- const head=new THREE.Mesh(new THREE.SphereGeometry(.39,16,12),skin);head.position.y=2.55;head.castShadow=true;player.add(head);
+ const neck=new THREE.Mesh(new THREE.CylinderGeometry(.14,.17,.28,14),skin);neck.position.y=2.18;player.add(neck);
+ const head=new THREE.Mesh(new THREE.SphereGeometry(.39,20,16),skin);head.position.y=2.55;head.castShadow=true;player.add(head);
+ for(const ex of [-.39,.39]){const ear=new THREE.Mesh(new THREE.SphereGeometry(.105,12,10),skin);ear.position.set(ex,2.53,0);player.add(ear);}
  const haircap=new THREE.Mesh(new THREE.SphereGeometry(.395,16,8,0,Math.PI*2,0,Math.PI*.48),hair);haircap.position.y=2.68;player.add(haircap);
  const eyeMat=mat(0x24201c),whiteEye=mat(0xfff7e8);for(const ex of [-.14,.14]){const eye=new THREE.Mesh(new THREE.SphereGeometry(.045,10,8),whiteEye);eye.position.set(ex,2.57,.345);player.add(eye);const pupil=new THREE.Mesh(new THREE.SphereGeometry(.022,8,6),eyeMat);pupil.position.set(ex,2.57,.382);player.add(pupil);}const nose=new THREE.Mesh(new THREE.SphereGeometry(.065,10,8),skin);nose.scale.set(.7,.8,.7);nose.position.set(0,2.48,.38);player.add(nose);
  const leg1=new THREE.Mesh(new THREE.CapsuleGeometry(.16,.55,4,8),blue);leg1.position.set(-.25,.58,0);leg1.castShadow=true;player.add(leg1);
@@ -139,24 +144,28 @@
  const arm2=arm1.clone();arm2.position.x=.65;arm2.rotation.z=.12;player.add(arm2);
  const foot1=new THREE.Mesh(new THREE.BoxGeometry(.38,.2,.58),shoe);foot1.position.set(-.25,.13,.08);player.add(foot1);
  const foot2=foot1.clone();foot2.position.x=.25;player.add(foot2);
+ const sole1=new THREE.Mesh(new THREE.BoxGeometry(.4,.07,.6),mat(0x303033));sole1.position.set(-.25,.035,.08);player.add(sole1);
+ const sole2=sole1.clone();sole2.position.x=.25;player.add(sole2);
  player.position.set(0,0,8);
  // Market: moved completely off the road into the open eastern block
- const market= new THREE.Group(); scene.add(market); market.position.set(39,0,0);
+ const market= new THREE.Group(); scene.add(market); market.position.set(11.5,0,8);
  const shop=new THREE.Mesh(new THREE.BoxGeometry(5.2,3.5,4.2),mat(0xf0d49a));shop.position.y=1.75;shop.castShadow=true;market.add(shop);
  const awning=new THREE.Mesh(new THREE.BoxGeometry(5.45,.55,4.35),mat(0xc84b38));awning.position.set(0,3.42,0);market.add(awning);
  const door=new THREE.Mesh(new THREE.BoxGeometry(.95,1.95,.12),mat(0x694a32));door.position.set(0,.98,2.16);market.add(door);
  function makeSign(parent,label,bg,fg,y,z){const c=document.createElement('canvas');c.width=512;c.height=128;const ctx=c.getContext('2d');ctx.fillStyle=bg;ctx.fillRect(0,0,512,128);ctx.strokeStyle='#fff4d0';ctx.lineWidth=10;ctx.strokeRect(6,6,500,116);ctx.fillStyle=fg;ctx.font='bold 66px Arial';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(label,256,66);const tex=new THREE.CanvasTexture(c);const m=new THREE.Mesh(new THREE.PlaneGeometry(4.4,1.1),new THREE.MeshStandardMaterial({map:tex,roughness:.8}));m.position.set(0,y,z);parent.add(m);return m;}
+ const marketTrim=new THREE.Mesh(new THREE.BoxGeometry(5.45,.18,.18),mat(0x8d5838));marketTrim.position.set(0,2.85,2.13);market.add(marketTrim);
  makeSign(market,'MARKET','#b83227','#fff5cf',4.05,2.23);
- addSolid(39,0,5.2,4.2,.75);
+ addSolid(11.5,8,5.2,4.2,.75);
  // Adana kebab shop in a separate open lot, away from roads and houses
- const kebabShop=new THREE.Group();scene.add(kebabShop);kebabShop.position.set(-39,0,0);
+ const kebabShop=new THREE.Group();scene.add(kebabShop);kebabShop.position.set(-11.5,0,8);
  const kebabBuilding=new THREE.Mesh(new THREE.BoxGeometry(5.8,3.6,4.8),mat(0xe9c28f));kebabBuilding.position.y=1.8;kebabBuilding.castShadow=true;kebabShop.add(kebabBuilding);
  const kebabAwning=new THREE.Mesh(new THREE.BoxGeometry(6.05,.58,4.95),mat(0x9d3027));kebabAwning.position.set(0,3.5,0);kebabShop.add(kebabAwning);
  const kebabDoor=new THREE.Mesh(new THREE.BoxGeometry(1,2,.12),mat(0x68452f));kebabDoor.position.set(0,1,2.46);kebabShop.add(kebabDoor);
+ const kebabTrim=new THREE.Mesh(new THREE.BoxGeometry(6,.18,.18),mat(0x855037));kebabTrim.position.set(0,2.9,2.42);kebabShop.add(kebabTrim);
  makeSign(kebabShop,'ADANA KEBAP','#a52c22','#fff0c9',4.12,2.5);
  // Decorative shop windows
  for(const x of [-1.8,1.8]){const win=new THREE.Mesh(new THREE.BoxGeometry(1.15,1.25,.1),mat(0x83c8df));win.position.set(x,2.05,2.46);kebabShop.add(win);}
- addSolid(-39,0,5.8,4.8,.8);
+ addSolid(-11.5,8,5.8,4.8,.8);
  // parked cartoon car
  const car=new THREE.Group();scene.add(car);car.position.set(-4,0,-8);
  const body=new THREE.Mesh(new THREE.BoxGeometry(2.7,.75,4.4),mat(0xd94a3d));body.position.y=.75;body.castShadow=true;car.add(body);
@@ -182,14 +191,22 @@
    people.push({g,originX:x,originZ:z,phase:Math.random()*6,lines:["Selam! Mahalleye hoş geldin.","Marketin önünden geçersen güzel şeyler bulursun.","Adana sıcağında bol bol su iç!"],talks:0});
  }
  makePerson(-2.5,-15,0x4d82c4);makePerson(2.6,4,0xd36b43);makePerson(-2.2,23,0x548c57);
- const kebabSeller={g:new THREE.Group(),originX:-34.5,originZ:0,phase:0,lines:['Buyur evlat, Adana’nın kebapçısıyız. Kebaplar adamın enerjisini yerine getirir!'],talks:0};scene.add(kebabSeller.g);kebabSeller.g.position.set(kebabSeller.originX,0,kebabSeller.originZ);
+ const kebabSeller={g:new THREE.Group(),originX:-7.5,originZ:8,phase:0,lines:['Buyur evlat, Adana’nın kebapçısıyız. Kebaplar adamın enerjisini yerine getirir!'],talks:0};scene.add(kebabSeller.g);kebabSeller.g.position.set(kebabSeller.originX,0,kebabSeller.originZ);
  const sellerBody=new THREE.Mesh(new THREE.CapsuleGeometry(.32,.58,5,10),mat(0x8b3d2c));sellerBody.position.y=1.2;kebabSeller.g.add(sellerBody);const sellerHead=new THREE.Mesh(new THREE.SphereGeometry(.3,16,12),skin);sellerHead.position.y=2;kebabSeller.g.add(sellerHead);const sellerHair=new THREE.Mesh(new THREE.SphereGeometry(.305,16,8,0,Math.PI*2,0,Math.PI*.48),hair);sellerHair.position.y=2.12;kebabSeller.g.add(sellerHair);people.push(kebabSeller);
  const talkBtn=document.getElementById('talkbtn'),dialog=document.getElementById('dialog');
  let nearbyPerson=null,dialogTimer=0;
  talkBtn.addEventListener('pointerdown',e=>{e.preventDefault();if(!nearbyPerson)return;const line=nearbyPerson.lines[nearbyPerson.talks%nearbyPerson.lines.length];nearbyPerson.talks++;dialog.textContent='Mahalleli: '+line;dialog.style.display='block';dialogTimer=5;});
  const carBtn=document.getElementById('carbtn');
  const mission=document.getElementById('mission');
- let driving=false, missionDone=false, missionStage=0;
+ let driving=false;
+ const missionFlags={market:false,talk:false,park:false,car:false,kebab:false};
+ const missionLabels={market:'Marketin önüne git',talk:'Bir mahalleliyle konuş',park:'Parkı ziyaret et',car:'Arabaya bin',kebab:'Kebapçıyla konuş'};
+ function refreshMissions(){
+   const done=Object.values(missionFlags).filter(Boolean).length;
+   const next=Object.keys(missionFlags).filter(k=>!missionFlags[k]).map(k=>missionLabels[k]);
+   mission.textContent=done===5?'TÜM GÖREVLER TAMAMLANDI!':`GÖREVLER: ${done}/5 • Sıradaki: ${next.slice(0,2).join(' / ')}`;
+ }
+ function completeMission(key,reward){if(!missionFlags[key]){missionFlags[key]=true;addMoney(reward);refreshMissions();}}
  let money=0;const moneyEl=document.getElementById('money');const shopBtn=document.getElementById('shopbtn');
  function addMoney(amount){money+=amount;moneyEl.textContent=`PARA: ${money} TL`;}
  carBtn.addEventListener('pointerdown',e=>{
@@ -199,7 +216,7 @@
      driving=true;player.visible=false;carBtn.textContent='İN';mission.textContent='ARABA KULLANIYORSUN';
    } else if(driving){
      driving=false;player.visible=true;player.position.x=car.position.x+1.8;player.position.z=car.position.z;
-     carBtn.textContent='ARABA';mission.textContent=missionDone?'GÖREV TAMAMLANDI!':'GÖREV 1: Marketin önüne git';
+     carBtn.textContent='ARABA';refreshMissions();
    } else {
      mission.textContent='Arabaya yaklaşınca ARABA düğmesine bas';
    }
@@ -210,6 +227,7 @@
  addEventListener('pointerup',e=>{if(cameraPointer===e.pointerId)cameraPointer=null;});
  addEventListener('pointercancel',e=>{if(cameraPointer===e.pointerId)cameraPointer=null;});
  shopBtn.addEventListener('pointerdown',e=>{e.preventDefault();if(money>=30){addMoney(-30);mission.textContent='SU ALDIN! -30 TL';}else{mission.textContent='YETERLİ PARAN YOK! 30 TL GEREKİYOR';}});
+ refreshMissions();
  const clock=new THREE.Clock();
  function animate(){
    requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);
@@ -245,11 +263,12 @@
    nearbyPerson=null;let nearest=Infinity;if(!driving){people.forEach(p=>{const d=Math.hypot(player.position.x-p.g.position.x,player.position.z-p.g.position.z);if(d<nearest){nearest=d;nearbyPerson=p;}});}if(nearest<4){talkBtn.style.display='block';}else{talkBtn.style.display='none';}if(dialogTimer>0){dialogTimer-=dt;if(dialogTimer<=0)dialog.style.display='none';}
    const distToMarket=Math.hypot(mover.position.x-market.position.x,mover.position.z-market.position.z);
    const distToPark=Math.hypot(mover.position.x-park.position.x,mover.position.z-park.position.z);
-   if(missionStage===0 && distToMarket<5){missionStage=1;missionDone=true;addMoney(100);mission.textContent='GÖREV 1 TAMAM! +100 TL • Bir mahalleliyle konuş';}
-   if(missionStage===1 && nearbyPerson && nearest<3.5 && dialogTimer>0){missionStage=2;addMoney(50);mission.textContent='GÖREV 2 TAMAM! +50 TL • Parka git';}
-   if(missionStage===2 && distToPark<8){missionStage=3;addMoney(75);mission.textContent='GÖREV 3 TAMAM! +75 TL • Arabaya bin';}
-   if(missionStage===3 && driving){missionStage=4;addMoney(100);mission.textContent='GÖREV 4 TAMAM! +100 TL • Kebapçıya uğra';}
-   if(missionStage===4 && nearbyPerson===kebabSeller && nearest<3.5 && dialogTimer>0){missionStage=5;addMoney(125);mission.textContent='GÖREV 5 TAMAM! +125 TL • Afiyet olsun!';}
+   // Every objective is independent: complete them in any order.
+   if(distToMarket<5)completeMission('market',100);
+   if(nearbyPerson && nearest<3.5 && dialogTimer>0 && nearbyPerson!==kebabSeller)completeMission('talk',50);
+   if(distToPark<8)completeMission('park',75);
+   if(driving)completeMission('car',100);
+   if(nearbyPerson===kebabSeller && nearest<3.5 && dialogTimer>0)completeMission('kebab',125);
    shopBtn.style.display=distToMarket<7?'block':'none';
    if(driving && moving){wheels.forEach(w=>w.rotation.x+=dt*9);}
    const target=new THREE.Vector3(mover.position.x,2.1,mover.position.z);
