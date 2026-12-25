@@ -89,6 +89,8 @@
   .menuProp{display:none!important}
   #menuCar{bottom:13%;width:min(37vw,310px)}
   #startBtn{bottom:3%}
+  #redGuy:before{background:radial-gradient(circle at 35% 28%,#e8b995,#bd7958 72%,#8e533d)}
+  #greenGuy:before{background:radial-gradient(circle at 35% 28%,#e8b995,#bd7958 72%,#8e533d)}
 
 </style>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script>
@@ -97,8 +99,8 @@
 <canvas id="game"></canvas>
 <div id="startMenu">
   <div class="menuTitle">ADANALI <span>BAYRAMCAN</span></div>
-  <div id="redGuy" class="maskGuy" aria-label="Omzunda renk işareti olan mahalle karakteri"><span class="hair"></span><span class="faceEyes"></span><span class="neck"></span><span class="torso"></span><span class="arm armL"></span><span class="arm armR"></span></div>
-  <div id="greenGuy" class="maskGuy" aria-label="Omzunda renk işareti olan mahalle karakteri"><span class="hair"></span><span class="faceEyes"></span><span class="neck"></span><span class="torso"></span><span class="arm armL"></span><span class="arm armR"></span></div>
+  <div id="redGuy" class="maskGuy" aria-label="Kırmızı takım karakteri"><span class="hair"></span><span class="faceEyes"></span><span class="neck"></span><span class="torso"></span><span class="arm armL"></span><span class="arm armR"></span></div>
+  <div id="greenGuy" class="maskGuy" aria-label="Bayramcan, yeşil takım"><span class="hair"></span><span class="faceEyes"></span><span class="neck"></span><span class="torso"></span><span class="arm armL"></span><span class="arm armR"></span></div>
 
   <svg id="menuCar" viewBox="0 0 520 210" role="img" aria-label="Polis arabası">
     <defs><linearGradient id="carPaint" x2="0" y2="1"><stop stop-color="#f9fbff"/><stop offset="1" stop-color="#b8c4d0"/></linearGradient><linearGradient id="glass" x2="0" y2="1"><stop stop-color="#8fd5ef"/><stop offset="1" stop-color="#27465d"/></linearGradient></defs>
@@ -278,23 +280,66 @@
  }
  lamp(-7,-7);lamp(7,-7);lamp(-7,7);lamp(7,7);
  for(const [x,z] of [[-6,-6],[6,-6],[-6,6],[6,6]]){const t=new THREE.Mesh(new THREE.SphereGeometry(1.15,18,14),mat(0x3d914c));t.position.set(x,1.5,z);park.add(t);}
- // Player: youthful cartoon Bayramcan, black shirt, blue jeans, sneakers
+ // PLAYER: Bayramcan - daha ayrintili, ince/atletik genc 3D model
  const player=new THREE.Group();scene.add(player);
- const skin=mat(0xd99b70),black=mat(0x17191d),blue=mat(0x285b9b),shoe=mat(0xf1eee7),hair=mat(0x201812);
- const torso=new THREE.Mesh(new THREE.CapsuleGeometry(.43,.48,5,10),black);torso.position.y=1.65;torso.castShadow=true;player.add(torso);
- const neck=new THREE.Mesh(new THREE.CylinderGeometry(.14,.17,.28,14),skin);neck.position.y=2.18;player.add(neck);
- const head=new THREE.Mesh(new THREE.SphereGeometry(.39,20,16),skin);head.position.y=2.55;head.castShadow=true;player.add(head);
- for(const ex of [-.39,.39]){const ear=new THREE.Mesh(new THREE.SphereGeometry(.105,12,10),skin);ear.position.set(ex,2.53,0);player.add(ear);}
- const haircap=new THREE.Mesh(new THREE.SphereGeometry(.395,16,8,0,Math.PI*2,0,Math.PI*.48),hair);haircap.position.y=2.68;player.add(haircap);
- const eyeMat=mat(0x24201c),whiteEye=mat(0xfff7e8);for(const ex of [-.14,.14]){const eye=new THREE.Mesh(new THREE.SphereGeometry(.045,10,8),whiteEye);eye.position.set(ex,2.57,.345);player.add(eye);const pupil=new THREE.Mesh(new THREE.SphereGeometry(.022,8,6),eyeMat);pupil.position.set(ex,2.57,.382);player.add(pupil);}const nose=new THREE.Mesh(new THREE.SphereGeometry(.065,10,8),skin);nose.scale.set(.7,.8,.7);nose.position.set(0,2.48,.38);player.add(nose);
- const leg1=new THREE.Mesh(new THREE.CapsuleGeometry(.16,.55,4,8),blue);leg1.position.set(-.25,.58,0);leg1.castShadow=true;player.add(leg1);
- const leg2=leg1.clone();leg2.position.x=.25;player.add(leg2);
- const arm1=new THREE.Mesh(new THREE.CapsuleGeometry(.14,.52,4,8),black);arm1.position.set(-.65,1.65,0);arm1.rotation.z=-.12;player.add(arm1);
- const arm2=arm1.clone();arm2.position.x=.65;arm2.rotation.z=.12;player.add(arm2);
- const foot1=new THREE.Mesh(new THREE.BoxGeometry(.38,.2,.58),shoe);foot1.position.set(-.25,.13,.08);player.add(foot1);
- const foot2=foot1.clone();foot2.position.x=.25;player.add(foot2);
- const sole1=new THREE.Mesh(new THREE.BoxGeometry(.4,.07,.6),mat(0x303033));sole1.position.set(-.25,.035,.08);player.add(sole1);
- const sole2=sole1.clone();sole2.position.x=.25;player.add(sole2);
+ const skin=mat(0xc98b67),black=mat(0x101216),green=mat(0x159653),blue=mat(0x252a31),shoe=mat(0xf4f1e9),hair=mat(0x17120f),dark=mat(0x17191d),white=mat(0xf7f4ed),silver=mat(0xbfc6cb);
+ const makePart=(geo,ma,x,y,z,group=player)=>{const m=new THREE.Mesh(geo,ma);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;group.add(m);return m;};
+ // jeans legs and articulated shoes
+ const leg1=new THREE.Group();leg1.position.set(-.22,.91,0);player.add(leg1);
+ const leg2=new THREE.Group();leg2.position.set(.22,.91,0);player.add(leg2);
+ for(const [g,x] of [[leg1,0],[leg2,0]]){
+   makePart(new THREE.CapsuleGeometry(.145,.58,6,12),blue,0,-.28,0,g);
+   makePart(new THREE.BoxGeometry(.30,.035,.025),mat(0x41464d),0,-.32,.145,g);
+   makePart(new THREE.BoxGeometry(.13,.08,.025),mat(0x555b62),.04,-.48,.15,g);
+   makePart(new THREE.BoxGeometry(.34,.19,.55),shoe,0,-.79,.11,g);
+   makePart(new THREE.BoxGeometry(.35,.055,.56),mat(0x33363a),0,-.89,.11,g);
+   makePart(new THREE.BoxGeometry(.16,.035,.025),silver,0,-.72,.39,g);
+ }
+ // body and black tee with natural shoulders
+ const torso=new THREE.Group();torso.position.y=1.42;player.add(torso);
+ makePart(new THREE.CylinderGeometry(.34,.31,.78,24,1),black,0,.12,0,torso);
+ makePart(new THREE.SphereGeometry(.34,20,14),black,0,-.02,.015,torso).scale.set(1,.72,.95);
+ makePart(new THREE.SphereGeometry(.25,18,12),black,0,.48,0,torso).scale.set(1.42,.65,.9);
+ // collar and green shoulder stripes (our team color only)
+ const collar=makePart(new THREE.TorusGeometry(.145,.025,8,24),dark,0,.52,.015,torso);collar.rotation.x=Math.PI/2;
+ for(const side of [-1,1]){
+   const stripe=makePart(new THREE.BoxGeometry(.19,.075,.39),green,side*.285,.48,.015,torso);stripe.rotation.z=side*.12;
+   const sleeve=makePart(new THREE.SphereGeometry(.18,16,12),black,side*.42,.38,0,torso);sleeve.scale.set(.9,.85,.9);
+ }
+ // arms, forearms and hands; animation still works through arm groups
+ const arm1=new THREE.Group();arm1.position.set(-.48,.38,0);torso.add(arm1);
+ const arm2=new THREE.Group();arm2.position.set(.48,.38,0);torso.add(arm2);
+ for(const [g,side] of [[arm1,-1],[arm2,1]]){
+   const upper=makePart(new THREE.CapsuleGeometry(.105,.32,6,12),black,side*.025,-.19,0,g);upper.rotation.z=-side*.08;
+   makePart(new THREE.CapsuleGeometry(.09,.25,6,10),skin,side*.04,-.49,.015,g);
+   makePart(new THREE.SphereGeometry(.09,12,10),skin,side*.04,-.65,.025,g);
+   makePart(new THREE.TorusGeometry(.105,.018,6,16),silver,side*.04,-.53,.02,g).rotation.x=Math.PI/2;
+ }
+ // neck, ears, face, nose, brows, eyes and mouth
+ makePart(new THREE.CylinderGeometry(.12,.14,.22,16),skin,0,2.04,0);
+ const headGroup=new THREE.Group();headGroup.position.set(0,2.42,0);player.add(headGroup);const head=headGroup;
+ makePart(new THREE.SphereGeometry(.34,24,20),skin,0,0,0,headGroup);
+
+ for(const side of [-1,1]){
+   makePart(new THREE.SphereGeometry(.075,12,10),skin,side*.34,-.015,0,headGroup);
+   makePart(new THREE.SphereGeometry(.055,12,10),mat(0x9c5e48),side*.34,-.015,.035,headGroup);
+   const brow=makePart(new THREE.BoxGeometry(.12,.025,.035),hair,side*.13,.075,.292,headGroup);brow.rotation.z=side*.08;
+   makePart(new THREE.SphereGeometry(.035,12,10),white,side*.13,.015,.30,headGroup);
+   makePart(new THREE.SphereGeometry(.018,10,8),dark,side*.13,.015,.33,headGroup);
+ }
+ makePart(new THREE.SphereGeometry(.055,12,10),skin,0,-.055,.32,headGroup).scale.set(.72,1,1);
+ makePart(new THREE.BoxGeometry(.11,.018,.018),mat(0x754536),0,-.16,.29,headGroup);
+ // curly dark hair cap and individual curls for a recognizable silhouette
+ const hairCap=makePart(new THREE.SphereGeometry(.355,24,16,0,Math.PI*2,0,Math.PI*.56),hair,0,.16,-.005,headGroup);hairCap.scale.set(1.04,.88,1.02);
+ for(let i=0;i<19;i++){
+   const a=(i/19)*Math.PI*2, r=.22+((i%3)*.025), x=Math.cos(a)*r, z=Math.sin(a)*r*.78;
+   makePart(new THREE.SphereGeometry(.075+(i%2)*.012,10,8),hair,x,.25+(i%4)*.025,z,headGroup);
+ }
+ // silver chain necklace across the chest
+ const chain=makePart(new THREE.TorusGeometry(.19,.018,7,28),silver,0,.47,.17,torso);chain.rotation.x=Math.PI/2;chain.scale.set(1,.72,1);
+ // shirt hem, subtle seams and jeans pockets
+ makePart(new THREE.BoxGeometry(.48,.035,.025),dark,0,-.28,.30,torso);
+ for(const side of [-1,1]) makePart(new THREE.BoxGeometry(.13,.12,.025),mat(0x343a42),side*.17,-.05,.315,torso);
  player.position.set(0,0,8);
  // Market: moved completely off the road into the open eastern block
  const market= new THREE.Group(); scene.add(market); market.position.set(11.5,0,8);
@@ -395,11 +440,11 @@
    for(const yy of [1.48,1.34,1.20]) mesh(new THREE.SphereGeometry(.022,8,6),sm(0xe4d6bb),0,yy,.31);
    return g;
  }
- function makePerson(x,z,shirtColor,pantsColor=0x343c49,beardColor=0x382820){
-   const g=createResident(shirtColor,pantsColor,true,beardColor);scene.add(g);g.position.set(x,0,z);
+ function makePerson(x,z,shirtColor,pantsColor=0x343c49,beardColor=0x382820,belly=false){
+   const g=createResident(shirtColor,pantsColor,belly,beardColor);scene.add(g);g.position.set(x,0,z);
    people.push({g,originX:x,originZ:z,phase:Math.random()*6,lines:["Selam! Mahalleye hoş geldin.","Marketin önünden geçersen güzel şeyler bulursun.","Adana sıcağında bol bol su iç!"],talks:0});
  }
- makePerson(-2.5,-15,0x4d82c4,0x303844);makePerson(2.6,4,0xc46b43,0x252b35);makePerson(-2.2,23,0x548c57,0x343d4a);makePerson(5.2,-25,0xb9a14e,0x303b48);makePerson(-5.1,31,0x9b6ab5,0x30343b);
+ makePerson(-2.5,-15,0x4d82c4,0x303844,0x382820,false);makePerson(2.6,4,0xc46b43,0x252b35,0x382820,true);makePerson(-2.2,23,0x548c57,0x343d4a,0x382820,false);makePerson(5.2,-25,0xb9a14e,0x303b48,0x382820,false);makePerson(-5.1,31,0x9b6ab5,0x30343b,0x382820,true);
  const kebabSeller={g:createResident(0x8b3d2c,0x30343b,true,0x29211d),originX:-11.5,originZ:8.7,phase:0,lines:['Buyur evlat, Adana’nın kebapçısıyız. Kebaplar adamın enerjisini yerine getirir!'],talks:0};scene.add(kebabSeller.g);kebabSeller.g.position.set(kebabSeller.originX,0,kebabSeller.originZ);people.push(kebabSeller);
  const talkBtn=document.getElementById('talkbtn'),dialog=document.getElementById('dialog');
  const kebabBuy=document.getElementById('kebabBuy');
