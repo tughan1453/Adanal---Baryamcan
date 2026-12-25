@@ -173,6 +173,11 @@
    const ridge=new THREE.Mesh(new THREE.ConeGeometry(6.2,2.1,4),roofMat);
    ridge.rotation.y=Math.PI/4; ridge.scale.set(1.0,.55,1.0); ridge.position.set(x,6.25,z); ridge.castShadow=true; scene.add(ridge);
    const step=new THREE.Mesh(new THREE.BoxGeometry(1.8,.22,.65),mat(0xb9a58a));step.position.set(x,0.12,z-5.05);scene.add(step);
+   // Eksik görünen cepheleri tamamlayan yan duvar ve giriş detayları
+   for(const sx of [-1,1]){const sideWall=new THREE.Mesh(new THREE.BoxGeometry(.16,5.35,9),mat(colors[(Math.abs(z/14)+(side===1?2:0))%colors.length]));sideWall.position.set(x+sx*4.02,2.7,z);sideWall.castShadow=true;scene.add(sideWall);}
+   const rearWall=new THREE.Mesh(new THREE.BoxGeometry(8,5.35,.16),mat(colors[(Math.abs(z/14)+(side===1?2:0))%colors.length]));rearWall.position.set(x,2.7,z+4.42);scene.add(rearWall);
+   const doorFrame=box(x,1.25,z-4.67,1.42,2.55,.16,0xe4d4bd);const doorLeaf=box(x,1.2,z-4.78,1.12,2.35,.12,0x68452f);
+   const knob= new THREE.Mesh(new THREE.SphereGeometry(.055,10,8),mat(0xd6b15e));knob.position.set(x+.36,1.2,z-4.87);scene.add(knob);
  }
  // Extra city dressing: balconies, window frames, AC units, storefronts and street furniture.
  const detailMat=(c)=>new THREE.MeshStandardMaterial({color:c,roughness:.68});
@@ -319,16 +324,38 @@
  const keys={};addEventListener('keydown',e=>keys[e.key.toLowerCase()]=true);addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
  // A few friendly neighborhood pedestrians
  const people=[];
- function makePerson(x,z,shirt){
-   const g=new THREE.Group();scene.add(g);g.position.set(x,0,z);
-   const body=new THREE.Mesh(new THREE.CapsuleGeometry(.29,.48,4,8),mat(shirt));body.position.y=1.15;g.add(body);
-   const h=new THREE.Mesh(new THREE.SphereGeometry(.27,12,10),skin);h.position.y=1.9;g.add(h);
-   const pants=new THREE.Mesh(new THREE.BoxGeometry(.5,.65,.34),blue);pants.position.y=.48;g.add(pants);
+ function createResident(shirtColor,pantsColor,belly=true,beardColor=0x382820){
+   const g=new THREE.Group();
+   const sm=(c,r=.88)=>new THREE.MeshStandardMaterial({color:c,roughness:r});
+   const shirt=sm(shirtColor),pants=sm(pantsColor),skinTone=sm(0xc98f69),dark=sm(0x241b17),beard=sm(beardColor),shoeMat=sm(0x292a2c),white=sm(0xf2e9d9);
+   const mesh=(geo,ma,x,y,z,sx=1,sy=1,sz=1)=>{const m=new THREE.Mesh(geo,ma);m.position.set(x,y,z);m.scale.set(sx,sy,sz);m.castShadow=true;m.receiveShadow=true;g.add(m);return m;};
+   // doğal insan oranlarında gövde, hafif göbek ve omuzlar
+   mesh(new THREE.CylinderGeometry(.28,.34,.72,18),shirt,0,1.32,0,1,1,1);
+   if(belly) mesh(new THREE.SphereGeometry(.34,20,16),shirt,0,1.18,.12,1.08,.88,1.02);
+   mesh(new THREE.SphereGeometry(.23,16,12),shirt,0,1.72,0,1.35,.72,.82);
+   mesh(new THREE.CylinderGeometry(.105,.12,.2,14),skinTone,0,1.88,0);
+   mesh(new THREE.SphereGeometry(.255,24,18),skinTone,0,2.16,.015,1,.99,.94);
+   // saç, kulaklar, burun, gözler ve ağız/sakal yüzü okunur kılar
+   mesh(new THREE.SphereGeometry(.26,20,12,0,Math.PI*2,0,Math.PI*.48),dark,0,2.25,-.015,1.02,.8,1);
+   for(const ex of [-.255,.255]) mesh(new THREE.SphereGeometry(.065,12,10),skinTone,ex,2.15,0);
+   for(const ex of [-.09,.09]){mesh(new THREE.SphereGeometry(.026,10,8),white,ex,2.18,.235);mesh(new THREE.SphereGeometry(.013,8,6),dark,ex,2.18,.258);}
+   mesh(new THREE.SphereGeometry(.045,12,10),skinTone,0,2.09,.25,.8,1,1);
+   mesh(new THREE.SphereGeometry(.16,16,10,0,Math.PI*2,0,Math.PI*.52),beard,0,2.015,.075,1,.65,.8);
+   // kollarda dirsek ve eller; bacaklar ayrı pantolon paçaları ve ayakkabılar
+   for(const side of [-1,1]){
+     const arm=mesh(new THREE.CapsuleGeometry(.105,.48,5,10),shirt,side*.39,1.32,.015);arm.rotation.z=side*.12;
+     mesh(new THREE.SphereGeometry(.095,12,10),skinTone,side*.43,1.02,.04);
+     mesh(new THREE.CapsuleGeometry(.12,.48,5,10),pants,side*.15,.52,0);
+     mesh(new THREE.BoxGeometry(.24,.13,.42),shoeMat,side*.15,.13,.075);
+   }
+   return g;
+ }
+ function makePerson(x,z,shirtColor,pantsColor=0x343c49,beardColor=0x382820){
+   const g=createResident(shirtColor,pantsColor,true,beardColor);scene.add(g);g.position.set(x,0,z);
    people.push({g,originX:x,originZ:z,phase:Math.random()*6,lines:["Selam! Mahalleye hoş geldin.","Marketin önünden geçersen güzel şeyler bulursun.","Adana sıcağında bol bol su iç!"],talks:0});
  }
- makePerson(-2.5,-15,0x4d82c4);makePerson(2.6,4,0xd36b43);makePerson(-2.2,23,0x548c57);
- const kebabSeller={g:new THREE.Group(),originX:-11.5,originZ:8.7,phase:0,lines:['Buyur evlat, Adana’nın kebapçısıyız. Kebaplar adamın enerjisini yerine getirir!'],talks:0};scene.add(kebabSeller.g);kebabSeller.g.position.set(kebabSeller.originX,0,kebabSeller.originZ);
- const sellerBody=new THREE.Mesh(new THREE.CapsuleGeometry(.32,.58,5,10),mat(0x8b3d2c));sellerBody.position.y=1.2;kebabSeller.g.add(sellerBody);const sellerHead=new THREE.Mesh(new THREE.SphereGeometry(.3,16,12),skin);sellerHead.position.y=2;kebabSeller.g.add(sellerHead);const sellerHair=new THREE.Mesh(new THREE.SphereGeometry(.305,16,8,0,Math.PI*2,0,Math.PI*.48),hair);sellerHair.position.y=2.12;kebabSeller.g.add(sellerHair);people.push(kebabSeller);
+ makePerson(-2.5,-15,0x4d82c4,0x303844);makePerson(2.6,4,0xc46b43,0x252b35);makePerson(-2.2,23,0x548c57,0x343d4a);
+ const kebabSeller={g:createResident(0x8b3d2c,0x30343b,true,0x29211d),originX:-11.5,originZ:8.7,phase:0,lines:['Buyur evlat, Adana’nın kebapçısıyız. Kebaplar adamın enerjisini yerine getirir!'],talks:0};scene.add(kebabSeller.g);kebabSeller.g.position.set(kebabSeller.originX,0,kebabSeller.originZ);people.push(kebabSeller);
  const talkBtn=document.getElementById('talkbtn'),dialog=document.getElementById('dialog');
  const kebabBuy=document.getElementById('kebabBuy');
  let nearbyPerson=null,dialogTimer=0;
