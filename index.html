@@ -94,7 +94,8 @@
   #redGuy:before{background:radial-gradient(circle at 35% 28%,#e8b995,#bd7958 72%,#8e533d)}
   #greenGuy:before{background:radial-gradient(circle at 35% 28%,#e8b995,#bd7958 72%,#8e533d)}
 
-#carControls .steer{width:68px;height:64px;border:2px solid #ffffffaa;border-radius:16px;background:#263746dd;color:white;font-size:28px;font-weight:1000;touch-action:none}#carSpeed{font-variant-numeric:tabular-nums}
+#carControls .steer{width:62px;height:58px;border:2px solid #ffffffaa;border-radius:16px;background:#263746dd;color:white;font-size:25px;font-weight:1000;touch-action:none}#carSpeed{font-variant-numeric:tabular-nums}
+  #carDrive{position:fixed;left:148px;bottom:25px;z-index:10;display:none;gap:8px}#carDrive button{min-width:76px;height:58px;border:2px solid #ffffffaa;border-radius:14px;background:#1c6547eF;color:#fff;font-weight:1000;font-size:14px;touch-action:none}#carDrive #reverseBtn{background:#8b3c35ee}
 </style>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script>
 </head>
@@ -128,7 +129,7 @@
 <div id="help">5 görevi istediğin sırayla yap, para kazan.<br>ARABA: yakında bin / in.<br>Mahalleli: yaklaş ve KONUŞ.<br>Kebapçıya yaklaş ve Rüstem Usta ile konuş.<br>Sağ tarafı sürükle: kamera.</div>
 <div id="joy"><div id="knob"></div></div>
 <button id="jump">ZIPLA</button>
-<div id="carControls" style="display:none;position:fixed;right:18px;bottom:22px;z-index:9;gap:12px;align-items:center"><button id="steerLeft" class="steer">◀</button><button id="steerRight" class="steer">▶</button></div><div id="carSpeed" style="display:none;position:fixed;right:18px;top:58px;z-index:9;background:#101820dd;color:#fff;padding:9px 13px;border-radius:12px;font-weight:900">HIZ: 0 KM/SA</div>
+<div id="carControls" style="display:none;position:fixed;right:18px;bottom:22px;z-index:9;gap:12px;align-items:center"><button id="steerLeft" class="steer">◀</button><button id="steerRight" class="steer">▶</button></div><div id="carDrive"><button id="forwardBtn">İLERİ ▲</button><button id="reverseBtn">▼ GERİ</button></div><div id="carSpeed" style="display:none;position:fixed;right:18px;top:58px;z-index:9;background:#101820dd;color:#fff;padding:9px 13px;border-radius:12px;font-weight:900">HIZ: 0 KM/SA</div>
 <button id="carbtn" style="position:fixed;right:112px;bottom:42px;width:82px;height:58px;border:0;border-radius:16px;background:#37c879;color:#07351d;font-weight:900;box-shadow:0 4px 0 #16864b">ARABA</button>
 <div id="mission" style="position:fixed;left:50%;top:48px;transform:translateX(-50%);background:#fffde8e8;color:#382b16;padding:8px 13px;border-radius:12px;font-weight:800;font-size:13px;text-align:center">GÖREV 1: Marketin önüne git</div>
 <div id="note">Yürürken joystick • Arabada joystick gaz/fren, oklar direksiyon • Sağ taraf: kamera • ARABA: bin/in • KONUŞ: mahalleliyle sohbet • Market: ÜRÜNLERE BAK</div>
@@ -408,7 +409,7 @@
  const roofRail=new THREE.Mesh(new THREE.BoxGeometry(1.55,.06,2.7),chrome);roofRail.position.set(0,2.64,-.45);car.add(roofRail);
  // camera and movement
  const joy=document.getElementById('joy'),knob=document.getElementById('knob'),jump=document.getElementById('jump');
- let input={x:0,y:0},drag=false,jumping=false,vy=0,walkPhase=0,steerInput=0,carVelocity=0;
+ let input={x:0,y:0},drag=false,jumping=false,vy=0,walkPhase=0,steerInput=0,carVelocity=0,carThrottle=0;
  function setJoy(e){const r=joy.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;let dx=e.clientX-cx,dy=e.clientY-cy;const len=Math.hypot(dx,dy),max=38;if(len>max){dx=dx/len*max;dy=dy/len*max;}input.x=dx/max;input.y=dy/max;knob.style.transform=`translate(${dx}px,${dy}px)`;}
  joy.addEventListener('pointerdown',e=>{drag=true;joy.setPointerCapture(e.pointerId);setJoy(e);});
  joy.addEventListener('pointermove',e=>{if(drag)setJoy(e);});
@@ -419,6 +420,9 @@
  const steerLeft=document.getElementById('steerLeft'),steerRight=document.getElementById('steerRight');
  function bindSteer(btn,value){btn.addEventListener('pointerdown',e=>{e.preventDefault();steerInput=value;btn.setPointerCapture(e.pointerId);});const off=()=>{if(steerInput===value)steerInput=0;};btn.addEventListener('pointerup',off);btn.addEventListener('pointercancel',off);btn.addEventListener('lostpointercapture',off);}
  bindSteer(steerLeft,-1);bindSteer(steerRight,1);
+ const carDrive=document.getElementById('carDrive');
+ function bindDrive(btn,value){const on=e=>{e.preventDefault();carThrottle=value;try{btn.setPointerCapture(e.pointerId);}catch(_){}};const off=()=>{if(carThrottle===value)carThrottle=0;};btn.addEventListener('pointerdown',on);btn.addEventListener('pointerup',off);btn.addEventListener('pointercancel',off);btn.addEventListener('lostpointercapture',off);}
+ bindDrive(document.getElementById('forwardBtn'),1);bindDrive(document.getElementById('reverseBtn'),-1);
  const keys={};addEventListener('keydown',e=>keys[e.key.toLowerCase()]=true);addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
  // A few friendly neighborhood pedestrians
  const people=[];
@@ -456,14 +460,17 @@
    mesh(new THREE.BoxGeometry(.34,.27,.045),sm(shirtColor),-.17,1.42,.29);
    mesh(new THREE.BoxGeometry(.34,.27,.045),sm(shirtColor),.17,1.42,.29);
    for(const yy of [1.48,1.34,1.20]) mesh(new THREE.SphereGeometry(.022,8,6),sm(0xe4d6bb),0,yy,.31);
+   g.userData.limbs=[];
+   // Kaydedilen kol ve bacaklar mahallelilerin yürüyüş animasyonunda sallanır.
+   g.traverse(o=>{if(o.isMesh && o.geometry && (o.geometry.type==='CapsuleGeometry'))g.userData.limbs.push(o);});
    return g;
  }
  function makePerson(x,z,shirtColor,pantsColor=0x343c49,beardColor=0x382820,belly=false){
    const g=createResident(shirtColor,pantsColor,belly,beardColor);scene.add(g);g.position.set(x,0,z);
-   people.push({g,originX:x,originZ:z,phase:Math.random()*6,lines:["Selam! Mahalleye hoş geldin.","Marketin önünden geçersen güzel şeyler bulursun.","Adana sıcağında bol bol su iç!"],talks:0});
+   people.push({g,originX:x,originZ:z,phase:Math.random()*6,walkPhase:Math.random()*6,lines:["Selam! Mahalleye hoş geldin.","Marketin önünden geçersen güzel şeyler bulursun.","Adana sıcağında bol bol su iç!"],talks:0,hitUntil:0,respawnAt:0,stunned:false});
  }
  makePerson(-2.5,-15,0x4d82c4,0x303844,0x382820,false);makePerson(2.6,4,0xc46b43,0x252b35,0x382820,true);makePerson(-2.2,23,0x548c57,0x343d4a,0x382820,false);makePerson(5.2,-25,0xb9a14e,0x303b48,0x382820,false);makePerson(-5.1,31,0x9b6ab5,0x30343b,0x382820,true);
- const kebabSeller={g:createResident(0x8b3d2c,0x30343b,true,0x29211d),originX:-11.5,originZ:8.7,phase:0,lines:['Buyur evlat, Adana’nın kebapçısıyız. Kebaplar adamın enerjisini yerine getirir!'],talks:0};scene.add(kebabSeller.g);kebabSeller.g.position.set(kebabSeller.originX,0,kebabSeller.originZ);people.push(kebabSeller);
+ const kebabSeller={g:createResident(0x8b3d2c,0x30343b,true,0x29211d),originX:-11.5,originZ:8.7,phase:0,lines:['Buyur evlat, Adana’nın kebapçısıyız. Kebaplar adamın enerjisini yerine getirir!'],talks:0,hitUntil:0,respawnAt:0,stunned:false};scene.add(kebabSeller.g);kebabSeller.g.position.set(kebabSeller.originX,0,kebabSeller.originZ);people.push(kebabSeller);
  const talkBtn=document.getElementById('talkbtn'),dialog=document.getElementById('dialog');
  const kebabBuy=document.getElementById('kebabBuy');
  let nearbyPerson=null,dialogTimer=0;
@@ -471,9 +478,16 @@
    if(nearbyPerson===kebabSeller){
      dialog.innerHTML='<div class="speaker">RÜSTEM USTA</div><div>Buyur evlat, Adana’nın kebapçısıyız. Kebaplar adamın enerjisini yerine getirir!</div><div class="dialogActions"><button type="button" class="buyChoice" data-dialog-action="buy">KEBAP AL · 120 TL</button><button type="button" class="byeChoice" data-dialog-action="bye">GÖRÜŞÜRÜZ USTA</button></div>';
      dialog.style.display='block';dialogTimer=0;
-   }else{const line=nearbyPerson.lines[nearbyPerson.talks%nearbyPerson.lines.length];nearbyPerson.talks++;dialog.textContent='Mahalleli: '+line;dialog.style.display='block';dialogTimer=5;}
+   }else{dialog.innerHTML='<div class="speaker">MAHALLELİ</div><div>Kolay gelsin genç, bir ihtiyacın mı var?</div><div class="dialogActions"><button class="buyChoice" data-dialog-action="beg">50 KURUŞ İSTE</button><button class="byeChoice" data-dialog-action="bye">VAZGEÇ</button></div>';dialog.style.display='block';dialogTimer=0;}
  });
- dialog.addEventListener('pointerdown',e=>{const action=e.target&&e.target.dataset?e.target.dataset.dialogAction:null;if(!action)return;e.preventDefault();e.stopPropagation();if(action==='bye'){dialog.style.display='none';dialog.innerHTML='';dialogTimer=0;return;}if(action==='buy'){if(money>=120){addMoney(-120);kebapCount++;dialog.innerHTML='<div class="speaker">RÜSTEM USTA</div><div>Afiyet olsun evlat! Adana kebabın hazır. Kebap sayın: '+kebapCount+'</div><div class="dialogActions"><button type="button" class="byeChoice" data-dialog-action="bye">GÖRÜŞÜRÜZ USTA</button></div>';}else{dialog.innerHTML='<div class="speaker">RÜSTEM USTA</div><div>Evlat, kebap 120 TL. Önce biraz para kazan.</div><div class="dialogActions"><button type="button" class="buyChoice" data-dialog-action="buy">TEKRAR DENE · 120 TL</button><button type="button" class="byeChoice" data-dialog-action="bye">GÖRÜŞÜRÜZ USTA</button></div>';}}});
+ dialog.addEventListener('pointerdown',e=>{const action=e.target&&e.target.dataset?e.target.dataset.dialogAction:null;if(!action)return;e.preventDefault();e.stopPropagation();if(action==='bye'){dialog.style.display='none';dialog.innerHTML='';dialogTimer=0;return;}if(action==='beg'){
+   // 40% 20 TL, 35% tersleme, 25% 30 TL: toplam %100.
+   const roll=Math.random()*100;
+   if(roll<40){addMoney(20);dialog.innerHTML='<div class="speaker">MAHALLELİ</div><div>Al bakalım, git kendine bi şeyler al.</div><div class="dialogActions"><button class="byeChoice" data-dialog-action="bye">SAĞ OL</button></div>';}
+   else if(roll<75){dialog.innerHTML='<div class="speaker">MAHALLELİ</div><div>Ayağın bacağın tutuyor, git çalış!</div><div class="dialogActions"><button class="byeChoice" data-dialog-action="bye">PEKİ</button></div>';}
+   else{addMoney(30);dialog.innerHTML='<div class="speaker">MAHALLELİ</div><div>Al bakalım, bugün bendensin.</div><div class="dialogActions"><button class="byeChoice" data-dialog-action="bye">EYVALLAH</button></div>';}
+   dialogTimer=0;return;
+ }if(action==='buy'){if(money>=120){addMoney(-120);kebapCount++;dialog.innerHTML='<div class="speaker">RÜSTEM USTA</div><div>Afiyet olsun evlat! Adana kebabın hazır. Kebap sayın: '+kebapCount+'</div><div class="dialogActions"><button type="button" class="byeChoice" data-dialog-action="bye">GÖRÜŞÜRÜZ USTA</button></div>';}else{dialog.innerHTML='<div class="speaker">RÜSTEM USTA</div><div>Evlat, kebap 120 TL. Önce biraz para kazan.</div><div class="dialogActions"><button type="button" class="buyChoice" data-dialog-action="buy">TEKRAR DENE · 120 TL</button><button type="button" class="byeChoice" data-dialog-action="bye">GÖRÜŞÜRÜZ USTA</button></div>';}}});
  const carBtn=document.getElementById('carbtn');
  const mission=document.getElementById('mission');
  let driving=false;
@@ -491,10 +505,10 @@
    e.preventDefault();
    const distance=Math.hypot(player.position.x-car.position.x,player.position.z-car.position.z);
    if(!driving && distance<5.5){
-     driving=true;player.visible=false;carBtn.textContent='İN';mission.textContent='ARABA KULLANIYORSUN';carControls.style.display='flex';carSpeedEl.style.display='block';joy.style.opacity='.45';jump.style.display='none';carVelocity=0;
+     driving=true;player.visible=false;carBtn.textContent='İN';mission.textContent='ARABA KULLANIYORSUN';carControls.style.display='flex';carDrive.style.display='flex';carSpeedEl.style.display='block';joy.style.display='none';jump.style.display='none';carVelocity=0;carThrottle=0;
    } else if(driving){
      driving=false;player.visible=true;player.position.x=car.position.x+1.8;player.position.z=car.position.z;
-     carBtn.textContent='ARABA';carControls.style.display='none';carSpeedEl.style.display='none';joy.style.opacity='1';jump.style.display='block';steerInput=0;carVelocity=0;refreshMissions();
+     carBtn.textContent='ARABA';carControls.style.display='none';carDrive.style.display='none';carSpeedEl.style.display='none';joy.style.display='block';joy.style.opacity='1';jump.style.display='block';steerInput=0;carThrottle=0;carVelocity=0;refreshMissions();
    } else {
      mission.textContent='Arabaya yaklaşınca ARABA düğmesine bas';
    }
@@ -537,7 +551,7 @@
    const mover=driving?car:player;
    if(driving){
      // Vehicle-like controls: joystick vertical accelerates/brakes; arrows steer gradually.
-     const throttle=THREE.MathUtils.clamp(-input.y,-1,1);
+     const throttle=carThrottle;
      const desiredVelocity=throttle>=0?throttle*12:throttle*5;
      carVelocity=THREE.MathUtils.damp(carVelocity,desiredVelocity,throttle===0?1.7:3.2,dt);
      const steering=steerInput || input.x;
@@ -562,13 +576,27 @@
    mover.position.z=THREE.MathUtils.clamp(mover.position.z,-68,68);
    if(!driving && (jumping||player.position.y>.001)){vy-=16*dt;player.position.y+=vy*dt;if(player.position.y<=0){player.position.y=0;vy=0;jumping=false;}}
    if(!driving){const air=player.position.y>.05;arm1.rotation.z=air?-.65:-.12;arm2.rotation.z=air?.65:.12;}
-   people.forEach((p,i)=>{if(p===kebabSeller){p.g.position.x=p.originX;p.g.position.z=p.originZ;}else{p.g.position.x=p.originX+Math.sin(clock.elapsedTime*.55+p.phase)*.75;p.g.position.z=p.originZ+Math.cos(clock.elapsedTime*.4+p.phase)*.8;}});
+   people.forEach((p,i)=>{
+     const now=clock.elapsedTime;
+     if(p.respawnAt && now>=p.respawnAt){p.g.visible=true;p.g.position.set(p.originX,0,p.originZ);p.respawnAt=0;p.hitUntil=0;p.stunned=false;}
+     if(p.stunned){if(p.hitUntil && now>=p.hitUntil){p.g.visible=false;p.respawnAt=now+10;p.hitUntil=0;}return;}
+     if(p===kebabSeller){p.g.position.x=p.originX;p.g.position.z=p.originZ;return;}
+     const phase=now*.55+p.phase;
+     p.g.position.x=p.originX+Math.sin(phase)*1.25;
+     p.g.position.z=p.originZ+Math.cos(now*.42+p.phase)*1.05;
+     p.g.rotation.y=Math.atan2(Math.cos(phase)*.7,-Math.sin(now*.42+p.phase)*.4);
+     const swing=Math.sin(now*5+p.phase)*.32;
+     p.g.userData.limbs.forEach((limb,j)=>{limb.rotation.x=swing*(j%2?1:-1);});
+   });
+   // Çarpışma arcade tarzında, kan/grafik yaralanma olmadan kısa bir sendeleme olarak gösterilir.
+   if(driving && Math.abs(carVelocity)>1.2){people.forEach(p=>{if(p===kebabSeller||p.stunned||!p.g.visible)return;const d=Math.hypot(car.position.x-p.g.position.x,car.position.z-p.g.position.z);if(d<2.15){p.stunned=true;p.hitUntil=clock.elapsedTime+3;p.g.position.x+=Math.sin(car.rotation.y)*1.8;p.g.position.z+=Math.cos(car.rotation.y)*1.8;p.g.rotation.z=.65;dialog.innerHTML='<div class="speaker">MAHALLELİ</div><div>Yavaş la, ne yaptın! Seni şikâyet edeceğim! Jandarmayı aradım!</div>';dialog.style.display='block';dialogTimer=3;}});}
+   
    nearbyPerson=null;let nearest=Infinity;if(!driving){people.forEach(p=>{const d=Math.hypot(player.position.x-p.g.position.x,player.position.z-p.g.position.z);if(d<nearest){nearest=d;nearbyPerson=p;}});}if(nearest<4){talkBtn.style.display='block';talkBtn.textContent=nearbyPerson===kebabSeller?'RÜSTEM USTA':'KONUŞ';}else{talkBtn.style.display='none';talkBtn.textContent='KONUŞ';}if(dialogTimer>0){dialogTimer-=dt;if(dialogTimer<=0)dialog.style.display='none';}
    const distToMarket=Math.hypot(mover.position.x-market.position.x,mover.position.z-market.position.z);
    const distToPark=Math.hypot(mover.position.x-park.position.x,mover.position.z-park.position.z);
    // Every objective is independent: complete them in any order.
    if(distToMarket<5)completeMission('market',100);
-   if(nearbyPerson && nearest<3.5 && dialogTimer>0 && nearbyPerson!==kebabSeller)completeMission('talk',50);
+   if(nearbyPerson && nearest<3.5 && dialog.style.display==='block' && nearbyPerson!==kebabSeller)completeMission('talk',50);
    if(distToPark<8)completeMission('park',75);
    if(driving)completeMission('car',100);
    if(nearbyPerson===kebabSeller && nearest<3.5 && dialog.style.display==='block')completeMission('kebab',125);
