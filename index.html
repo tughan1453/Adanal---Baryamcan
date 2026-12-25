@@ -29,14 +29,14 @@
   /* Açılış ekranı: haydut maskeli karakterler ve stilize, işlevsiz dekoratif aksesuarlar */
   .menuTitle{position:absolute;top:9%;left:0;right:0;font-size:clamp(30px,6vw,64px);font-weight:1000;letter-spacing:2px;text-shadow:0 5px 0 #8e2d1c,0 9px 20px #000;z-index:4}
   .menuTitle span{color:#ffc34e}
-  .maskGuy{position:absolute;top:30%;width:clamp(78px,15vw,150px);height:clamp(130px,31vh,240px);border-radius:48% 48% 18% 18%;background:linear-gradient(145deg,#344454,#111923);box-shadow:0 12px 24px #0009;z-index:2}
-  .maskGuy:before{content:"";position:absolute;top:7%;left:13%;width:74%;height:48%;border-radius:44% 44% 38% 38%;background:var(--mask);box-shadow:inset 0 -12px 0 #0006,inset 0 5px 8px #ffffff25}
-  .maskGuy:after{content:"";position:absolute;top:25%;left:25%;width:50%;height:10%;border-radius:50%;background:#080d12;box-shadow:0 3px 0 #ffffff55,0 0 0 3px #171d24}
+   .maskGuy{position:absolute;top:30%;width:clamp(78px,15vw,150px);height:clamp(130px,31vh,240px);border-radius:48% 48% 18% 18%;background:linear-gradient(145deg,#3c4a58,#101720);box-shadow:0 12px 24px #0009;z-index:2}
+  .maskGuy:before{content:"";position:absolute;top:7%;left:10%;width:80%;height:55%;border-radius:48% 48% 36% 36%;background:var(--mask);box-shadow:inset 0 -12px 0 #0007,inset 0 5px 8px #ffffff25;border:2px solid #111923}
+  .maskGuy:after{content:"";position:absolute;top:27%;left:20%;width:60%;height:13%;border-radius:8px 8px 13px 13px;background:#080d12;box-shadow:0 3px 0 #ffffff55,0 0 0 3px #171d24,0 30px 0 -8px #111923}
   #redGuy{left:7%;--mask:linear-gradient(145deg,#e13b46,#79101d)}#greenGuy{right:7%;--mask:linear-gradient(145deg,#35c979,#07572e)}
-  .menuProp{position:absolute;top:42%;width:clamp(90px,24vw,260px);height:clamp(12px,2.5vh,22px);z-index:3;border-radius:12px;background:linear-gradient(90deg,#f7f7f2 0%,#c9d0d4 45%,#fff 100%);box-shadow:0 4px 10px #0008;}
-  .menuProp:before{content:"";position:absolute;left:35%;top:-5px;width:35%;height:calc(100% + 10px);border-radius:8px;background:linear-gradient(90deg,#704526,#a87343,#59351f);}
-  .menuProp:after{content:"";position:absolute;right:-1px;top:3px;width:14%;height:calc(100% - 6px);border-radius:2px 9px 9px 2px;background:#f1f3f2;}
-  #leftProp{left:0;transform:rotate(-20deg);transform-origin:right center}#rightProp{right:0;transform:rotate(20deg);transform-origin:left center}
+   .menuProp{position:absolute;top:43%;width:clamp(112px,25vw,250px);height:clamp(19px,3.1vh,28px);z-index:3;border-radius:8px;background:linear-gradient(90deg,#e7ecef,#9daab3 48%,#f6f7f8);box-shadow:0 4px 10px #0008;border:2px solid #202a34;}
+  .menuProp:before{content:"";position:absolute;left:28%;top:-7px;width:24%;height:calc(100% + 14px);border-radius:5px;background:linear-gradient(90deg,#453020,#96683d,#50351f);border:2px solid #2b2018;}
+  .menuProp:after{content:"";position:absolute;right:0;top:3px;width:16%;height:calc(100% - 6px);border-radius:3px 8px 8px 3px;background:#e7ecef;box-shadow:inset 0 0 0 2px #64717b;}
+  #leftProp{left:1%;transform:rotate(-13deg);transform-origin:right center}#rightProp{right:1%;transform:rotate(13deg);transform-origin:left center}
   #menuCar{position:absolute;bottom:17%;width:min(42vw,360px);height:auto;z-index:3;filter:drop-shadow(0 9px 8px #0009)}
   #startBtn{position:absolute;bottom:5%;z-index:5;border:0;border-radius:18px;padding:14px 48px;background:linear-gradient(#ffd76b,#e18b24);color:#2b1906;font-size:clamp(20px,4vw,30px);font-weight:1000;box-shadow:0 6px 0 #8b4d12}
   body:not(.playing) #hud,body:not(.playing) #money,body:not(.playing) #help,body:not(.playing) #joy,body:not(.playing) #jump,body:not(.playing) #note,body:not(.playing) #shopbtn,body:not(.playing) #talkbtn,body:not(.playing) #kebabBuy,body:not(.playing) #carbtn,body:not(.playing) #mission{display:none!important}
@@ -71,8 +71,8 @@
 <div id="hud">ADANA BAYRAMCAN</div>
 <div id="money">PARA: 0 TL</div>
 <button id="shopbtn">ÜRÜNLERE BAK</button>
-<button id="talkbtn">KONUŞ</button><button id="kebabBuy" style="position:fixed;right:18px;bottom:270px;padding:12px 14px;border:0;border-radius:14px;background:#f2a35b;color:#3a1b08;font-weight:900;display:none;z-index:7">KEBAP AL · 120 TL</button><div id="dialog"></div>
-<div id="help">5 görevi istediğin sırayla yap, para kazan.<br>ARABA: yakında bin / in.<br>Mahalleli: yaklaş ve KONUŞ.<br>Sağ tarafı sürükle: kamera.</div>
+<button id="talkbtn">KONUŞ</button><button id="kebabBuy" style="position:fixed;right:18px;bottom:270px;padding:14px 16px;border:2px solid #6b3517;border-radius:14px;background:#ffbd63;color:#3a1b08;font-weight:1000;display:none;z-index:15;box-shadow:0 4px 0 #9c5a25;touch-action:manipulation">KEBAP AL · 120 TL</button><div id="dialog"></div>
+<div id="help">5 görevi istediğin sırayla yap, para kazan.<br>ARABA: yakında bin / in.<br>Mahalleli: yaklaş ve KONUŞ.<br>Kebapçıya yaklaş: KEBAP AL.<br>Sağ tarafı sürükle: kamera.</div>
 <div id="joy"><div id="knob"></div></div>
 <button id="jump">ZIPLA</button>
 <button id="carbtn" style="position:fixed;right:112px;bottom:42px;width:82px;height:58px;border:0;border-radius:16px;background:#37c879;color:#07351d;font-weight:900;box-shadow:0 4px 0 #16864b">ARABA</button>
@@ -277,7 +277,8 @@
  document.querySelectorAll('#shopItems button').forEach(b=>b.addEventListener('pointerdown',e=>{e.preventDefault();const price=Number(b.dataset.price),item=b.dataset.item;if(money>=price){addMoney(-price);mission.textContent=item.toUpperCase()+' ALDIN! -'+price+' TL';}else{mission.textContent='YETERLİ PARAN YOK! '+price+' TL GEREKİYOR';}}));
  shopBtn.addEventListener('pointerdown',e=>{e.preventDefault();shopPanel.style.display='block';});
  document.getElementById('closeShop').addEventListener('pointerdown',e=>{e.preventDefault();shopPanel.style.display='none';});
- kebabBuy.addEventListener('pointerdown',e=>{e.preventDefault();if(kebabBuy.dataset.busy==='1')return;kebabBuy.dataset.busy='1';setTimeout(()=>kebabBuy.dataset.busy='0',450);if(money>=120){addMoney(-120);dialog.textContent='Afiyet olsun evlat! Adana kebabın hazır.';dialog.style.display='block';dialogTimer=5;}else{dialog.textContent='Bir Adana kebap 120 TL evlat. Paran yetmiyor.';dialog.style.display='block';dialogTimer=5;}});
+ let kebapCount=0;
+ kebabBuy.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(kebabBuy.dataset.busy==='1')return;kebabBuy.dataset.busy='1';setTimeout(()=>kebabBuy.dataset.busy='0',450);if(money>=120){addMoney(-120);kebapCount++;dialog.textContent='Afiyet olsun evlat! Adana kebabın hazır. Çantandaki kebap: '+kebapCount;dialog.style.display='block';dialogTimer=5;}else{dialog.textContent='Bir Adana kebap 120 TL evlat. Önce görevlerden para kazan.';dialog.style.display='block';dialogTimer=5;}});
  const startMenu=document.getElementById('startMenu');let gameStarted=false;
  document.getElementById('startBtn').addEventListener('pointerdown',e=>{e.preventDefault();gameStarted=true;startMenu.style.display='none';document.body.classList.add('playing');});
  refreshMissions();
@@ -324,7 +325,7 @@
    if(driving)completeMission('car',100);
    if(nearbyPerson===kebabSeller && nearest<3.5 && dialogTimer>0)completeMission('kebab',125);
    shopBtn.style.display=gameStarted&&distToMarket<7?'block':'none';
-   const nearKebab=Math.hypot(player.position.x-kebabShop.position.x,player.position.z-kebabShop.position.z)<7.0;
+   const nearKebab=Math.hypot(player.position.x-kebabSeller.g.position.x,player.position.z-kebabSeller.g.position.z)<10.5;
    kebabBuy.style.display=gameStarted&&!driving&&nearKebab?'block':'none';
    if(driving && moving){wheels.forEach(w=>w.rotation.x+=dt*9);}
    const target=new THREE.Vector3(mover.position.x,2.1,mover.position.z);
