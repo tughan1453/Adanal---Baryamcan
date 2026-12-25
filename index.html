@@ -47,6 +47,31 @@
   #shopPanel h2{margin:0 0 10px;text-align:center}#shopItems{display:grid;grid-template-columns:1fr 1fr;gap:8px}#shopItems button,#closeShop{border:0;border-radius:12px;padding:12px 8px;font-weight:900;background:#f0c36d;color:#38230b}#closeShop{display:block;width:100%;margin-top:10px;background:#a94b37;color:white}
   #rotateNotice{display:none;position:fixed;inset:0;background:#17212bee;color:white;z-index:20;align-items:center;justify-content:center;text-align:center;padding:28px;font-weight:800;font-size:20px}
   @media (orientation:portrait){#rotateNotice{display:flex}}
+
+  /* Revize menü: doğal tenli, yarım yüz üçgen maskeli karakterler ve oyuncak airsoft replikası siluetleri */
+  .maskGuy{top:28%;width:clamp(105px,18vw,165px);height:clamp(245px,43vh,340px);border-radius:0;background:none;filter:drop-shadow(0 12px 12px #0009)}
+  .maskGuy:before{top:1%;left:17%;width:66%;height:36%;border-radius:47% 47% 43% 43%;background:linear-gradient(135deg,#f5cba8 0%,#d99c75 72%,#bd805c 100%);border:2px solid #704a37;box-shadow:inset -5px -5px 8px #8d553b33;z-index:2}
+  .maskGuy:after{top:4%;left:17%;width:66%;height:33%;clip-path:polygon(0 0,100% 0,0 100%);border:0;border-radius:0;background:var(--mask);filter:drop-shadow(2px 3px 3px #0009);z-index:4}
+  .hair{position:absolute;top:0;left:17%;width:66%;height:10%;border-radius:55% 55% 10% 10%;background:linear-gradient(#241a16,#493024);z-index:3}
+  .faceEyes{top:18%;left:47%;width:8px;height:6px;background:#302016;box-shadow:15px 1px 0 #302016;z-index:5}
+  .neck{position:absolute;top:34%;left:43%;width:14%;height:7%;background:#d99c75;border-radius:4px;z-index:1}
+  .torso{position:absolute;top:39%;left:12%;width:76%;height:48%;border-radius:28px 28px 18px 18px;background:linear-gradient(100deg,#27394b,#40576d 48%,#1e2c3b);border:2px solid #172431;box-shadow:inset 0 8px 12px #ffffff12;z-index:1}
+  .arm{position:absolute;top:43%;width:18%;height:39%;border-radius:18px;background:linear-gradient(90deg,#26394c,#435c72);border:2px solid #172431;z-index:0}
+  .armL{left:0;transform:rotate(7deg)}.armR{right:0;transform:rotate(-7deg)}
+  #redGuy{left:8%;--mask:linear-gradient(145deg,#e83d49,#a70e24)}#greenGuy{right:8%;--mask:linear-gradient(145deg,#36c979,#08733c)}
+  .menuProp{top:53%;width:clamp(125px,25vw,225px);height:42px;border:0;background:none;border-radius:0;box-shadow:none;z-index:6}
+  .menuProp:before,.menuProp:after{display:none}
+  .toyStock{position:absolute;left:0;top:11px;width:24%;height:20px;border-radius:5px 2px 2px 5px;background:linear-gradient(#ef8a30,#b94f16);border:2px solid #71330f}
+  .toyBody{position:absolute;left:22%;top:5px;width:39%;height:28px;border-radius:8px 5px 5px 8px;background:linear-gradient(#586b79,#263745 55%,#17232e);border:2px solid #101a23;box-shadow:inset 0 3px 3px #ffffff24}
+  .toyBarrel{position:absolute;left:57%;top:14px;width:34%;height:10px;border-radius:2px;background:linear-gradient(#dce3e8,#87949c 50%,#46535d);border:1px solid #202c35}
+  .toyTip{position:absolute;left:89%;top:11px;width:10%;height:16px;border-radius:3px;background:#ff8a24;border:2px solid #8e4315}
+  .toyGrip{position:absolute;left:39%;top:28px;width:13%;height:21px;transform:skew(-12deg);border-radius:2px 2px 6px 6px;background:linear-gradient(90deg,#ef8a30,#b84d17);border:2px solid #71330f}
+  .toySight{position:absolute;left:40%;top:0;width:18%;height:7px;border-radius:3px 3px 0 0;background:#f0a13d;border:1px solid #6d3c17}
+  #leftProp{left:3%;transform:none;transform-origin:center}#rightProp{right:3%;transform:scaleX(-1);transform-origin:center}
+  #menuCar{bottom:15%;width:min(39vw,330px)}
+  #startBtn{bottom:4%;padding:13px 50px}
+  @media(max-height:650px){.maskGuy{top:24%;height:42vh}.menuProp{top:52%}#menuCar{bottom:13%;width:min(30vw,260px)}#startBtn{bottom:3%;padding:9px 36px}}
+
 </style>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script>
 </head>
@@ -54,8 +79,9 @@
 <canvas id="game"></canvas>
 <div id="startMenu">
   <div class="menuTitle">ADANALI <span>BAYRAMCAN</span></div>
-  <div id="redGuy" class="maskGuy"><span class="faceEyes"></span></div><div id="greenGuy" class="maskGuy"><span class="faceEyes"></span></div>
-  <div id="leftProp" class="menuProp" aria-hidden="true"></div><div id="rightProp" class="menuProp" aria-hidden="true"></div>
+  <div id="redGuy" class="maskGuy"><span class="hair"></span><span class="faceEyes"></span><span class="neck"></span><span class="torso"></span><span class="arm armL"></span><span class="arm armR"></span></div>
+  <div id="greenGuy" class="maskGuy"><span class="hair"></span><span class="faceEyes"></span><span class="neck"></span><span class="torso"></span><span class="arm armL"></span><span class="arm armR"></span></div>
+  <div id="leftProp" class="menuProp" aria-hidden="true"><i class="toyStock"></i><i class="toyBody"></i><i class="toyBarrel"></i><i class="toyTip"></i><i class="toyGrip"></i><i class="toySight"></i></div><div id="rightProp" class="menuProp" aria-hidden="true"><i class="toyStock"></i><i class="toyBody"></i><i class="toyBarrel"></i><i class="toyTip"></i><i class="toyGrip"></i><i class="toySight"></i></div>
   <svg id="menuCar" viewBox="0 0 520 210" role="img" aria-label="Polis arabası">
     <defs><linearGradient id="carPaint" x2="0" y2="1"><stop stop-color="#f9fbff"/><stop offset="1" stop-color="#b8c4d0"/></linearGradient><linearGradient id="glass" x2="0" y2="1"><stop stop-color="#8fd5ef"/><stop offset="1" stop-color="#27465d"/></linearGradient></defs>
     <ellipse cx="260" cy="183" rx="220" ry="18" fill="#000" opacity=".38"/>
@@ -148,6 +174,67 @@
    ridge.rotation.y=Math.PI/4; ridge.scale.set(1.0,.55,1.0); ridge.position.set(x,6.25,z); ridge.castShadow=true; scene.add(ridge);
    const step=new THREE.Mesh(new THREE.BoxGeometry(1.8,.22,.65),mat(0xb9a58a));step.position.set(x,0.12,z-5.05);scene.add(step);
  }
+ // Extra city dressing: balconies, window frames, AC units, storefronts and street furniture.
+ const detailMat=(c)=>new THREE.MeshStandardMaterial({color:c,roughness:.68});
+ function facadeDetail(x,y,z,w,h,color){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,.12),detailMat(color));m.position.set(x,y,z);m.castShadow=true;scene.add(m);return m;}
+ // Add balconies and framed windows to the four existing homes.
+ for(const z of [-28,28]) for(const side of [-1,1]){
+   const x=side*25;
+   for(const yy of [1.8,3.8]) for(const xx of [-2.1,2.1]){
+     facadeDetail(x+xx,yy,z+4.66,1.18,1.38,0xf1e6d3);
+     facadeDetail(x+xx,yy,z+4.74,.92,1.12,0x4d8295);
+     const sill=box(x+xx,yy-.68,z+4.82,1.35,.10,.32,0xe8d8c1);
+     const ac=box(x+xx+(xx<0?-.78:.78),yy-.25,z+4.9,.42,.38,.25,0xd7d8d5);
+   }
+   // small front balcony with rail
+   box(x,2.55,z+5.02,3.2,.12,.55,0xb7b9b7);
+   for(let bx=-1.45;bx<=1.46;bx+=.36) box(x+bx,2.92,z+5.22,.055,.62,.055,0x454b50);
+   box(x,3.22,z+5.22,3.1,.07,.07,0x454b50);
+ }
+ // Two low-rise apartment blocks make the compact town feel like a real district.
+ function apartment(x,z,wall,roof){
+   const g=new THREE.Group();scene.add(g);g.position.set(x,0,z);
+   const body=new THREE.Mesh(new THREE.BoxGeometry(11,9,8),detailMat(wall));body.position.y=4.5;body.castShadow=true;body.receiveShadow=true;g.add(body);
+   const top=new THREE.Mesh(new THREE.BoxGeometry(11.5,.35,8.5),detailMat(roof));top.position.y=9.1;g.add(top);
+   for(let floor=0;floor<3;floor++) for(let col=0;col<3;col++){
+     const wx=-3.6+col*3.6, wy=1.8+floor*2.8;
+     const frame=new THREE.Mesh(new THREE.BoxGeometry(1.65,1.65,.16),detailMat(0xe8dfd0));frame.position.set(wx,wy,4.08);g.add(frame);
+     const glass=new THREE.Mesh(new THREE.BoxGeometry(1.38,1.38,.08),detailMat(0x668fa1));glass.position.set(wx,wy,4.18);g.add(glass);
+     const sill=new THREE.Mesh(new THREE.BoxGeometry(1.9,.12,.35),detailMat(0xd1c5b2));sill.position.set(wx,wy-.88,4.22);g.add(sill);
+     const balcony=new THREE.Mesh(new THREE.BoxGeometry(2.15,.10,.72),detailMat(0x777b7c));balcony.position.set(wx,wy-.72,4.48);g.add(balcony);
+     for(let k=-2;k<=2;k++) {const rail=new THREE.Mesh(new THREE.BoxGeometry(.045,.52,.045),detailMat(0x4d5559));rail.position.set(wx+k*.42,wy-.46,4.78);g.add(rail);}
+   }
+   const entry=new THREE.Mesh(new THREE.BoxGeometry(1.25,2.2,.18),detailMat(0x684a35));entry.position.set(0,1.1,4.12);g.add(entry);
+   const sign=new THREE.Mesh(new THREE.BoxGeometry(2.2,.48,.18),detailMat(0xe9d6aa));sign.position.set(0,2.45,4.14);g.add(sign);
+   addSolid(x,z,11,8,1);
+ }
+ apartment(-36,-5,0xd8c9b4,0x9a5544); apartment(36,12,0xd2b9a0,0x765044);
+ // Sidewalk paving joints, crosswalks, curb stones and street lamps.
+ for(let z=-43;z<=43;z+=3){
+   for(const sx of [-9,9]){const joint=new THREE.Mesh(new THREE.BoxGeometry(1.85,.012,.035),detailMat(0xa99c83));joint.position.set(sx,.245,z);scene.add(joint);}
+ }
+ for(const z of [-35,-7,21,35]) for(let x=-7.5;x<=7.5;x+=1.5){
+   const stripe=new THREE.Mesh(new THREE.BoxGeometry(.82,.025,3.8),detailMat(0xe8e4d9));stripe.position.set(x,.105,z);scene.add(stripe);
+ }
+ function streetLamp(x,z){
+   const pole=new THREE.Mesh(new THREE.CylinderGeometry(.07,.11,5.2,10),detailMat(0x3f474a));pole.position.set(x,2.6,z);pole.castShadow=true;scene.add(pole);
+   const arm=new THREE.Mesh(new THREE.CylinderGeometry(.055,.07,1.2,8),detailMat(0x3f474a));arm.rotation.z=Math.PI/2;arm.position.set(x+(x<0?.48:-.48),5.05,z);scene.add(arm);
+   const shade=new THREE.Mesh(new THREE.CylinderGeometry(.28,.38,.18,12),detailMat(0x343b3d));shade.position.set(x+(x<0?.95:-.95),4.95,z);scene.add(shade);
+   const bulb=new THREE.Mesh(new THREE.SphereGeometry(.16,10,8),new THREE.MeshStandardMaterial({color:0xffe6a8,emissive:0x55401b}));bulb.position.set(x+(x<0?.95:-.95),4.82,z);scene.add(bulb);
+ }
+ for(let z=-39;z<=39;z+=13){streetLamp(-10.4,z);streetLamp(10.4,z+4);}
+ // Street trees get layered foliage rather than single ball-shaped crowns.
+ function cityTree(x,z){
+   const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.18,.28,2.2,10),detailMat(0x765035));trunk.position.set(x,1.1,z);trunk.castShadow=true;scene.add(trunk);
+   for(const [yy,scale] of [[2.3,1.05],[3.0,.82],[3.55,.55]]){const crown=new THREE.Mesh(new THREE.IcosahedronGeometry(scale,1),detailMat(yy===3.55?0x4b9650:0x347b43));crown.position.set(x,yy,z);crown.castShadow=true;scene.add(crown);}
+ }
+ for(const z of [-31,-18,-3,13,29,42]){cityTree(-12,z);cityTree(12,z+4);}
+ // A compact bus-stop shelter and public benches add everyday neighborhood detail.
+ const shelter= new THREE.Group();scene.add(shelter);shelter.position.set(14,0,-18);
+ const roofS=new THREE.Mesh(new THREE.BoxGeometry(4.8,.18,1.8),detailMat(0x46565c));roofS.position.y=2.65;shelter.add(roofS);
+ for(const xx of [-2.2,2.2]){const post=new THREE.Mesh(new THREE.BoxGeometry(.12,2.6,.12),detailMat(0x46565c));post.position.set(xx,1.3,0);shelter.add(post);}
+ const backS=new THREE.Mesh(new THREE.BoxGeometry(4.5,1.8,.08),new THREE.MeshStandardMaterial({color:0x8bb5bf,transparent:true,opacity:.55}));backS.position.set(0,1.45,-.72);shelter.add(backS);
+ const benchS=new THREE.Mesh(new THREE.BoxGeometry(3.4,.18,.48),detailMat(0x815333));benchS.position.set(0,.62,.35);shelter.add(benchS);
  // trees
  function tree(x,z){const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.18,.25,1.5,7),mat(0x80502e));trunk.position.set(x,.75,z);trunk.castShadow=true;scene.add(trunk);const crown=new THREE.Mesh(new THREE.SphereGeometry(1.05,18,14),mat(0x3d914c));crown.position.set(x,2,z);crown.castShadow=true;scene.add(crown);}
  for(let z=-40;z<=40;z+=10){tree(-8.5,z);tree(8.5,z+4);}
