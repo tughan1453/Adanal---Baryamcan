@@ -18,7 +18,7 @@
   #jump{position:fixed;right:24px;bottom:32px;width:76px;height:76px;border:0;border-radius:50%;background:#ffb52e;color:#34220b;font-weight:900;font-size:14px;box-shadow:0 4px 0 #bd7410}
   #note{position:fixed;left:50%;bottom:8px;transform:translateX(-50%);font-size:10px;color:#fff;text-shadow:0 1px 3px #333;white-space:nowrap}
   #money{position:fixed;right:12px;top:10px;background:#fffde8e8;color:#3b2b12;padding:8px 12px;border-radius:12px;font-weight:900;font-size:15px}
-  #shopbtn{position:fixed;right:18px;bottom:112px;padding:12px 14px;border:0;border-radius:14px;background:#ffe08a;color:#49320c;font-weight:900;display:none;box-shadow:0 3px 0 #bd913c}#talkbtn{position:fixed;right:18px;bottom:190px;padding:12px 16px;border:0;border-radius:14px;background:#8ed8ff;color:#12334a;font-weight:900;display:none;box-shadow:0 3px 0 #397e9e}#dialog{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);width:min(82vw,360px);background:#fffdf0;color:#2d261b;padding:13px 15px;border:3px solid #9a7045;border-radius:14px;font-weight:700;font-size:14px;display:none;box-shadow:0 4px 12px #0004;z-index:5}
+  #shopbtn{position:fixed;right:18px;bottom:112px;padding:12px 14px;border:0;border-radius:14px;background:#ffe08a;color:#49320c;font-weight:900;display:none;box-shadow:0 3px 0 #bd913c}#talkbtn{position:fixed;right:18px;bottom:190px;padding:12px 16px;border:0;border-radius:14px;background:#8ed8ff;color:#12334a;font-weight:900;display:none;box-shadow:0 3px 0 #397e9e}#dialog{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);width:min(88vw,390px);background:#fffdf0;color:#2d261b;padding:13px 15px;border:3px solid #9a7045;border-radius:14px;font-weight:700;font-size:14px;display:none;box-shadow:0 4px 12px #0004;z-index:20} #dialog .speaker{font-weight:1000;color:#8b3d2c;margin-bottom:6px} #dialog .dialogActions{display:flex;gap:8px;margin-top:11px;flex-wrap:wrap} #dialog .dialogActions button{flex:1;min-width:120px;padding:11px 8px;border:0;border-radius:10px;font-weight:900;font-size:13px;touch-action:manipulation} #dialog .buyChoice{background:#ffbd63;color:#3a1b08} #dialog .byeChoice{background:#d9e4ec;color:#203746}
 
   #mission{left:50%!important;top:12px!important;transform:translateX(-50%)!important;max-width:42vw;z-index:4}
   #money{z-index:8} #help{z-index:3;max-width:155px}
@@ -71,8 +71,8 @@
 <div id="hud">ADANA BAYRAMCAN</div>
 <div id="money">PARA: 0 TL</div>
 <button id="shopbtn">ÜRÜNLERE BAK</button>
-<button id="talkbtn">KONUŞ</button><button id="kebabBuy" style="position:fixed;right:18px;bottom:270px;padding:14px 16px;border:2px solid #6b3517;border-radius:14px;background:#ffbd63;color:#3a1b08;font-weight:1000;display:none;z-index:15;box-shadow:0 4px 0 #9c5a25;touch-action:manipulation">KEBAP AL · 120 TL</button><div id="dialog"></div>
-<div id="help">5 görevi istediğin sırayla yap, para kazan.<br>ARABA: yakında bin / in.<br>Mahalleli: yaklaş ve KONUŞ.<br>Kebapçıya yaklaş: KEBAP AL.<br>Sağ tarafı sürükle: kamera.</div>
+<button id="talkbtn">KONUŞ</button><button id="kebabBuy" style="display:none!important">KEBAP AL · 120 TL</button><div id="dialog" aria-live="polite"></div>
+<div id="help">5 görevi istediğin sırayla yap, para kazan.<br>ARABA: yakında bin / in.<br>Mahalleli: yaklaş ve KONUŞ.<br>Kebapçıya yaklaş ve Rüstem Usta ile konuş.<br>Sağ tarafı sürükle: kamera.</div>
 <div id="joy"><div id="knob"></div></div>
 <button id="jump">ZIPLA</button>
 <button id="carbtn" style="position:fixed;right:112px;bottom:42px;width:82px;height:58px;border:0;border-radius:16px;background:#37c879;color:#07351d;font-weight:900;box-shadow:0 4px 0 #16864b">ARABA</button>
@@ -242,7 +242,13 @@
  const talkBtn=document.getElementById('talkbtn'),dialog=document.getElementById('dialog');
  const kebabBuy=document.getElementById('kebabBuy');
  let nearbyPerson=null,dialogTimer=0;
- talkBtn.addEventListener('pointerdown',e=>{e.preventDefault();if(!nearbyPerson)return;const line=nearbyPerson.lines[nearbyPerson.talks%nearbyPerson.lines.length];nearbyPerson.talks++;dialog.textContent='Mahalleli: '+line;dialog.style.display='block';dialogTimer=5;});
+ talkBtn.addEventListener('pointerdown',e=>{e.preventDefault();if(!nearbyPerson)return;
+   if(nearbyPerson===kebabSeller){
+     dialog.innerHTML='<div class="speaker">RÜSTEM USTA</div><div>Buyur evlat, Adana’nın kebapçısıyız. Kebaplar adamın enerjisini yerine getirir!</div><div class="dialogActions"><button type="button" class="buyChoice" data-dialog-action="buy">KEBAP AL · 120 TL</button><button type="button" class="byeChoice" data-dialog-action="bye">GÖRÜŞÜRÜZ USTA</button></div>';
+     dialog.style.display='block';dialogTimer=0;
+   }else{const line=nearbyPerson.lines[nearbyPerson.talks%nearbyPerson.lines.length];nearbyPerson.talks++;dialog.textContent='Mahalleli: '+line;dialog.style.display='block';dialogTimer=5;}
+ });
+ dialog.addEventListener('pointerdown',e=>{const action=e.target&&e.target.dataset?e.target.dataset.dialogAction:null;if(!action)return;e.preventDefault();e.stopPropagation();if(action==='bye'){dialog.style.display='none';dialog.innerHTML='';dialogTimer=0;return;}if(action==='buy'){if(money>=120){addMoney(-120);kebapCount++;dialog.innerHTML='<div class="speaker">RÜSTEM USTA</div><div>Afiyet olsun evlat! Adana kebabın hazır. Kebap sayın: '+kebapCount+'</div><div class="dialogActions"><button type="button" class="byeChoice" data-dialog-action="bye">GÖRÜŞÜRÜZ USTA</button></div>';}else{dialog.innerHTML='<div class="speaker">RÜSTEM USTA</div><div>Evlat, kebap 120 TL. Önce biraz para kazan.</div><div class="dialogActions"><button type="button" class="buyChoice" data-dialog-action="buy">TEKRAR DENE · 120 TL</button><button type="button" class="byeChoice" data-dialog-action="bye">GÖRÜŞÜRÜZ USTA</button></div>';}}});
  const carBtn=document.getElementById('carbtn');
  const mission=document.getElementById('mission');
  let driving=false;
@@ -278,7 +284,7 @@
  shopBtn.addEventListener('pointerdown',e=>{e.preventDefault();shopPanel.style.display='block';});
  document.getElementById('closeShop').addEventListener('pointerdown',e=>{e.preventDefault();shopPanel.style.display='none';});
  let kebapCount=0;
- kebabBuy.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(kebabBuy.dataset.busy==='1')return;kebabBuy.dataset.busy='1';setTimeout(()=>kebabBuy.dataset.busy='0',450);if(money>=120){addMoney(-120);kebapCount++;dialog.textContent='Afiyet olsun evlat! Adana kebabın hazır. Çantandaki kebap: '+kebapCount;dialog.style.display='block';dialogTimer=5;}else{dialog.textContent='Bir Adana kebap 120 TL evlat. Önce görevlerden para kazan.';dialog.style.display='block';dialogTimer=5;}});
+ 
  const startMenu=document.getElementById('startMenu');let gameStarted=false;
  document.getElementById('startBtn').addEventListener('pointerdown',e=>{e.preventDefault();gameStarted=true;startMenu.style.display='none';document.body.classList.add('playing');});
  refreshMissions();
@@ -315,7 +321,7 @@
    if(!driving && (jumping||player.position.y>.001)){vy-=16*dt;player.position.y+=vy*dt;if(player.position.y<=0){player.position.y=0;vy=0;jumping=false;}}
    if(!driving){const air=player.position.y>.05;arm1.rotation.z=air?-.65:-.12;arm2.rotation.z=air?.65:.12;}
    people.forEach((p,i)=>{if(p===kebabSeller){p.g.position.x=p.originX;p.g.position.z=p.originZ;}else{p.g.position.x=p.originX+Math.sin(clock.elapsedTime*.55+p.phase)*.75;p.g.position.z=p.originZ+Math.cos(clock.elapsedTime*.4+p.phase)*.8;}});
-   nearbyPerson=null;let nearest=Infinity;if(!driving){people.forEach(p=>{const d=Math.hypot(player.position.x-p.g.position.x,player.position.z-p.g.position.z);if(d<nearest){nearest=d;nearbyPerson=p;}});}if(nearest<4){talkBtn.style.display='block';}else{talkBtn.style.display='none';}if(dialogTimer>0){dialogTimer-=dt;if(dialogTimer<=0)dialog.style.display='none';}
+   nearbyPerson=null;let nearest=Infinity;if(!driving){people.forEach(p=>{const d=Math.hypot(player.position.x-p.g.position.x,player.position.z-p.g.position.z);if(d<nearest){nearest=d;nearbyPerson=p;}});}if(nearest<4){talkBtn.style.display='block';talkBtn.textContent=nearbyPerson===kebabSeller?'RÜSTEM USTA':'KONUŞ';}else{talkBtn.style.display='none';talkBtn.textContent='KONUŞ';}if(dialogTimer>0){dialogTimer-=dt;if(dialogTimer<=0)dialog.style.display='none';}
    const distToMarket=Math.hypot(mover.position.x-market.position.x,mover.position.z-market.position.z);
    const distToPark=Math.hypot(mover.position.x-park.position.x,mover.position.z-park.position.z);
    // Every objective is independent: complete them in any order.
@@ -323,10 +329,9 @@
    if(nearbyPerson && nearest<3.5 && dialogTimer>0 && nearbyPerson!==kebabSeller)completeMission('talk',50);
    if(distToPark<8)completeMission('park',75);
    if(driving)completeMission('car',100);
-   if(nearbyPerson===kebabSeller && nearest<3.5 && dialogTimer>0)completeMission('kebab',125);
+   if(nearbyPerson===kebabSeller && nearest<3.5 && dialog.style.display==='block')completeMission('kebab',125);
    shopBtn.style.display=gameStarted&&distToMarket<7?'block':'none';
-   const nearKebab=Math.hypot(player.position.x-kebabSeller.g.position.x,player.position.z-kebabSeller.g.position.z)<10.5;
-   kebabBuy.style.display=gameStarted&&!driving&&nearKebab?'block':'none';
+   kebabBuy.style.display='none';
    if(driving && moving){wheels.forEach(w=>w.rotation.x+=dt*9);}
    const target=new THREE.Vector3(mover.position.x,2.1,mover.position.z);
    const desired=new THREE.Vector3(mover.position.x+Math.sin(cameraYaw)*12,8.2,mover.position.z+Math.cos(cameraYaw)*12);
