@@ -94,7 +94,7 @@
   #redGuy:before{background:radial-gradient(circle at 35% 28%,#e8b995,#bd7958 72%,#8e533d)}
   #greenGuy:before{background:radial-gradient(circle at 35% 28%,#e8b995,#bd7958 72%,#8e533d)}
 
-#carControls .steer{width:62px;height:58px;border:2px solid #ffffffaa;border-radius:16px;background:#263746dd;color:white;font-size:25px;font-weight:1000;touch-action:none}#carSpeed{font-variant-numeric:tabular-nums}
+#actionControls{position:fixed;right:18px;bottom:275px;z-index:12;display:none;gap:8px;flex-direction:column}#actionControls button{border:2px solid #fff9;border-radius:13px;padding:11px 13px;background:#8b3c35eF;color:#fff;font-weight:1000;touch-action:manipulation}#healthHud{position:fixed;left:12px;top:10px;z-index:8;background:#182a22dd;color:#fff;padding:8px 12px;border-radius:12px;font-weight:1000;display:none}#catchOverlay{position:fixed;inset:0;z-index:25;display:none;align-items:center;justify-content:center;background:#101820bb;color:#fff;font-size:clamp(34px,9vw,72px);font-weight:1000;text-shadow:0 4px 0 #8b2d24}#catchOverlay button{display:block;margin:18px auto 0;padding:12px 24px;border:0;border-radius:12px;background:#ffd36a;color:#33200b;font-size:18px;font-weight:900}#carControls .steer{width:62px;height:58px;border:2px solid #ffffffaa;border-radius:16px;background:#263746dd;color:white;font-size:25px;font-weight:1000;touch-action:none}#carSpeed{font-variant-numeric:tabular-nums}
   #carDrive{position:fixed;left:148px;bottom:25px;z-index:10;display:none;gap:8px}#carDrive button{min-width:76px;height:58px;border:2px solid #ffffffaa;border-radius:14px;background:#1c6547eF;color:#fff;font-weight:1000;font-size:14px;touch-action:none}#carDrive #reverseBtn{background:#8b3c35ee}
 </style>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script>
@@ -120,12 +120,12 @@
   </svg>
   <button id="startBtn">BAŞLA</button>
 </div>
-<div id="shopPanel"><h2>MAHALLE MARKETİ</h2><div id="shopItems"><button data-item="Ekmek" data-price="20">EKMEK · 20 TL</button><button data-item="Su" data-price="10">SU · 10 TL</button><button data-item="Kola" data-price="30">KOLA · 30 TL</button><button data-item="Çekirdek" data-price="20">ÇEKİRDEK · 20 TL</button></div><button id="closeShop">KAPAT</button></div>
+<div id="shopPanel"><h2>MAHALLE MARKETİ</h2><div id="shopItems"><button data-item="Ekmek" data-price="20">EKMEK · 20 TL</button><button data-item="Su" data-price="10">SU · 10 TL</button><button data-item="Kola" data-price="30">KOLA · 30 TL</button><button data-item="Çekirdek" data-price="20">ÇEKİRDEK · 20 TL</button><button data-item="Beyzbol sopası" data-price="480">BEYZBOL SOPASI · 480 TL</button><button data-item="Tesbih" data-price="900">TESBİH · 900 TL</button></div><button id="closeShop">KAPAT</button></div>
 <div id="rotateNotice">Adana Bayramcan yatay oynanır.<br>Telefonunu yana çevir! ↻</div>
 <div id="hud">ADANA BAYRAMCAN</div>
-<div id="money">PARA: 0 TL</div>
+<div id="money">PARA: 0 TL</div><div id="healthHud">❤️ CAN: 100</div><div id="catchOverlay">YAKALANDIN!<button id="respawnBtn">TEKRAR BAŞLA</button></div>
 <button id="shopbtn">ÜRÜNLERE BAK</button>
-<button id="talkbtn">KONUŞ</button><button id="kebabBuy" style="display:none!important">KEBAP AL · 120 TL</button><div id="dialog" aria-live="polite"></div>
+<button id="talkbtn">KONUŞ</button><div id="actionControls"><button id="fistBtn">YUMRUK HAREKETİ</button><button id="slapBtn">OSMANLI TOKADI</button></div><button id="kebabBuy" style="display:none!important">KEBAP AL · 120 TL</button><div id="dialog" aria-live="polite"></div>
 <div id="help">5 görevi istediğin sırayla yap, para kazan.<br>ARABA: yakında bin / in.<br>Mahalleli: yaklaş ve KONUŞ.<br>Kebapçıya yaklaş ve Rüstem Usta ile konuş.<br>Sağ tarafı sürükle: kamera.</div>
 <div id="joy"><div id="knob"></div></div>
 <button id="jump">ZIPLA</button>
@@ -426,6 +426,9 @@
  const keys={};addEventListener('keydown',e=>keys[e.key.toLowerCase()]=true);addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
  // A few friendly neighborhood pedestrians
  const people=[];
+ let playerHealth=100,ownedItems={bat:false,tesbih:false},gestureCount=0,gestureTarget=null,gestureLock=0,policeAlert=0,policeLastSeen=0,policeHitCooldown=0,caught=false;
+ const healthHud=document.getElementById("healthHud"),actionControls=document.getElementById("actionControls"),catchOverlay=document.getElementById("catchOverlay");
+ function setHealth(v){playerHealth=Math.max(0,Math.min(100,v));healthHud.textContent="❤️ CAN: "+playerHealth;}
  function createResident(shirtColor,pantsColor,belly=true,beardColor=0x382820){
    const g=new THREE.Group();
    const sm=(c,r=.88)=>new THREE.MeshStandardMaterial({color:c,roughness:r});
@@ -470,6 +473,9 @@
    people.push({g,originX:x,originZ:z,phase:Math.random()*6,walkPhase:Math.random()*6,lines:["Selam! Mahalleye hoş geldin.","Marketin önünden geçersen güzel şeyler bulursun.","Adana sıcağında bol bol su iç!"],talks:0,hitUntil:0,respawnAt:0,stunned:false});
  }
  makePerson(-2.5,-15,0x4d82c4,0x303844,0x382820,false);makePerson(2.6,4,0xc46b43,0x252b35,0x382820,true);makePerson(-2.2,23,0x548c57,0x343d4a,0x382820,false);makePerson(5.2,-25,0xb9a14e,0x303b48,0x382820,false);makePerson(-5.1,31,0x9b6ab5,0x30343b,0x382820,true);
+ const police=[];
+ function makePolice(x,z,phase){const g=createResident(0x263b68,0x202a38,false,0x30251f);scene.add(g);g.position.set(x,0,z);g.userData.limbs=g.userData.limbs||[];police.push({g,originX:x,originZ:z,phase,patrol:phase,gesture:0});}
+ makePolice(-25,-24,0);makePolice(24,28,2.5);
  const kebabSeller={g:createResident(0x8b3d2c,0x30343b,true,0x29211d),originX:-11.5,originZ:8.7,phase:0,lines:['Buyur evlat, Adana’nın kebapçısıyız. Kebaplar adamın enerjisini yerine getirir!'],talks:0,hitUntil:0,respawnAt:0,stunned:false};scene.add(kebabSeller.g);kebabSeller.g.position.set(kebabSeller.originX,0,kebabSeller.originZ);people.push(kebabSeller);
  const talkBtn=document.getElementById('talkbtn'),dialog=document.getElementById('dialog');
  const kebabBuy=document.getElementById('kebabBuy');
@@ -522,24 +528,32 @@
  let pinchStart=null;
  document.addEventListener('touchstart',e=>{if(e.touches.length===2){pinchStart={distance:Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY),zoom:cameraDistance};}},{passive:true});
  document.addEventListener('touchmove',e=>{if(e.touches.length===2&&pinchStart){e.preventDefault();const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);cameraDistance=Math.max(6,Math.min(22,pinchStart.zoom*pinchStart.distance/Math.max(1,d)));}},{passive:false});
- document.addEventListener('touchend',e=>{if(e.touches.length<2)pinchStart=null;},{passive:true});
+
+ const fistBtn=document.getElementById('fistBtn'),slapBtn=document.getElementById('slapBtn');
+ function doGesture(kind){if(!gestureTarget||gestureLock>0||caught)return;gestureLock=.48;const target=gestureTarget;const required=ownedItems.tesbih?2:(ownedItems.bat?3:5);gestureCount++;arm1.rotation.z=kind==='fist'?-1.05:-.8;arm2.rotation.z=kind==='slap'?-.85:.2;target.g.rotation.z=.13;target.g.position.x+=Math.sin(player.rotation.y)*.12;target.g.position.z+=Math.cos(player.rotation.y)*.12;setTimeout(()=>{target.g.rotation.z=0;arm1.rotation.z=0;arm2.rotation.z=0;},260);
+   if(gestureCount>=required){gestureTarget.g.position.x+=Math.sin(player.rotation.y)*.55;gestureTarget.g.position.z+=Math.cos(player.rotation.y)*.55;const roll=Math.random()*100;let line='';if(roll<40){addMoney(20);line='Tamam tamam, al bunu! 20 TL al.';}else if(roll<75){line='Ayağın bacağın tutuyor, git çalış!';}else{addMoney(30);line='Tamam tamam, al bunu! Bugün bendensin, 30 TL al.';}dialog.innerHTML='<div class="speaker">MAHALLELİ</div><div>'+line+'</div>';dialog.style.display='block';dialogTimer=3;gestureTarget=null;gestureCount=0;actionControls.style.display='none';policeAlert=18;policeLastSeen=clock.elapsedTime;}
+ }
+ fistBtn.addEventListener('pointerdown',e=>{e.preventDefault();doGesture('fist');});slapBtn.addEventListener('pointerdown',e=>{e.preventDefault();doGesture('slap');});
+ document.getElementById('respawnBtn').addEventListener('pointerdown',e=>{e.preventDefault();caught=false;catchOverlay.style.display='none';setHealth(100);policeAlert=0;player.position.set(0,0,0);player.visible=true;driving=false;carControls.style.display='none';carDrive.style.display='none';carSpeedEl.style.display='none';joy.style.display='block';jump.style.display='block';});
+  document.addEventListener('touchend',e=>{if(e.touches.length<2)pinchStart=null;},{passive:true});
  addEventListener('wheel',e=>{changeZoom(e.deltaY>0?1:-1);},{passive:true});
  addEventListener('pointerdown',e=>{if(e.clientX>innerWidth*.52 && !['BUTTON'].includes(e.target.tagName) && !['joy','talkbtn','shopbtn','kebabBuy','money','mission','help','startBtn'].includes(e.target.id)){cameraPointer=e.pointerId;lastPointerX=e.clientX;}});
  addEventListener('pointermove',e=>{if(cameraPointer===e.pointerId){const dx=e.clientX-lastPointerX;cameraYaw-=dx*.008;lastPointerX=e.clientX;}});
  addEventListener('pointerup',e=>{if(cameraPointer===e.pointerId)cameraPointer=null;});
  addEventListener('pointercancel',e=>{if(cameraPointer===e.pointerId)cameraPointer=null;});
  const shopPanel=document.getElementById('shopPanel');
- document.querySelectorAll('#shopItems button').forEach(b=>b.addEventListener('pointerdown',e=>{e.preventDefault();const price=Number(b.dataset.price),item=b.dataset.item;if(money>=price){addMoney(-price);mission.textContent=item.toUpperCase()+' ALDIN! -'+price+' TL';}else{mission.textContent='YETERLİ PARAN YOK! '+price+' TL GEREKİYOR';}}));
+ document.querySelectorAll('#shopItems button').forEach(b=>b.addEventListener('pointerdown',e=>{e.preventDefault();const price=Number(b.dataset.price),item=b.dataset.item;if(money>=price){if(item==='Beyzbol sopası'&&ownedItems.bat||item==='Tesbih'&&ownedItems.tesbih){mission.textContent='ZATEN SAHİPSİN!';return;}addMoney(-price);if(item==='Beyzbol sopası'){ownedItems.bat=true;mission.textContent='SOPAN VAR';}else if(item==='Tesbih'){ownedItems.tesbih=true;mission.textContent='TESBİHİN VAR';}else mission.textContent=item.toUpperCase()+' ALDIN! -'+price+' TL';}else{mission.textContent='YETERLİ PARAN YOK! '+price+' TL GEREKİYOR';}}));
  shopBtn.addEventListener('pointerdown',e=>{e.preventDefault();shopPanel.style.display='block';});
  document.getElementById('closeShop').addEventListener('pointerdown',e=>{e.preventDefault();shopPanel.style.display='none';});
  let kebapCount=0;
  
  const startMenu=document.getElementById('startMenu');let gameStarted=false;
- document.getElementById('startBtn').addEventListener('pointerdown',e=>{e.preventDefault();gameStarted=true;startMenu.style.display='none';document.body.classList.add('playing');});
+ document.getElementById('startBtn').addEventListener('pointerdown',e=>{e.preventDefault();gameStarted=true;startMenu.style.display='none';document.body.classList.add('playing');healthHud.style.display='block';setHealth(100);});
  refreshMissions();
  const clock=new THREE.Clock();
  function animate(){
    requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);
+   gestureLock=Math.max(0,gestureLock-dt);
    let ix=gameStarted?input.x:0, iz=gameStarted?input.y:0;
    if(!gameStarted){ix=0;iz=0;}
    if(keys.a||keys.arrowleft)ix=-1;if(keys.d||keys.arrowright)ix=1;
@@ -591,7 +605,7 @@
    // Çarpışma arcade tarzında, kan/grafik yaralanma olmadan kısa bir sendeleme olarak gösterilir.
    if(driving && Math.abs(carVelocity)>1.2){people.forEach(p=>{if(p===kebabSeller||p.stunned||!p.g.visible)return;const d=Math.hypot(car.position.x-p.g.position.x,car.position.z-p.g.position.z);if(d<2.15){p.stunned=true;p.hitUntil=clock.elapsedTime+3;p.g.position.x+=Math.sin(car.rotation.y)*1.8;p.g.position.z+=Math.cos(car.rotation.y)*1.8;p.g.rotation.z=.65;dialog.innerHTML='<div class="speaker">MAHALLELİ</div><div>Yavaş la, ne yaptın! Seni şikâyet edeceğim! Jandarmayı aradım!</div>';dialog.style.display='block';dialogTimer=3;}});}
    
-   nearbyPerson=null;let nearest=Infinity;if(!driving){people.forEach(p=>{const d=Math.hypot(player.position.x-p.g.position.x,player.position.z-p.g.position.z);if(d<nearest){nearest=d;nearbyPerson=p;}});}if(nearest<4){talkBtn.style.display='block';talkBtn.textContent=nearbyPerson===kebabSeller?'RÜSTEM USTA':'KONUŞ';}else{talkBtn.style.display='none';talkBtn.textContent='KONUŞ';}if(dialogTimer>0){dialogTimer-=dt;if(dialogTimer<=0)dialog.style.display='none';}
+   nearbyPerson=null;let nearest=Infinity;if(!driving){people.forEach(p=>{const d=Math.hypot(player.position.x-p.g.position.x,player.position.z-p.g.position.z);if(d<nearest){nearest=d;nearbyPerson=p;}});}if(nearest<4){talkBtn.style.display='block';talkBtn.textContent=nearbyPerson===kebabSeller?'RÜSTEM USTA':'KONUŞ';if(nearbyPerson!==kebabSeller){gestureTarget=nearbyPerson;actionControls.style.display='flex';}else{gestureTarget=null;actionControls.style.display='none';}}else{talkBtn.style.display='none';talkBtn.textContent='KONUŞ';gestureTarget=null;actionControls.style.display='none';}if(dialogTimer>0){dialogTimer-=dt;if(dialogTimer<=0)dialog.style.display='none';}
    const distToMarket=Math.hypot(mover.position.x-market.position.x,mover.position.z-market.position.z);
    const distToPark=Math.hypot(mover.position.x-park.position.x,mover.position.z-park.position.z);
    // Every objective is independent: complete them in any order.
@@ -603,7 +617,16 @@
    shopBtn.style.display=gameStarted&&distToMarket<7?'block':'none';
    kebabBuy.style.display='none';
    if(driving && moving){wheels.forEach(w=>w.rotation.x+=dt*9);}
-   const target=new THREE.Vector3(mover.position.x,driving?2.1:1.8,mover.position.z);
+
+   // Devriye zabıtaları: oyuncuyu görüş konisi içinde görür, görüş kaybolursa 10 sn sonra aramayı bırakır.
+   if(gameStarted&&!caught){const px=driving?car.position.x:player.position.x,pz=driving?car.position.z:player.position.z;let seen=false;
+     police.forEach((off,i)=>{const dx=px-off.g.position.x,dz=pz-off.g.position.z,dist=Math.hypot(dx,dz);const facing=Math.atan2(dx,dz),delta=Math.atan2(Math.sin(facing-off.g.rotation.y),Math.cos(facing-off.g.rotation.y));const inView=dist<17&&Math.abs(delta)<.72;
+       if(inView){seen=true;policeLastSeen=clock.elapsedTime;policeAlert=10;off.g.rotation.y=facing;}
+       if(policeAlert>0&&clock.elapsedTime-policeLastSeen<=10){const a=Math.atan2(dx,dz);if(dist>2.2){off.g.position.x+=Math.sin(a)*3.1*dt;off.g.position.z+=Math.cos(a)*3.1*dt;const sw=Math.sin(clock.elapsedTime*8+i)*.45;off.g.userData.limbs.forEach((l,j)=>l.rotation.x=sw*(j%2?1:-1));}else if(clock.elapsedTime>policeHitCooldown){policeHitCooldown=clock.elapsedTime+1.35;setHealth(playerHealth-10);dialog.innerHTML='<div class="speaker">ZABITA</div><div>Dur bakalım! Seni yakaladım!</div>';dialog.style.display='block';dialogTimer=1.5;const arms=off.g.userData.limbs;if(arms[0])arms[0].rotation.z=-.9;if(arms[1])arms[1].rotation.z=.9;if(playerHealth<=0){caught=true;catchOverlay.style.display='flex';policeAlert=0;}}}
+       else{const t=clock.elapsedTime*.24+off.phase;off.g.position.x=off.originX+Math.sin(t)*3.5;off.g.position.z=off.originZ+Math.cos(t)*3.5;off.g.rotation.y=Math.atan2(Math.cos(t),-Math.sin(t));}
+     });if(!seen&&policeAlert>0&&clock.elapsedTime-policeLastSeen>10)policeAlert=0;
+   }
+    const target=new THREE.Vector3(mover.position.x,driving?2.1:1.8,mover.position.z);
    const desired=new THREE.Vector3(mover.position.x+Math.sin(cameraYaw)*cameraDistance,cameraDistance*.683,mover.position.z+Math.cos(cameraYaw)*cameraDistance);
    camera.position.lerp(desired,1-Math.pow(.001,dt));camera.lookAt(target);
    renderer.render(scene,camera);
