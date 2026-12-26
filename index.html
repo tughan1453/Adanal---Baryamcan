@@ -144,8 +144,31 @@
 <button id="carbtn" style="position:fixed;right:112px;bottom:42px;width:82px;height:58px;border:0;border-radius:16px;background:#37c879;color:#07351d;font-weight:900;box-shadow:0 4px 0 #16864b">ARABA</button>
 <div id="mission" style="position:fixed;left:50%;top:48px;transform:translateX(-50%);background:#fffde8e8;color:#382b16;padding:8px 13px;border-radius:12px;font-weight:800;font-size:13px;text-align:center">GÖREV 1: Marketin önüne git</div>
 <div id="note">Yürürken joystick • Arabada joystick gaz/fren, oklar direksiyon • Sağ taraf: kamera • ARABA: bin/in • KONUŞ: mahalleliyle sohbet • Market: ÜRÜNLERE BAK</div>
-<script src="https://cdn.jsdelivr.net/npm/three@0.159.0/build/three.min.js"></script>
 <script>
+/* Three.js yükleyicisi: ilk CDN açılmazsa yedek kaynağı dener. */
+window.__threeReady = new Promise((resolve, reject) => {
+  const sources = [
+    "https://cdn.jsdelivr.net/npm/three@0.159.0/build/three.min.js",
+    "https://unpkg.com/three@0.159.0/build/three.min.js"
+  ];
+  let index = 0;
+  const loadNext = () => {
+    if (window.THREE) { resolve(); return; }
+    if (index >= sources.length) {
+      reject(new Error("Three.js iki kaynaktan da yüklenemedi."));
+      return;
+    }
+    const script = document.createElement("script");
+    script.src = sources[index++];
+    script.onload = () => window.THREE ? resolve() : loadNext();
+    script.onerror = loadNext;
+    document.head.appendChild(script);
+  };
+  loadNext();
+});
+</script>
+<script>
+window.__threeReady.then(() => {
 (() => {
  const canvas=document.getElementById('game');
  const requestLandscape=()=>{try{if(screen.orientation&&screen.orientation.lock)screen.orientation.lock('landscape').catch(()=>{});}catch(e){}};
@@ -908,6 +931,13 @@
  animate();
  addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);});
 })();
+}).catch(error => {
+  console.error(error);
+  const message = document.createElement("div");
+  message.style.cssText = "position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:24px;background:#17232f;color:white;text-align:center;font:700 18px system-ui";
+  message.textContent = "3D oyun kütüphanesi yüklenemedi. İnternet bağlantını kontrol edip sayfayı yenile.";
+  document.body.appendChild(message);
+});
 </script>
 </body>
 </html>
