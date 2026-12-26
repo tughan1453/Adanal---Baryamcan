@@ -148,6 +148,7 @@
 /* Three.js yükleyicisi: ilk CDN açılmazsa yedek kaynağı dener. */
 window.__threeReady = new Promise((resolve, reject) => {
   const sources = [
+    "https://cdnjs.cloudflare.com/ajax/libs/three.js/0.159.0/three.min.js",
     "https://cdn.jsdelivr.net/npm/three@0.159.0/build/three.min.js",
     "https://unpkg.com/three@0.159.0/build/three.min.js"
   ];
