@@ -153,22 +153,6 @@
 <button id="carbtn" style="position:fixed;right:112px;bottom:42px;width:82px;height:58px;border:0;border-radius:16px;background:#37c879;color:#07351d;font-weight:900;box-shadow:0 4px 0 #16864b">ARABA</button>
 <div id="mission" style="position:fixed;left:50%;top:48px;transform:translateX(-50%);background:#fffde8e8;color:#382b16;padding:8px 13px;border-radius:12px;font-weight:800;font-size:13px;text-align:center">GÖREV 1: Marketin önüne git</div>
 <div id="note">Yürürken joystick • Arabada joystick gaz/fren, oklar direksiyon • Sağ taraf: kamera • ARABA: bin/in • KONUŞ: mahalleliyle sohbet • Market: ÜRÜNLERE BAK</div>
-<script>
-// Başla düğmesini ana oyun kodundan bağımsız yakala; dokunmatik cihazlarda click yedeği de var.
-window.__gameStartRequested = false;
-(function(){
-  const begin = function(ev){
-    const b = document.getElementById('startBtn');
-    if (!b || (ev && ev.target !== b && !b.contains(ev.target))) return;
-    if (ev) { ev.preventDefault(); ev.stopPropagation(); }
-    window.__gameStartRequested = true;
-    const menu = document.getElementById('startMenu');
-    if (menu) menu.style.display = 'none';
-  };
-  document.addEventListener('pointerdown', begin, true);
-  document.addEventListener('click', begin, true);
-})();
-</script>
 <script src="./three.min.js"></script>
 <script>
 (() => {
