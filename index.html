@@ -680,24 +680,30 @@
  let money=0;const moneyEl=document.getElementById('money');const shopBtn=document.getElementById('shopbtn');
  let hunger=100,thirst=100,hungerClock=0,thirstClock=0,kebabBoost=0;const needsHud=document.getElementById('needsHud');const hungerValue=document.getElementById('hungerValue');const thirstValue=document.getElementById('thirstValue');
  function updateNeeds(){hungerValue.textContent=hunger;thirstValue.textContent=thirst;}
- // Telif içermeyen, oyun için üretilmiş kısa mahalle melodisi.
+ // Oyun sesleri: tarayıcı Web Audio ile üretilir; harici ses dosyası gerekmez.
  let musicCtx=null,musicTimer=null,musicOn=false;const musicBtn=document.getElementById('musicBtn');
- function toggleMusic(){if(!musicCtx)musicCtx=new (window.AudioContext||window.webkitAudioContext)();if(musicCtx.state==='suspended')musicCtx.resume();musicOn=!musicOn;musicBtn.textContent=musicOn?'♫ MÜZİĞİ KAPAT':'♫ MÜZİK AÇ';if(musicTimer){clearInterval(musicTimer);musicTimer=null;}if(musicOn){const notes=[392,440,523.25,440,349.23,392,440,392,293.66,349.23,392,349.23];let n=0;const play=()=>{if(!musicOn)return;const osc=musicCtx.createOscillator(),gain=musicCtx.createGain();osc.type='triangle';osc.frequency.value=notes[n++%notes.length];gain.gain.setValueAtTime(.0001,musicCtx.currentTime);gain.gain.exponentialRampToValueAtTime(.055,musicCtx.currentTime+.025);gain.gain.exponentialRampToValueAtTime(.0001,musicCtx.currentTime+.24);osc.connect(gain);gain.connect(musicCtx.destination);osc.start();osc.stop(musicCtx.currentTime+.25);};play();musicTimer=setInterval(play,280);}}
+ let engineOsc=null,engineGain=null,engineOsc2=null,engineGain2=null;
+ function getAudio(){if(!musicCtx)musicCtx=new (window.AudioContext||window.webkitAudioContext)();if(musicCtx.state==='suspended')musicCtx.resume();return musicCtx;}
+ function startEngineSound(){const c=getAudio();if(engineOsc)return;engineOsc=c.createOscillator();engineOsc.type='sawtooth';engineGain=c.createGain();engineGain.gain.value=.0001;engineOsc.frequency.value=62;engineOsc.connect(engineGain);engineGain.connect(c.destination);engineOsc.start();engineOsc2=c.createOscillator();engineOsc2.type='triangle';engineOsc2.frequency.value=31;engineGain2=c.createGain();engineGain2.gain.value=.0001;engineOsc2.connect(engineGain2);engineGain2.connect(c.destination);engineOsc2.start();engineGain.gain.setTargetAtTime(.035,c.currentTime,.12);engineGain2.gain.setTargetAtTime(.018,c.currentTime,.12);}
+ function stopEngineSound(){if(!musicCtx||!engineOsc)return;const c=musicCtx;engineGain.gain.setTargetAtTime(.0001,c.currentTime,.08);engineGain2.gain.setTargetAtTime(.0001,c.currentTime,.08);const a=engineOsc,b=engineOsc2;engineOsc=engineOsc2=null;setTimeout(()=>{try{a.stop();b.stop();}catch(_){ }},450);}
+ function playGunSound(){const c=getAudio(),t=c.currentTime;const osc=c.createOscillator(),g=c.createGain();osc.type='triangle';osc.frequency.setValueAtTime(145,t);osc.frequency.exponentialRampToValueAtTime(48,t+.11);g.gain.setValueAtTime(.16,t);g.gain.exponentialRampToValueAtTime(.001,t+.14);osc.connect(g);g.connect(c.destination);osc.start(t);osc.stop(t+.15);const n=Math.floor(c.sampleRate*.09),buf=c.createBuffer(1,n,c.sampleRate),d=buf.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n);const src=c.createBufferSource(),ng=c.createGain();src.buffer=buf;ng.gain.value=.10;src.connect(ng);ng.connect(c.destination);src.start(t);}
+
+ function toggleMusic(){if(!musicCtx)musicCtx=new (window.AudioContext||window.webkitAudioContext)();if(musicCtx.state==='suspended')musicCtx.resume();musicOn=!musicOn;musicBtn.textContent=musicOn?'♫ MÜZİĞİ KAPAT':'♫ MÜZİK AÇ';if(musicTimer){clearInterval(musicTimer);musicTimer=null;}if(musicOn){const notes=[293.66,349.23,392,440,392,349.23,329.63,293.66,261.63,293.66,349.23,329.63];let n=0;const play=()=>{if(!musicOn)return;const t=musicCtx.currentTime,osc=musicCtx.createOscillator(),gain=musicCtx.createGain();osc.type='sine';osc.frequency.value=notes[n++%notes.length];gain.gain.setValueAtTime(.0001,t);gain.gain.exponentialRampToValueAtTime(.042,t+.045);gain.gain.exponentialRampToValueAtTime(.0001,t+.48);osc.connect(gain);gain.connect(musicCtx.destination);osc.start(t);osc.stop(t+.5);};play();musicTimer=setInterval(play,520);}}
  musicBtn.addEventListener('pointerdown',e=>{e.preventDefault();toggleMusic();});
  function addMoney(amount){money+=amount;moneyEl.textContent=`PARA: ${money} TL`;}
  carBtn.addEventListener('pointerdown',e=>{
    e.preventDefault();
    const distance=Math.hypot(player.position.x-car.position.x,player.position.z-car.position.z);
    if(!driving && distance<5.5){
-     driving=true;player.visible=false;carBtn.textContent='İN';mission.textContent='ARABA KULLANIYORSUN';carControls.style.display='flex';carDrive.style.display='flex';carSpeedEl.style.display='block';joy.style.display='none';jump.style.display='none';carVelocity=0;carThrottle=0;
+     driving=true;startEngineSound();player.visible=false;carBtn.textContent='İN';mission.textContent='ARABA KULLANIYORSUN';carControls.style.display='flex';carDrive.style.display='flex';carSpeedEl.style.display='block';joy.style.display='none';jump.style.display='none';carVelocity=0;carThrottle=0;
    } else if(driving){
-     driving=false;player.visible=true;player.position.x=car.position.x+1.8;player.position.z=car.position.z;
+     driving=false;stopEngineSound();player.visible=true;player.position.x=car.position.x+1.8;player.position.z=car.position.z;
      carBtn.textContent='ARABA';carControls.style.display='none';carDrive.style.display='none';carSpeedEl.style.display='none';joy.style.display='block';joy.style.opacity='1';jump.style.display='block';steerInput=0;carThrottle=0;carVelocity=0;refreshMissions();
    } else {
      mission.textContent='Arabaya yaklaşınca ARABA düğmesine bas';
    }
  });
- let cameraYaw=0, cameraPointer=null, lastPointerX=0;
+ let cameraYaw=0, cameraPitch=0, cameraPointer=null, lastPointerX=0, lastPointerY=0;
  let cameraDistance=12;
  const zoomInBtn=document.getElementById('zoomIn'), zoomOutBtn=document.getElementById('zoomOut');
  function changeZoom(amount){cameraDistance=Math.max(6,Math.min(22,cameraDistance+amount));}
@@ -730,6 +736,7 @@
  function arcadeTargetTap(){
    if(!ownedItems.pistol||!gameStarted||caught||driving||arcadeHitCooldown>0)return;
    arcadeHitCooldown=.42;
+   playGunSound();
    const candidates=people.filter(p=>p!==kebabSeller&&p!==gunSeller&&p!==abdurrahman&&p!==ahmet).concat(police,kekos);
    let chosen=null,best=Infinity;
    for(const target of candidates){
@@ -745,11 +752,11 @@
    else{mission.textContent='HEDEF: '+chosen.arcadeHits+'/3';}
  }
  pistolBtn.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();arcadeTargetTap();});
- document.getElementById('respawnBtn').addEventListener('pointerdown',e=>{e.preventDefault();caught=false;catchOverlay.style.display='none';setHealth(100);policeAlert=0;player.position.set(0,0,0);player.visible=true;driving=false;carControls.style.display='none';carDrive.style.display='none';carSpeedEl.style.display='none';joy.style.display='block';jump.style.display='block';});
+ document.getElementById('respawnBtn').addEventListener('pointerdown',e=>{e.preventDefault();caught=false;stopEngineSound();catchOverlay.style.display='none';setHealth(100);policeAlert=0;player.position.set(0,0,0);player.visible=true;driving=false;carControls.style.display='none';carDrive.style.display='none';carSpeedEl.style.display='none';joy.style.display='block';jump.style.display='block';});
   document.addEventListener('touchend',e=>{if(e.touches.length<2)pinchStart=null;},{passive:true});
  addEventListener('wheel',e=>{changeZoom(e.deltaY>0?1:-1);},{passive:true});
- addEventListener('pointerdown',e=>{if(e.clientX>innerWidth*.52 && !['BUTTON'].includes(e.target.tagName) && !['joy','talkbtn','shopbtn','kebabBuy','money','mission','help','startBtn'].includes(e.target.id)){cameraPointer=e.pointerId;lastPointerX=e.clientX;}});
- addEventListener('pointermove',e=>{if(cameraPointer===e.pointerId){const dx=e.clientX-lastPointerX;cameraYaw-=dx*.008;lastPointerX=e.clientX;}});
+ addEventListener('pointerdown',e=>{if(e.clientX>innerWidth*.52 && !['BUTTON'].includes(e.target.tagName) && !['joy','talkbtn','shopbtn','kebabBuy','money','mission','help','startBtn'].includes(e.target.id)){cameraPointer=e.pointerId;lastPointerX=e.clientX;lastPointerY=e.clientY;}});
+ addEventListener('pointermove',e=>{if(cameraPointer===e.pointerId){const dx=e.clientX-lastPointerX,dy=e.clientY-lastPointerY;cameraYaw-=dx*.008;cameraPitch=THREE.MathUtils.clamp(cameraPitch-dy*.006,-.48,.62);lastPointerX=e.clientX;lastPointerY=e.clientY;}});
  addEventListener('pointerup',e=>{if(cameraPointer===e.pointerId)cameraPointer=null;});
  addEventListener('pointercancel',e=>{if(cameraPointer===e.pointerId)cameraPointer=null;});
  const shopPanel=document.getElementById('shopPanel');
@@ -777,11 +784,11 @@
    if(keys.a||keys.arrowleft)ix=-1;if(keys.d||keys.arrowright)ix=1;
    if(keys.w||keys.arrowup)iz=-1;if(keys.s||keys.arrowdown)iz=1;
    const moving=Math.hypot(ix,iz)>.08;
-   const playerMoveSpeed=4.0*(kebabBoost>0?1.7:1);
-   const playerRunning=moving&&!driving&&playerMoveSpeed>5.4;
-   if(moving && !driving){const cadence=playerRunning?15:9;walkPhase+=dt*cadence;const stride=playerRunning?.88:.62;leg1.rotation.x=Math.sin(walkPhase)*stride;leg2.rotation.x=-Math.sin(walkPhase)*stride;arm1.rotation.x=-Math.sin(walkPhase)*stride*.82;arm2.rotation.x=Math.sin(walkPhase)*stride*.82;}
+   const playerMoveSpeed=8.0*(kebabBoost>0?1.7:1);
+   const playerRunning=moving&&!driving&&Math.hypot(input.x,input.y)>.68;
+   if(moving && !driving){const cadence=playerRunning?19:11;walkPhase+=dt*cadence;const stride=playerRunning?1.02:.62;leg1.rotation.x=Math.sin(walkPhase)*stride;leg2.rotation.x=-Math.sin(walkPhase)*stride;arm1.rotation.x=-Math.sin(walkPhase)*stride*.82;arm2.rotation.x=Math.sin(walkPhase)*stride*.82;}
    else if(!driving){leg1.rotation.x*=.75;leg2.rotation.x*=.75;arm1.rotation.x*=.75;arm2.rotation.x*=.75;}
-   if(!driving){const bounce=moving?Math.abs(Math.sin(walkPhase*2))*(playerRunning?.085:.045):0;torso.position.y=1.65+bounce;head.position.y=2.55+bounce;}
+   if(!driving){const bounce=moving?Math.abs(Math.sin(walkPhase*2))*(playerRunning?.12:.045):0;torso.position.y=1.65+bounce;head.position.y=2.55+bounce;}
    const mover=driving?car:player;
    if(driving){
      // Vehicle-like controls: joystick vertical accelerates/brakes; arrows steer gradually.
@@ -833,7 +840,7 @@
      const squad=[abdurrahman,...abdAllies];
      const centerX=44.5,centerZ=46;
      const destination=abdMissionState==='outbound'?{x:centerX,z:centerZ}:{x:31.5,z:15.7};
-     squad.forEach((member,i)=>{const gx=destination.x+(abdMissionState==='outbound'?(i-1)*1.8:(i===0?0:(i===1?-2:2)));const gz=destination.z+(abdMissionState==='outbound'?i*1.5:(i===0?0:1.2));const dx=gx-member.g.position.x,dz=gz-member.g.position.z,d=Math.hypot(dx,dz);if(d>.35){member.g.position.x+=dx/d*Math.min(d,4.1*dt);member.g.position.z+=dz/d*Math.min(d,4.1*dt);member.g.rotation.y=Math.atan2(dx,dz);member.g.userData.limbs.forEach((limb,j)=>limb.rotation.x=Math.sin(clock.elapsedTime*10+j)*.65*(j%2?1:-1));}});
+     squad.forEach((member,i)=>{const gx=destination.x+(abdMissionState==='outbound'?(i-1)*1.8:(i===0?0:(i===1?-2:2)));const gz=destination.z+(abdMissionState==='outbound'?i*1.5:(i===0?0:1.2));const dx=gx-member.g.position.x,dz=gz-member.g.position.z,d=Math.hypot(dx,dz);if(d>.35){member.g.position.x+=dx/d*Math.min(d,8.2*dt);member.g.position.z+=dz/d*Math.min(d,8.2*dt);member.g.rotation.y=Math.atan2(dx,dz);member.g.userData.limbs.forEach((limb,j)=>limb.rotation.x=Math.sin(clock.elapsedTime*10+j)*.65*(j%2?1:-1));}});
      if(abdMissionState==='outbound'&&abdMissionElapsed>11.5){abdMissionState='returning';abdMissionElapsed=0;abdMissionTargets.forEach((k,i)=>{k.fleeing=true;k.fleeX=70+i*1.5;k.fleeZ=62+(i%3)*2;showNpcSpeech(k,'TAMAM TAMAM, GİDİYORUZ!',2.5);});}
      if(abdMissionState==='returning'&&abdMissionElapsed>11.5){abdMissionState='done';abdMissionElapsed=0;abdCooldown=17;showNpcSpeech(abdurrahman,'HADİ ASLANIM, MESELE KAPANDI!',3);}
    }
@@ -852,7 +859,7 @@
      const chasing=gameStarted&&!caught&&dist<19;
      if(chasing){
        k.g.rotation.y=Math.atan2(dx,dz);
-       if(dist>1.9){k.g.position.x+=dx/Math.max(dist,.001)*2.65*dt;k.g.position.z+=dz/Math.max(dist,.001)*2.65*dt;}
+       if(dist>1.9){k.g.position.x+=dx/Math.max(dist,.001)*5.3*dt;k.g.position.z+=dz/Math.max(dist,.001)*5.3*dt;}
        const swing=Math.sin(clock.elapsedTime*15+i)*.88;
        k.g.position.y=Math.abs(Math.sin(clock.elapsedTime*30+i))*.075;
        k.g.userData.limbs.forEach((limb,j)=>{limb.rotation.x=swing*(j%2?1:-1);});
@@ -862,7 +869,7 @@
        const phase=clock.elapsedTime*.48+k.phase;
        const tx=k.homeX+Math.sin(phase)*2.3, tz=k.homeZ+Math.cos(phase*.83)*2.1;
        const wx=tx-k.g.position.x,wz=tz-k.g.position.z,wd=Math.hypot(wx,wz);
-       if(wd>.18){k.g.position.x+=wx/wd*Math.min(wd,1.05*dt);k.g.position.z+=wz/wd*Math.min(wd,1.05*dt);k.g.rotation.y=Math.atan2(wx,wz);}
+       if(wd>.18){k.g.position.x+=wx/wd*Math.min(wd,2.1*dt);k.g.position.z+=wz/wd*Math.min(wd,2.1*dt);k.g.rotation.y=Math.atan2(wx,wz);}
        const swing=Math.sin(clock.elapsedTime*4+k.phase)*.22;k.g.position.y=Math.abs(Math.sin(clock.elapsedTime*4+k.phase))*.012;k.g.userData.limbs.forEach((limb,j)=>{limb.rotation.x=swing*(j%2?1:-1);});
      }
    });
@@ -902,12 +909,13 @@
    if(gameStarted&&!caught){const px=driving?car.position.x:player.position.x,pz=driving?car.position.z:player.position.z;let seen=false;
      police.forEach((off,i)=>{if(off.respawnAt&&clock.elapsedTime>=off.respawnAt){off.g.visible=true;off.g.position.set(off.originX,0,off.originZ);off.respawnAt=0;off.stunned=false;off.hitUntil=0;}if(off.stunned){if(off.hitUntil&&clock.elapsedTime>=off.hitUntil){off.g.visible=false;off.respawnAt=clock.elapsedTime+10;off.hitUntil=0;}return;}const dx=px-off.g.position.x,dz=pz-off.g.position.z,dist=Math.hypot(dx,dz);const facing=Math.atan2(dx,dz),delta=Math.atan2(Math.sin(facing-off.g.rotation.y),Math.cos(facing-off.g.rotation.y));const inView=dist<17&&Math.abs(delta)<.72;
        if(policeAlert>0 && inView){seen=true;policeLastSeen=clock.elapsedTime;off.g.rotation.y=facing;}
-       if(policeAlert>0&&clock.elapsedTime-policeLastSeen<=10){const a=Math.atan2(dx,dz);if(dist>2.2){off.g.position.x+=Math.sin(a)*3.1*dt;off.g.position.z+=Math.cos(a)*3.1*dt;const sw=Math.sin(clock.elapsedTime*8+i)*.45;off.g.userData.limbs.forEach((l,j)=>l.rotation.x=sw*(j%2?1:-1));}else if(clock.elapsedTime>policeHitCooldown){policeHitCooldown=clock.elapsedTime+1.35;setHealth(playerHealth-10);showNpcSpeech(off,'Dur bakalım! Seni yakaladım!',1.5);const arms=off.g.userData.limbs;if(arms[0])arms[0].rotation.z=-.9;if(arms[1])arms[1].rotation.z=.9;if(playerHealth<=0){caught=true;catchOverlay.style.display='flex';policeAlert=0;}}}
-       else{const t=clock.elapsedTime*.24+off.phase;off.g.position.x=off.originX+Math.sin(t)*3.5;off.g.position.z=off.originZ+Math.cos(t)*3.5;off.g.rotation.y=Math.atan2(Math.cos(t),-Math.sin(t));}
+       if(policeAlert>0&&clock.elapsedTime-policeLastSeen<=10){const a=Math.atan2(dx,dz);if(dist>2.2){off.g.position.x+=Math.sin(a)*6.2*dt;off.g.position.z+=Math.cos(a)*6.2*dt;const sw=Math.sin(clock.elapsedTime*8+i)*.45;off.g.userData.limbs.forEach((l,j)=>l.rotation.x=sw*(j%2?1:-1));}else if(clock.elapsedTime>policeHitCooldown){policeHitCooldown=clock.elapsedTime+1.35;setHealth(playerHealth-10);showNpcSpeech(off,'Dur bakalım! Seni yakaladım!',1.5);const arms=off.g.userData.limbs;if(arms[0])arms[0].rotation.z=-.9;if(arms[1])arms[1].rotation.z=.9;if(playerHealth<=0){caught=true;catchOverlay.style.display='flex';policeAlert=0;}}}
+       else{const t=clock.elapsedTime*.48+off.phase;off.g.position.x=off.originX+Math.sin(t)*3.5;off.g.position.z=off.originZ+Math.cos(t)*3.5;off.g.rotation.y=Math.atan2(Math.cos(t),-Math.sin(t));}
      });if(!seen&&policeAlert>0&&clock.elapsedTime-policeLastSeen>10)policeAlert=0;
    }
     const target=new THREE.Vector3(mover.position.x,driving?2.1:1.8,mover.position.z);
-   const desired=new THREE.Vector3(mover.position.x+Math.sin(cameraYaw)*cameraDistance,cameraDistance*.683,mover.position.z+Math.cos(cameraYaw)*cameraDistance);
+   const horizontalDistance=cameraDistance*Math.cos(cameraPitch);
+   const desired=new THREE.Vector3(mover.position.x+Math.sin(cameraYaw)*horizontalDistance,cameraDistance*.683+Math.sin(cameraPitch)*cameraDistance,mover.position.z+Math.cos(cameraYaw)*horizontalDistance);
    camera.position.lerp(desired,1-Math.pow(.001,dt));camera.lookAt(target);
    renderer.render(scene,camera);
  }
