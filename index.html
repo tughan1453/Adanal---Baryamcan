@@ -153,9 +153,25 @@
 <button id="carbtn" style="position:fixed;right:112px;bottom:42px;width:82px;height:58px;border:0;border-radius:16px;background:#37c879;color:#07351d;font-weight:900;box-shadow:0 4px 0 #16864b">ARABA</button>
 <div id="mission" style="position:fixed;left:50%;top:48px;transform:translateX(-50%);background:#fffde8e8;color:#382b16;padding:8px 13px;border-radius:12px;font-weight:800;font-size:13px;text-align:center">GÖREV 1: Marketin önüne git</div>
 <div id="note">Yürürken joystick • Arabada joystick gaz/fren, oklar direksiyon • Sağ taraf: kamera • ARABA: bin/in • KONUŞ: mahalleliyle sohbet • Market: ÜRÜNLERE BAK</div>
-<script src="./three.min.js"></script>
+<script>
+/* Erken açılış kontrolü: ana oyun kodu hata verirse BAŞLA sessiz kalmasın. */
+(()=>{
+  const showBootError=(message)=>{
+    let box=document.getElementById('bootError');
+    if(!box){box=document.createElement('div');box.id='bootError';box.style.cssText='position:fixed;left:12px;right:12px;top:12px;z-index:99999;background:#7d1010;color:white;border:2px solid #fff;border-radius:12px;padding:12px;font:700 13px/1.4 system-ui;white-space:pre-wrap;max-height:42vh;overflow:auto';document.body.appendChild(box);}
+    box.textContent='OYUN AÇILIŞ HATASI\n'+message;
+  };
+  window.addEventListener('error',e=>showBootError((e.message||'Bilinmeyen JavaScript hatası')+'\n'+(e.filename||'')+':'+(e.lineno||'?')));
+  window.addEventListener('unhandledrejection',e=>showBootError('İşlem hatası: '+String(e.reason||'Bilinmeyen hata')));
+  const b=document.getElementById('startBtn');
+  if(b)b.addEventListener('click',()=>{setTimeout(()=>{if(!window.__adanaBootReady){showBootError('BAŞLA koduna ulaşılmadı. Ana oyun hazırlanırken hata oluşmuş olabilir. THREE yükleme durumu: '+(window.THREE?'yüklendi':'yüklenmedi')+'.');}},150);},true);
+})();
+</script>
+<script src="./three.min.js" onerror="document.dispatchEvent(new CustomEvent('adana-three-error'))"></script>
 <script>
 (() => {
+ try {
+
  const canvas=document.getElementById('game');
  const requestLandscape=()=>{try{if(screen.orientation&&screen.orientation.lock)screen.orientation.lock('landscape').catch(()=>{});}catch(e){}};
  document.addEventListener('pointerdown',requestLandscape,{once:true});
@@ -954,6 +970,12 @@
  }
  animate();
  addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);});
+ window.__adanaBootReady=true;
+ } catch(err) {
+   let box=document.getElementById('bootError');
+   if(!box){box=document.createElement('div');box.id='bootError';box.style.cssText='position:fixed;left:12px;right:12px;top:12px;z-index:99999;background:#7d1010;color:white;border:2px solid #fff;border-radius:12px;padding:12px;font:700 13px/1.4 system-ui;white-space:pre-wrap;max-height:42vh;overflow:auto';document.body.appendChild(box);}
+   box.textContent='OYUN BAŞLATILAMADI\n'+(err&&err.stack?err.stack:String(err));
+ }
 })();
 </script>
 </body>
