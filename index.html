@@ -164,7 +164,7 @@
   window.addEventListener('error',e=>showBootError((e.message||'Bilinmeyen JavaScript hatası')+'\n'+(e.filename||'')+':'+(e.lineno||'?')));
   window.addEventListener('unhandledrejection',e=>showBootError('İşlem hatası: '+String(e.reason||'Bilinmeyen hata')));
   const b=document.getElementById('startBtn');
-  if(b)b.addEventListener('click',()=>{setTimeout(()=>{if(!window.__adanaBootReady){showBootError('BAŞLA koduna ulaşılmadı. Ana oyun hazırlanırken hata oluşmuş olabilir. THREE yükleme durumu: '+(window.THREE?'yüklendi':'yüklenmedi')+'.');}},150);},true);
+  if(b)b.addEventListener('click',()=>{setTimeout(()=>{if(!window.__adanaBootReady&&!document.getElementById('bootError')){showBootError('Ana oyun başlatma koduna ulaşamadı. THREE yükleme durumu: '+(window.THREE?'yüklendi':'yüklenmedi')+'.');}},150);},true);
 })();
 </script>
 <script src="./three.min.js" onerror="document.dispatchEvent(new CustomEvent('adana-three-error'))"></script>
