@@ -108,7 +108,7 @@
   #greenGuy:before{background:radial-gradient(circle at 35% 28%,#e8b995,#bd7958 72%,#8e533d)}
 
 #actionControls{position:fixed;right:205px;bottom:42px;z-index:12;display:none;gap:8px;flex-direction:column}#actionControls button{min-width:132px;border:2px solid #fff9;border-radius:13px;padding:11px 13px;background:#8b3c35eF;color:#fff;font-weight:1000;touch-action:manipulation}#healthHud{position:fixed;left:12px;top:10px;z-index:8;background:#182a22dd;color:#fff;padding:8px 12px;border-radius:12px;font-weight:1000;display:none}#catchOverlay{position:fixed;inset:0;z-index:25;display:none;align-items:center;justify-content:center;background:#101820bb;color:#fff;font-size:clamp(34px,9vw,72px);font-weight:1000;text-shadow:0 4px 0 #8b2d24}#catchOverlay button{display:block;margin:18px auto 0;padding:12px 24px;border:0;border-radius:12px;background:#ffd36a;color:#33200b;font-size:18px;font-weight:900}#carControls .steer{width:62px;height:58px;border:2px solid #ffffffaa;border-radius:16px;background:#263746dd;color:white;font-size:25px;font-weight:1000;touch-action:none}#carSpeed{font-variant-numeric:tabular-nums}
-  #needsHud{position:fixed;left:12px;top:54px;z-index:8;background:#182a22dd;color:#fff;padding:7px 10px;border-radius:10px;font-weight:900;font-size:13px;display:none;line-height:1.65;}
+  #needsHud{position:fixed;left:12px;top:54px;z-index:8;background:#182a22dd;color:#fff;padding:7px 10px;border-radius:10px;font-weight:900;font-size:13px;display:none;line-height:1.65;}#wantedHud{position:fixed;left:12px;top:132px;z-index:8;background:#182a22dd;color:#fff;padding:6px 10px;border-radius:10px;font-size:19px;letter-spacing:3px;display:none;}
   #musicBtn{position:fixed;right:145px;top:10px;z-index:10;border:0;border-radius:10px;padding:8px 11px;background:#263746dd;color:white;font-weight:900;}
   #actionControls{right:205px;bottom:42px;}
   @media (orientation:landscape){#musicBtn{right:145px;top:10px;}#needsHud{left:12px;top:54px;}}
@@ -118,11 +118,11 @@
 
 
   #handBtn{position:fixed;right:18px;bottom:28px;z-index:13;width:58px;height:58px;border:2px solid #fff;border-radius:16px;background:#344b5b;color:#fff;font-size:27px;font-weight:900;box-shadow:0 3px 0 #17232e;touch-action:manipulation;display:none}
-  #galleryBtn{position:fixed;right:18px;bottom:260px;z-index:8;padding:11px 13px;border:0;border-radius:13px;background:#e9c46a;color:#38270b;font-weight:1000;display:none}
+  #galleryBtn{position:fixed;right:88px;bottom:28px;z-index:13;padding:11px 13px;border:0;border-radius:13px;background:#e9c46a;color:#38270b;font-weight:1000;display:none}
   #galleryPanel{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:25;display:none;width:min(88vw,390px);padding:16px;background:#fff7df;color:#302315;border:4px solid #8a5730;border-radius:18px;box-shadow:0 10px 30px #0008}
   #galleryPanel h2{margin:0 0 8px;text-align:center}#galleryPanel p{margin:4px 0 12px;text-align:center}.galleryItems{display:grid;gap:8px}.galleryItems button,#galleryClose{border:0;border-radius:11px;padding:13px 8px;font-weight:1000;background:#f0c36d;color:#38230b}#galleryClose{display:block;width:100%;margin-top:10px;background:#a94b37;color:white}
   body:not(.playing) #handBtn,body:not(.playing) #galleryBtn{display:none!important}
-  @media (orientation:landscape){#galleryBtn{bottom:250px}}
+  @media (orientation:landscape){#galleryBtn{right:88px;bottom:28px}}
 
 </style>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script>
@@ -151,8 +151,8 @@
 <div id="shopPanel"><h2>MAHALLE MARKETİ</h2><div id="shopItems"><button data-item="Ekmek" data-price="20">EKMEK · 20 TL</button><button data-item="Su" data-price="10">SU · 10 TL</button><button data-item="Kola" data-price="30">KOLA · 30 TL</button><button data-item="Çekirdek" data-price="20">ÇEKİRDEK · 20 TL</button></div><button id="closeShop">KAPAT</button></div>
 <div id="rotateNotice">Adana Bayramcan yatay oynanır.<br>Telefonunu yana çevir! ↻</div>
 <div id="hud">ADANA BAYRAMCAN</div>
-<div id="money">PARA: 0 TL</div><div id="healthHud">❤️ CAN: 100</div><div id="needsHud"><div>🍞 AÇLIK: <span id="hungerValue">100</span></div><div>💧 SUSUZLUK: <span id="thirstValue">100</span></div></div><button id="musicBtn">♫ MÜZİK AÇ</button><div id="catchOverlay">YAKALANDIN!<button id="respawnBtn">TEKRAR BAŞLA</button></div>
-<button id="shopbtn">ÜRÜNLERE BAK</button>
+<div id="money">PARA: 0 TL</div><div id="healthHud">❤️ CAN: 100</div><div id="needsHud"><div>🍞 AÇLIK: <span id="hungerValue">100</span></div><div>💧 SUSUZLUK: <span id="thirstValue">100</span></div></div><div id="wantedHud" aria-label="Aranma seviyesi">☆☆</div><button id="musicBtn">♫ MÜZİK AÇ</button><div id="catchOverlay">YAKALANDIN!<button id="respawnBtn">TEKRAR BAŞLA</button></div>
+<button id="shopbtn">ÜRÜNLERE BAK</button><button id="secondMarketBtn" style="display:none;position:fixed;right:18px;bottom:245px;z-index:14;padding:12px 18px;border:0;border-radius:13px;background:#b83c32;color:white;font-weight:1000">GİR</button>
 <button id="talkbtn">KONUŞ</button><button id="handBtn" type="button" aria-label="Eldeki eşyayı değiştir">✋</button><button id="galleryBtn" type="button">OTO GALERİ</button><div id="galleryPanel"><h2>OTO GALERİ</h2><p>Vitrindeki araçlardan birini seç.</p><div class="galleryItems"><button data-car="tofas">TOFAŞ · HIZ 70 · 6.000 TL</button><button data-car="sahin">ŞAHİN · HIZ 80 · 7.000 TL</button><button data-car="bmw">BMW · HIZ 90 · 9.000 TL</button></div><button id="galleryClose">KAPAT</button></div><div id="aimMark" aria-hidden="true">+</div><div id="energyHud">ETİKET ENERJİSİ: <b id="energyClipValue">7</b>/<span id="energyReserveValue">0</span></div><button id="pistolBtn">ETİKETLE</button><button id="energyReloadBtn" type="button">ŞARJ ET</button><div id="actionControls"><button id="slapBtn">OSMANLI TOKADI</button></div><button id="kebabBuy" style="display:none!important">KEBAP AL · 120 TL</button><div id="dialog" aria-live="polite"></div><div id="npcSpeech" aria-live="polite"></div>
 <div id="help">5 görevi istediğin sırayla yap, para kazan.<br>ARABA: yakında bin / in.<br>Sıradan mahalleliye yaklaşınca hareket tuşları çıkar. Deli Ahmet ayrı konuşur; ondan para alınmaz.<br>Rüstem Usta’dan iş al; mavi işareti takip et.<br>Yasal silahçıda dekoratif aksesuar ve kurgusal etiket enerjisi var.<br>Sağ tarafı sürükle: kamera.</div>
 <div id="joy"><div id="knob"></div></div>
@@ -527,7 +527,7 @@
  const keys={};addEventListener('keydown',e=>keys[e.key.toLowerCase()]=true);addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
  // A few friendly neighborhood pedestrians
  const people=[];
- let playerHealth=100,ownedItems={bat:false,tesbih:false,pistol:false,akProp:false},gameAmmo={pistol:0,ak:0},energyClip=7,gestureCount=0,gestureTarget=null,gestureLock=0,policeAlert=0,policeLastSeen=0,policeHitCooldown=0,caught=false;
+ let playerHealth=100,ownedItems={bat:false,tesbih:false,pistol:false,akProp:false},gameAmmo={pistol:0,ak:0},energyClip=7,gestureCount=0,gestureTarget=null,gestureLock=0,policeAlert=0,policeLastSeen=0,policeHitCooldown=0,caught=false;let wantedDecayAt=0,patrolCarHitAt=0,secondMarketCooldown=0;
  const healthHud=document.getElementById("healthHud"),actionControls=document.getElementById("actionControls"),catchOverlay=document.getElementById("catchOverlay");
  function setHealth(v){playerHealth=Math.max(0,Math.min(100,v));healthHud.textContent="❤️ CAN: "+playerHealth;}
  function createResident(shirtColor,pantsColor,belly=true,beardColor=0x382820){
@@ -614,25 +614,78 @@
  const police=[];
  function makePolice(x,z,phase){const g=createResident(0x263b68,0x202a38,false,0x30251f);scene.add(g);g.position.set(x,0,z);g.userData.limbs=g.userData.limbs||[];const holster=new THREE.Mesh(new THREE.BoxGeometry(.13,.2,.1),mat(0x20252a));holster.position.set(.23,1.08,.08);g.add(holster);police.push({g,originX:x,originZ:z,phase,patrol:phase,gesture:0,stunned:false,hitUntil:0,respawnAt:0});}
  makePolice(-25,-24,0);makePolice(24,28,2.5);
-  // Yeni genişletilmiş mahalle bölgesi: oto galeri ve karakol.
-  box(76,.035,2,58,.07,10,0x55585b);box(76,.08,2,58,.02,4,0x686b6d);box(75,.035,2,10,.07,32,0x55585b);box(75,.08,2,10,.02,24,0x686b6d);
-  const galleryGroup=new THREE.Group();scene.add(galleryGroup);galleryGroup.position.set(75,0,-19);
-  const gWall=mat(0xd8d6cc),gDark=mat(0x263642),gGlass=new THREE.MeshStandardMaterial({color:0x78a9ba,roughness:.18,metalness:.12});
-  const gFloor=new THREE.Mesh(new THREE.BoxGeometry(25,.25,18),mat(0x777d80));gFloor.position.y=.12;galleryGroup.add(gFloor);
-  for(const [x,z,sx,sz] of [[0,-9,25,.5],[-12,0,.5,18],[12,0,.5,18],[0,9,25,.5]]){const w=new THREE.Mesh(new THREE.BoxGeometry(sx,5,sz),gWall);w.position.set(x,2.5,z);galleryGroup.add(w);}
-  const sign=new THREE.Mesh(new THREE.BoxGeometry(13,1.5,.35),gDark);sign.position.set(0,4.4,9.3);galleryGroup.add(sign);
-  const carLabelCanvas=document.createElement('canvas');carLabelCanvas.width=512;carLabelCanvas.height=96;const clctx=carLabelCanvas.getContext('2d');clctx.fillStyle='#263642';clctx.fillRect(0,0,512,96);clctx.fillStyle='#fff';clctx.font='bold 48px Arial';clctx.textAlign='center';clctx.fillText('OTO GALERİ',256,65);const signTex=new THREE.CanvasTexture(carLabelCanvas);const signText=new THREE.Mesh(new THREE.PlaneGeometry(12.5,1.35),new THREE.MeshBasicMaterial({map:signTex,transparent:true}));signText.position.set(0,4.4,9.49);galleryGroup.add(signText);
-  function makeDisplayCar(color,x,z,scale=1){const g=new THREE.Group();galleryGroup.add(g);g.position.set(x,.35,z);g.scale.setScalar(scale);const paint=new THREE.MeshStandardMaterial({color,metalness:.48,roughness:.3});const body=new THREE.Mesh(new THREE.BoxGeometry(2.15,.62,4.1),paint);body.position.y=.7;g.add(body);const hood=new THREE.Mesh(new THREE.BoxGeometry(2.05,.22,1.05),paint);hood.position.set(0,1.03,1.35);g.add(hood);const cabin=new THREE.Mesh(new THREE.BoxGeometry(1.72,.78,1.9),gGlass);cabin.position.set(0,1.35,-.35);g.add(cabin);const roof=new THREE.Mesh(new THREE.BoxGeometry(1.76,.13,1.65),paint);roof.position.set(0,1.78,-.4);g.add(roof);for(const side of [-1,1])for(const zz of [-1.25,1.25]){const w=new THREE.Mesh(new THREE.CylinderGeometry(.38,.38,.18,20),mat(0x17191c));w.rotation.z=Math.PI/2;w.position.set(side*1.05,.42,zz);g.add(w);const hub=new THREE.Mesh(new THREE.CylinderGeometry(.17,.17,.19,16),mat(0xadb5ba));hub.rotation.z=Math.PI/2;hub.position.set(side*1.06,.42,zz);g.add(hub);}const platform=new THREE.Mesh(new THREE.BoxGeometry(3.4,.18,5.2),mat(0xb9b8b0));platform.position.y=.08;g.add(platform);return g;}
+ const zabita=[];
+ function makeZabita(x,z,phase){const g=createResident(0x777b36,0x30343b,false,0x30251f);scene.add(g);g.position.set(x,0,z);zabita.push({g,originX:x,originZ:z,phase,speechAt:0});}
+ makeZabita(-30,18,0.7);makeZabita(18,-30,2.1);
+  // Yeni mahalle bölgesi: erişilebilir oto galerisi ve karakol (oyuncu sınırları içinde).
+  // Ana yol, iki binanın önünden geçer; önceki x=75 konumu harita sınırının dışındaydı.
+  box(50,.035,-5,58,.07,8,0x55585b);box(50,.08,-5,58,.02,3.5,0x686b6d);
+  box(50,.035,36,58,.07,8,0x55585b);box(50,.08,36,58,.02,3.5,0x686b6d);
+  box(33,.035,13,8,.07,50,0x55585b);box(33,.08,13,3.5,.02,46,0x686b6d);
+  box(16,.035,0,32,.07,8,0x55585b);box(16,.08,0,3.5,.02,28,0x686b6d);
+
+  // OTO GALERİ: çatılı, vitrinli, giriş açıklığı olan gerçek bir bina.
+  const galleryGroup=new THREE.Group();scene.add(galleryGroup);galleryGroup.position.set(50,0,-20);
+  const gWall=mat(0xe1ded4),gTrim=mat(0x283b4b),gDark=mat(0x182b39),gGlass=new THREE.MeshStandardMaterial({color:0x83b6c8,roughness:.16,metalness:.18,transparent:true,opacity:.48});
+  const gFloor=new THREE.Mesh(new THREE.BoxGeometry(25,.24,18),mat(0x777d80));gFloor.position.y=.12;galleryGroup.add(gFloor);
+  const gRoof=new THREE.Mesh(new THREE.BoxGeometry(26,.55,19),mat(0x303c47));gRoof.position.set(0,5.35,0);gRoof.castShadow=true;galleryGroup.add(gRoof);
+  // Arka ve yan duvarlar.
+  for(const [x,z,sx,sz] of [[0,-9,25,.55],[-12.25,0,.55,18],[12.25,0,.55,18]]){const w=new THREE.Mesh(new THREE.BoxGeometry(sx,5,sz),gWall);w.position.set(x,2.5,z);w.castShadow=true;galleryGroup.add(w);}
+  // Ön cephe: geniş cam vitrinler, ortada açık müşteri girişi.
+  for(const x of [-8.1,8.1]){
+    const pier=new THREE.Mesh(new THREE.BoxGeometry(8.8,5,.55),gWall);pier.position.set(x,2.5,9);pier.castShadow=true;galleryGroup.add(pier);
+    const pane=new THREE.Mesh(new THREE.BoxGeometry(7.4,3.25,.12),gGlass);pane.position.set(x,2.35,9.31);galleryGroup.add(pane);
+    for(const dx of [-3.7,3.7]){const frame=new THREE.Mesh(new THREE.BoxGeometry(.13,3.5,.16),gTrim);frame.position.set(x+dx,2.35,9.42);galleryGroup.add(frame);}
+    const sill=new THREE.Mesh(new THREE.BoxGeometry(7.55,.16,.2),gTrim);sill.position.set(x, .68,9.42);galleryGroup.add(sill);
+  }
+  const galleryLintel=new THREE.Mesh(new THREE.BoxGeometry(6.2,.75,.58),gWall);galleryLintel.position.set(0,4.65,9);galleryGroup.add(galleryLintel);
+  const entryCanopy=new THREE.Mesh(new THREE.BoxGeometry(8,.28,2.3),gTrim);entryCanopy.position.set(0,4.95,10.15);entryCanopy.castShadow=true;galleryGroup.add(entryCanopy);
+  for(const x of [-3.55,3.55]){const post=new THREE.Mesh(new THREE.BoxGeometry(.22,4.65,.28),gTrim);post.position.set(x,2.32,9.2);galleryGroup.add(post);}
+  const sign=new THREE.Mesh(new THREE.BoxGeometry(15,1.15,.35),gDark);sign.position.set(0,5.95,9.25);galleryGroup.add(sign);
+  const carLabelCanvas=document.createElement('canvas');carLabelCanvas.width=768;carLabelCanvas.height=128;const clctx=carLabelCanvas.getContext('2d');clctx.fillStyle='#182b39';clctx.fillRect(0,0,768,128);clctx.fillStyle='#e6bd68';clctx.font='bold 64px Arial';clctx.textAlign='center';clctx.fillText('ADANA OTO GALERİ',384,83);const signTex=new THREE.CanvasTexture(carLabelCanvas);const signText=new THREE.Mesh(new THREE.PlaneGeometry(14.4,.95),new THREE.MeshBasicMaterial({map:signTex,transparent:true}));signText.position.set(0,5.95,9.45);galleryGroup.add(signText);
+  // Galeri içindeki sergileme alanı ve araçlar.
+  function makeDisplayCar(color,x,z,scale=1){
+    const g=new THREE.Group();galleryGroup.add(g);g.position.set(x,.18,z);g.scale.setScalar(scale);
+    const paint=new THREE.MeshStandardMaterial({color,metalness:.48,roughness:.28});const dark=mat(0x20252a),rubber=mat(0x151719),chrome=mat(0xb6c0c5),glass=new THREE.MeshStandardMaterial({color:0x416779,metalness:.2,roughness:.18});
+    const body=new THREE.Mesh(new THREE.BoxGeometry(2.18,.62,4.12),paint);body.position.y=.7;g.add(body);
+    const hood=new THREE.Mesh(new THREE.BoxGeometry(2.12,.2,1.05),paint);hood.position.set(0,1.03,1.38);g.add(hood);
+    const trunk=new THREE.Mesh(new THREE.BoxGeometry(2.1,.2,.8),paint);trunk.position.set(0,1.02,-1.55);g.add(trunk);
+    const cabin=new THREE.Mesh(new THREE.BoxGeometry(1.72,.78,1.95),glass);cabin.position.set(0,1.35,-.28);g.add(cabin);
+    const roof=new THREE.Mesh(new THREE.BoxGeometry(1.78,.14,1.65),paint);roof.position.set(0,1.77,-.34);g.add(roof);
+    const grille=new THREE.Mesh(new THREE.BoxGeometry(.78,.22,.07),dark);grille.position.set(0,.76,2.09);g.add(grille);
+    for(const side of [-1,1]){
+      const lamp=new THREE.Mesh(new THREE.BoxGeometry(.42,.2,.08),mat(0xf4e8c7));lamp.position.set(side*.72,.9,2.1);g.add(lamp);
+      const mirror=new THREE.Mesh(new THREE.BoxGeometry(.16,.16,.28),paint);mirror.position.set(side*.96,1.36,.45);g.add(mirror);
+      for(const zz of [-1.32,1.32]){const w=new THREE.Mesh(new THREE.CylinderGeometry(.39,.39,.2,24),rubber);w.rotation.z=Math.PI/2;w.position.set(side*1.08,.42,zz);g.add(w);const hub=new THREE.Mesh(new THREE.CylinderGeometry(.2,.2,.21,20),chrome);hub.rotation.z=Math.PI/2;hub.position.set(side*1.09,.42,zz);g.add(hub);}
+    }
+    const platform=new THREE.Mesh(new THREE.BoxGeometry(3.45,.16,5.3),mat(0xb9b8b0));platform.position.y=.08;g.add(platform);return g;
+  }
   makeDisplayCar(0xc8cbd0,-7,-1,.95);makeDisplayCar(0x9c2427,0,-1,.95);makeDisplayCar(0x202b38,7,-1,.95);
-  // Karakol binası ve park halindeki devriye aracı.
-  const station=new THREE.Group();scene.add(station);station.position.set(75,0,23);
-  const stWall=mat(0xd9d8d0),stBlue=mat(0x1c3555);const stBase=new THREE.Mesh(new THREE.BoxGeometry(19,5.5,13),stWall);stBase.position.y=2.75;station.add(stBase);
-  const stRoof=new THREE.Mesh(new THREE.BoxGeometry(20,.45,14),stBlue);stRoof.position.y=5.6;station.add(stRoof);
-  const stDoor=new THREE.Mesh(new THREE.BoxGeometry(2.1,3.2,.15),stBlue);stDoor.position.set(0,1.65,6.58);station.add(stDoor);
-  const stSign=new THREE.Mesh(new THREE.BoxGeometry(8,1.15,.2),stBlue);stSign.position.set(0,4.6,6.62);station.add(stSign);const stCanvas=document.createElement('canvas');stCanvas.width=512;stCanvas.height=96;const stctx=stCanvas.getContext('2d');stctx.fillStyle='#1c3555';stctx.fillRect(0,0,512,96);stctx.fillStyle='#fff';stctx.font='bold 52px Arial';stctx.textAlign='center';stctx.fillText('KARAKOL',256,66);const stTex=new THREE.CanvasTexture(stCanvas);const stText=new THREE.Mesh(new THREE.PlaneGeometry(7.5,1.05),new THREE.MeshBasicMaterial({map:stTex}));stText.position.set(0,4.6,6.74);station.add(stText);
-  const patrolCar=new THREE.Group();scene.add(patrolCar);patrolCar.position.set(86,0,34);
-  const pcPaint=mat(0xe9edf0),pcGlass=new THREE.MeshStandardMaterial({color:0x31566d,roughness:.2});const pcb=new THREE.Mesh(new THREE.BoxGeometry(2.35,.8,4.5),pcPaint);pcb.position.y=.8;patrolCar.add(pcb);const pcc=new THREE.Mesh(new THREE.BoxGeometry(2.05,.85,2.05),pcGlass);pcc.position.set(0,1.45,-.35);patrolCar.add(pcc);for(const side of [-1,1])for(const zz of [-1.4,1.4]){const wh=new THREE.Mesh(new THREE.CylinderGeometry(.39,.39,.2,18),mat(0x151719));wh.rotation.z=Math.PI/2;wh.position.set(side*1.15,.4,zz);patrolCar.add(wh);}const lightbar=new THREE.Mesh(new THREE.BoxGeometry(.9,.18,.35),mat(0x263746));lightbar.position.y=1.95;patrolCar.add(lightbar);const redLight=new THREE.Mesh(new THREE.BoxGeometry(.35,.16,.3),mat(0xe12d35));redLight.position.set(-.22,2.07,0);patrolCar.add(redLight);const blueLight=new THREE.Mesh(new THREE.BoxGeometry(.35,.16,.3),mat(0x277be0));blueLight.position.set(.22,2.07,0);patrolCar.add(blueLight);const patrolCar2=patrolCar.clone(true);scene.add(patrolCar2);patrolCar2.position.set(65,0,34);patrolCar2.rotation.y=Math.PI*.5;
-  
+  // Bina duvarlarının çarpışma sınırları: ön kapı açıklığı boş bırakılır.
+  addSolid(50,-29,25,.55,.12);addSolid(37.75,-20,.55,18,.12);addSolid(62.25,-20,.55,18,.12);
+  addSolid(41.9,-11,8.8,.55,.12);addSolid(58.1,-11,8.8,.55,.12);
+
+  // KARAKOL: kapısı açık, camlı ön cepheli, ayrı bir bina.
+  const station=new THREE.Group();scene.add(station);station.position.set(50,0,24);
+  const stWall=mat(0xd9d8d0),stBlue=mat(0x1c3555),stGlass=new THREE.MeshStandardMaterial({color:0x79a9bd,roughness:.2,metalness:.12});
+  const stRoof=new THREE.Mesh(new THREE.BoxGeometry(20,.55,14),stBlue);stRoof.position.set(0,5.55,0);stRoof.castShadow=true;station.add(stRoof);
+  const stBack=new THREE.Mesh(new THREE.BoxGeometry(19,5,.45),stWall);stBack.position.set(0,2.5,-6.75);station.add(stBack);
+  for(const x of [-9.3,9.3]){const side=new THREE.Mesh(new THREE.BoxGeometry(.45,5,13.5),stWall);side.position.set(x,2.5,0);station.add(side);}
+  // Ön cephe iki pencere kanadı ve ortada gerçek giriş boşluğu.
+  for(const x of [-5.7,5.7]){const wing=new THREE.Mesh(new THREE.BoxGeometry(7.4,5,.45),stWall);wing.position.set(x,2.5,6.75);station.add(wing);const win=new THREE.Mesh(new THREE.BoxGeometry(3.1,2.0,.12),stGlass);win.position.set(x,3.05,7.02);station.add(win);const winFrame=new THREE.Mesh(new THREE.BoxGeometry(3.3,2.2,.13),stBlue);winFrame.position.set(x,3.05,7.1);station.add(winFrame);}
+  const stLintel=new THREE.Mesh(new THREE.BoxGeometry(4.8,.65,.45),stWall);stLintel.position.set(0,4.68,6.75);station.add(stLintel);
+  const stDoorFrame=new THREE.Mesh(new THREE.BoxGeometry(3.2,3.5,.2),stBlue);stDoorFrame.position.set(0,1.75,7.02);station.add(stDoorFrame);
+  const stDoor=new THREE.Mesh(new THREE.BoxGeometry(2.65,3.15,.12),mat(0x536b7d));stDoor.position.set(-1.25,1.58,7.13);stDoor.rotation.y=-Math.PI/2;station.add(stDoor);
+  const stSign=new THREE.Mesh(new THREE.BoxGeometry(8,1.05,.25),stBlue);stSign.position.set(0,5.05,7.05);station.add(stSign);
+  const stCanvas=document.createElement('canvas');stCanvas.width=512;stCanvas.height=96;const stctx=stCanvas.getContext('2d');stctx.fillStyle='#1c3555';stctx.fillRect(0,0,512,96);stctx.fillStyle='#fff';stctx.font='bold 52px Arial';stctx.textAlign='center';stctx.fillText('POLİS KARAKOLU',256,66);const stTex=new THREE.CanvasTexture(stCanvas);const stText=new THREE.Mesh(new THREE.PlaneGeometry(7.6,.9),new THREE.MeshBasicMaterial({map:stTex}));stText.position.set(0,5.05,7.2);station.add(stText);
+  // Kapı önünde kaldırım ve girişe yönlendiren basamak.
+  const stStep=new THREE.Mesh(new THREE.BoxGeometry(5,.18,1.4),mat(0xaaa9a2));stStep.position.set(0,.09,7.8);station.add(stStep);
+  addSolid(50,17.25,19,.45,.12);addSolid(40.7,24,.45,13.5,.12);addSolid(59.3,24,.45,13.5,.12);
+  addSolid(44.3,30.75,7.4,.45,.12);addSolid(55.7,30.75,7.4,.45,.12);
+  // Polis araçları karakolun yanındaki açık park cebinde, yolun dışında durur.
+  const patrolCar=new THREE.Group();scene.add(patrolCar);patrolCar.position.set(63,0,23);
+  const pcPaint=mat(0xe9edf0),pcGlass=new THREE.MeshStandardMaterial({color:0x31566d,roughness:.2});const pcb=new THREE.Mesh(new THREE.BoxGeometry(2.35,.8,4.5),pcPaint);pcb.position.y=.8;patrolCar.add(pcb);const pcc=new THREE.Mesh(new THREE.BoxGeometry(2.05,.85,2.05),pcGlass);pcc.position.set(0,1.45,-.35);patrolCar.add(pcc);for(const side of [-1,1])for(const zz of [-1.4,1.4]){const wh=new THREE.Mesh(new THREE.CylinderGeometry(.39,.39,.2,18),mat(0x151719));wh.rotation.z=Math.PI/2;wh.position.set(side*1.15,.4,zz);patrolCar.add(wh);}const lightbar=new THREE.Mesh(new THREE.BoxGeometry(.9,.18,.35),mat(0x263746));lightbar.position.y=1.95;patrolCar.add(lightbar);const redLight=new THREE.Mesh(new THREE.BoxGeometry(.35,.16,.3),mat(0xe12d35));redLight.position.set(-.22,2.07,0);patrolCar.add(redLight);const blueLight=new THREE.Mesh(new THREE.BoxGeometry(.35,.16,.3),mat(0x277be0));blueLight.position.set(.22,2.07,0);patrolCar.add(blueLight);const patrolCar2=patrolCar.clone(true);scene.add(patrolCar2);patrolCar2.position.set(63,0,30);patrolCar2.rotation.y=Math.PI;
+
  // Dokuz kırmızı giyimli mahalleli: sağdaki yeni bölgede üç ayrı üçlü grup.
  const kekoGroups=[{x:36,z:42},{x:49,z:50},{x:62,z:42}];
  const kekos=[];
@@ -681,6 +734,21 @@
  addSolid(23.5,8,5.8,4.8,.75);
  const gunSeller={g:createResident(0x344d60,0x30343b,false,0x29211d),originX:23.5,originZ:11.0,phase:0,hitUntil:0,respawnAt:0,stunned:false,isLegalShop:true};
  scene.add(gunSeller.g);gunSeller.g.position.set(gunSeller.originX,0,gunSeller.originZ);people.push(gunSeller);
+ // İkinci market: yalnızca oyun içi ekipman taşıyan oyuncu GİR düğmesini görür.
+ const secondMarket=new THREE.Group();scene.add(secondMarket);secondMarket.position.set(-19,0,48);
+ const smWall=mat(0xd7bd91),smRoof=mat(0x9b4938),smDoor=mat(0x503629);
+ const smBody=new THREE.Mesh(new THREE.BoxGeometry(7,3.8,5.4),smWall);smBody.position.y=1.9;secondMarket.add(smBody);
+ const smTop=new THREE.Mesh(new THREE.BoxGeometry(7.35,.55,5.7),smRoof);smTop.position.y=3.95;secondMarket.add(smTop);
+ const smFront=new THREE.Mesh(new THREE.BoxGeometry(2.3,2.3,.14),mat(0x6a4931));smFront.position.set(0,1.15,2.78);secondMarket.add(smFront);
+ const smWindow=new THREE.Mesh(new THREE.BoxGeometry(1.5,1.2,.12),mat(0x6fa2b0));smWindow.position.set(-2.05,2.05,2.79);secondMarket.add(smWindow);
+ makeSign(secondMarket,'İKİNCİ MARKET','#8d3028','#fff0d1',5.5,2.65);
+ addSolid(-19,45.3,7,.35,.75);addSolid(-22.5,48,.35,5.4,.75);addSolid(-15.5,48,.35,5.4,.75);addSolid(-21.65,50.7,2.7,.35,.75);addSolid(-16.35,50.7,2.7,.35,.75);
+ const secondMarketKeeper={g:createResident(0x9a4a32,0x30343b,true,0x29211d),originX:-19,originZ:44.3,phase:0,hitUntil:0,respawnAt:0,stunned:false};scene.add(secondMarketKeeper.g);secondMarketKeeper.g.visible=false;
+ let secondMarketBusy=false,secondMarketPhase=0,secondMarketPaid=false,secondMarketWait=0;
+ const wantedHud=document.getElementById('wantedHud');
+ function setWanted(level){policeAlert=Math.max(0,Math.min(2,level));wantedHud.textContent='★'.repeat(policeAlert)+'☆'.repeat(2-policeAlert);wantedHud.style.display=gameStarted?'block':'none';if(policeAlert>0){wantedDecayAt=clock.elapsedTime+10;policeLastSeen=clock.elapsedTime;}}
+ const secondMarketBtn=document.getElementById('secondMarketBtn');
+ secondMarketBtn.addEventListener('pointerdown',e=>{e.preventDefault();if(secondMarketBusy||secondMarketCooldown>clock.elapsedTime)return;if(!(ownedItems.pistol||ownedItems.akProp)){mission.textContent='GİRMEK İÇİN OYUN İÇİ EKİPMAN GEREKİYOR';return;}secondMarketBusy=true;secondMarketPaid=false;secondMarketPhase=1;secondMarketWait=0;secondMarketBtn.style.display='none';secondMarketKeeper.g.visible=true;secondMarketKeeper.g.position.set(-19,0,49.2);secondMarketKeeper.g.rotation.y=Math.PI;mission.textContent='MARKETÇİ DIŞARI ÇIKIYOR…';});
  // Abdurrahman Abi: yeşil üstlü, evin önünde alçak oturuşta; iki mahalle arkadaşı yanında.
  const abdurrahman={g:createResident(0x287b45,0x30343b,true,0x38251d),originX:31.5,originZ:15.7,phase:0,hitUntil:0,respawnAt:0,stunned:false,isAbdurrahman:true};
  scene.add(abdurrahman.g);abdurrahman.g.position.set(abdurrahman.originX,-.18,abdurrahman.originZ);abdurrahman.g.rotation.y=Math.PI;abdurrahman.g.scale.setScalar(.88);
@@ -787,7 +855,7 @@
      target.stunned=true;target.hitUntil=clock.elapsedTime+.7;
      if(isPolice){showNpcSpeech(target,'Tamam, geri çekiliyorum!');}
      else if(isKeko){showNpcSpeech(target,'Tamam lan, gidiyorum!',2.6);}
-     else{const roll=Math.random()*100;let line='';if(roll<40){addMoney(20);line='Tamam tamam, al bunu! 20 TL al.';}else if(roll<75){line='Ayağın bacağın tutuyor, git çalış!';}else{addMoney(30);line='Tamam tamam, al bunu! Bugün bendensin, 30 TL al.';}showNpcSpeech(target,line,3);policeAlert=1;policeLastSeen=clock.elapsedTime;}
+     else{const roll=Math.random()*100;let line='';if(roll<40){addMoney(20);line='Tamam tamam, al bunu! 20 TL al.';}else if(roll<75){line='Ayağın bacağın tutuyor, git çalış!';}else{addMoney(30);line='Tamam tamam, al bunu! Bugün bendensin, 30 TL al.';}showNpcSpeech(target,line,3);setWanted(2);}
      gestureTarget=null;gestureCount=0;actionControls.style.display='none';
    }
  }
@@ -825,10 +893,10 @@
   const handBtn=document.getElementById('handBtn');let handIndex=0;const handOptions=['none','bat','tesbih','pistol'];let handProp=null;
   function refreshHandProp(){if(handProp){arm2.remove(handProp);handProp=null;}const available=handOptions.filter(k=>k==='none'||(k==='bat'&&ownedItems.bat)||(k==='tesbih'&&ownedItems.tesbih)||(k==='pistol'&&ownedItems.pistol));handIndex=Math.min(handIndex,available.length-1);const item=available[handIndex]||'none';handBtn.textContent=item==='bat'?'🪵':item==='tesbih'?'📿':item==='pistol'?'✋':'✋';handBtn.title='Eldeki: '+(item==='none'?'Boş':item==='bat'?'Sopa':item==='tesbih'?'Tesbih':'Etiket cihazı');if(item==='bat'){handProp=new THREE.Group();const shaft=new THREE.Mesh(new THREE.CylinderGeometry(.055,.075,.78,10),mat(0x80502d));shaft.rotation.x=Math.PI/2;shaft.position.set(.04,-.53,.34);handProp.add(shaft);const grip=new THREE.Mesh(new THREE.CylinderGeometry(.07,.07,.18,10),mat(0x3c271b));grip.rotation.x=Math.PI/2;grip.position.set(.04,-.88,.34);handProp.add(grip);}else if(item==='tesbih'){handProp=new THREE.Group();for(let i=0;i<11;i++){const a=i/11*Math.PI*2;const bead=new THREE.Mesh(new THREE.SphereGeometry(.045,8,8),mat(0x7b3e24));bead.position.set(.04+Math.cos(a)*.13,-.68+Math.sin(a)*.13,.34);handProp.add(bead);}}else if(item==='pistol'){handProp=new THREE.Group();const core=new THREE.Mesh(new THREE.BoxGeometry(.16,.16,.35),mat(0x7e8a91));core.position.set(.04,-.58,.34);handProp.add(core);const grip=new THREE.Mesh(new THREE.BoxGeometry(.13,.24,.13),mat(0x303a40));grip.position.set(.04,-.76,.34);handProp.add(grip);}if(handProp)arm2.add(handProp);}
   handBtn.addEventListener('pointerdown',e=>{e.preventDefault();const available=handOptions.filter(k=>k==='none'||(k==='bat'&&ownedItems.bat)||(k==='tesbih'&&ownedItems.tesbih)||(k==='pistol'&&ownedItems.pistol));handIndex=(handIndex+1)%available.length;refreshHandProp();});refreshHandProp();
-  const galleryBtn=document.getElementById('galleryBtn'),galleryPanel=document.getElementById('galleryPanel');galleryBtn.addEventListener('pointerdown',e=>{e.preventDefault();galleryPanel.style.display='block';});document.getElementById('galleryClose').addEventListener('pointerdown',()=>galleryPanel.style.display='none');
+  const galleryBtn=document.getElementById('galleryBtn'),galleryPanel=document.getElementById('galleryPanel');galleryBtn.addEventListener('pointerdown',e=>{e.preventDefault();if(Math.hypot(player.position.x-50,player.position.z+11)<11)galleryPanel.style.display='block';});document.getElementById('galleryClose').addEventListener('pointerdown',()=>galleryPanel.style.display='none');
   const galleryCars={tofas:{price:6000,speed:70,name:'TOFAŞ'},sahin:{price:7000,speed:80,name:'ŞAHİN'},bmw:{price:9000,speed:90,name:'BMW'}};
-  galleryPanel.querySelectorAll('[data-car]').forEach(btn=>btn.addEventListener('pointerdown',e=>{e.preventDefault();const v=galleryCars[btn.dataset.car];if(money<v.price){mission.textContent=v.price+' TL GEREKİYOR';return;}addMoney(-v.price);car.userData.maxSpeed=v.speed;car.position.set(75,0,-4);mission.textContent=v.name+' SATIN ALINDI · HIZ '+v.speed;galleryPanel.style.display='none';}));
- document.getElementById('respawnBtn').addEventListener('pointerdown',e=>{e.preventDefault();caught=false;stopEngineSound();catchOverlay.style.display='none';setHealth(100);policeAlert=0;player.position.set(0,0,0);player.visible=true;driving=false;carControls.style.display='none';carDrive.style.display='none';carSpeedEl.style.display='none';joy.style.display='block';jump.style.display='block';});
+  galleryPanel.querySelectorAll('[data-car]').forEach(btn=>btn.addEventListener('pointerdown',e=>{e.preventDefault();const v=galleryCars[btn.dataset.car];if(money<v.price){mission.textContent=v.price+' TL GEREKİYOR';return;}addMoney(-v.price);car.userData.maxSpeed=v.speed;car.position.set(50,0,-4);mission.textContent=v.name+' SATIN ALINDI · HIZ '+v.speed;galleryPanel.style.display='none';}));
+ document.getElementById('respawnBtn').addEventListener('pointerdown',e=>{e.preventDefault();caught=false;stopEngineSound();catchOverlay.style.display='none';setHealth(100);setWanted(0);player.position.set(0,0,0);player.visible=true;driving=false;carControls.style.display='none';carDrive.style.display='none';carSpeedEl.style.display='none';joy.style.display='block';jump.style.display='block';});
   document.addEventListener('touchend',e=>{if(e.touches.length<2)pinchStart=null;},{passive:true});
  addEventListener('wheel',e=>{changeZoom(e.deltaY>0?1:-1);},{passive:true});
  addEventListener('pointerdown',e=>{if(e.clientX>innerWidth*.52 && !['BUTTON'].includes(e.target.tagName) && !['joy','talkbtn','shopbtn','kebabBuy','money','mission','help','startBtn'].includes(e.target.id)){cameraPointer=e.pointerId;lastPointerX=e.clientX;lastPointerY=e.clientY;}});
@@ -847,10 +915,10 @@
  const deliveryFlag=new THREE.Mesh(new THREE.BoxGeometry(1.8,.85,.08),new THREE.MeshStandardMaterial({color:0x168bff,emissive:0x075bb8,emissiveIntensity:.9}));deliveryFlag.position.set(.85,1.7,0);deliveryMarker.add(deliveryFlag);deliveryMarker.visible=false;
  
  const startMenu=document.getElementById('startMenu');let gameStarted=!!window.__gameStartRequested;
- function beginGame(){if(gameStarted)return;gameStarted=true;window.__gameStartRequested=true;if(!musicOn)toggleMusic();startMenu.style.display='none';document.body.classList.add('playing');healthHud.style.display='block';needsHud.style.display='block';setHealth(100);}
+ function beginGame(){if(gameStarted)return;gameStarted=true;window.__gameStartRequested=true;if(!musicOn)toggleMusic();startMenu.style.display='none';document.body.classList.add('playing');healthHud.style.display='block';needsHud.style.display='block';setHealth(100);wantedHud.style.display='block';}
  document.getElementById('startBtn').addEventListener('pointerdown',e=>{e.preventDefault();beginGame();});
  document.getElementById('startBtn').addEventListener('click',e=>{e.preventDefault();beginGame();});
- if(gameStarted){startMenu.style.display='none';document.body.classList.add('playing');healthHud.style.display='block';needsHud.style.display='block';setHealth(100);}
+ if(gameStarted){startMenu.style.display='none';document.body.classList.add('playing');healthHud.style.display='block';needsHud.style.display='block';setHealth(100);wantedHud.style.display='block';}
  refreshMissions();
  const clock=new THREE.Clock();
  function animate(){
@@ -962,7 +1030,7 @@
    }else{npcSpeech.style.display='none';if(gangSpeechTarget&&clock.elapsedTime>=gangSpeechUntil){gangSpeechTarget=null;speechText='';}}
 
    if(arcadeHitCooldown>0)arcadeHitCooldown=Math.max(0,arcadeHitCooldown-dt);
-   pistolBtn.style.display=gameStarted&&ownedItems.pistol&&!driving?'block':'none';handBtn.style.display=gameStarted&&!driving?'block':'none';galleryBtn.style.display=gameStarted?'block':'none';
+   pistolBtn.style.display=gameStarted&&ownedItems.pistol&&!driving?'block':'none';handBtn.style.display=gameStarted&&!driving?'block':'none';const galleryNear=Math.hypot(mover.position.x-50,mover.position.z+11)<11;galleryBtn.style.display=gameStarted&&!driving&&galleryNear?'block':'none';
    aimMark.style.display=gameStarted&&ownedItems.pistol&&!driving?'block':'none';
    energyHud.style.display=gameStarted&&ownedItems.pistol&&!driving?'block':'none';
    energyReloadBtn.style.display=gameStarted&&ownedItems.pistol&&!driving?'block':'none';
@@ -985,17 +1053,30 @@
    if(distToPark<8)completeMission('park',75);
    if(driving)completeMission('car',100);
    if(nearbyPerson===kebabSeller && nearest<6.2 && dialog.style.display==='block')completeMission('kebab',125);
-   shopBtn.style.display=gameStarted&&distToMarket<7?'block':'none';
+   shopBtn.style.display=gameStarted&&distToMarket<7?'block':'none';const secondMarketDistance=Math.hypot(mover.position.x-secondMarket.position.x,mover.position.z-(secondMarket.position.z+3));secondMarketBtn.style.display=gameStarted&&!driving&&!caught&&secondMarketDistance<7&&(ownedItems.pistol||ownedItems.akProp)&&!secondMarketBusy&&secondMarketCooldown<=clock.elapsedTime?'block':'none';
    kebabBuy.style.display='none';
    if(driving && moving){wheels.forEach(w=>w.rotation.x+=dt*9);}
 
+   // İkinci marketçi kapıdan çıkar, parayı verir ve tekrar dükkâna girer.
+   if(secondMarketBusy&&secondMarketKeeper.g.visible){
+     const targetZ=secondMarketPhase===1?53.4:49.2;
+     const dz=targetZ-secondMarketKeeper.g.position.z;
+     if(Math.abs(dz)>.18){secondMarketKeeper.g.position.z+=Math.sign(dz)*Math.min(Math.abs(dz),2.7*dt);secondMarketKeeper.g.rotation.y=dz>0?Math.PI:0;}
+     else if(secondMarketPhase===1){secondMarketPhase=2;secondMarketKeeper.g.rotation.y=Math.PI;showNpcSpeech(secondMarketKeeper,'TAMAM TAMAM, AL!',2.4);if(!secondMarketPaid){addMoney(3000);secondMarketPaid=true;setWanted(2);mission.textContent='3000 TL ALDIN · 2 YILDIZ';}}
+     else if(secondMarketPhase===2){secondMarketWait+=dt;if(secondMarketWait>=2.4){secondMarketWait=0;secondMarketPhase=3;}}
+     else if(secondMarketPhase===3){secondMarketKeeper.g.visible=false;secondMarketBusy=false;secondMarketPhase=0;secondMarketCooldown=clock.elapsedTime+40;}
+   }
+
    // Devriye zabıtaları: oyuncuyu görüş konisi içinde görür, görüş kaybolursa 10 sn sonra aramayı bırakır.
    if(gameStarted&&!caught){const px=driving?car.position.x:player.position.x,pz=driving?car.position.z:player.position.z;let seen=false;
+     if(policeAlert>0&&clock.elapsedTime>=wantedDecayAt){setWanted(policeAlert-1);if(policeAlert>0)wantedDecayAt=clock.elapsedTime+10;else{policeLastSeen=0;mission.textContent='POLİS VE ZABITA PEŞİNİ BIRAKTI';}}
+     if(policeAlert>0){const pdx=px-patrolCar2.position.x,pdz=pz-patrolCar2.position.z,pdist=Math.hypot(pdx,pdz);if(pdist>5){const pa=Math.atan2(pdx,pdz);patrolCar2.rotation.y=pa;patrolCar2.position.x+=Math.sin(pa)*7.2*dt;patrolCar2.position.z+=Math.cos(pa)*7.2*dt;}if(pdist<38&&pdist>8&&clock.elapsedTime>patrolCarHitAt){patrolCarHitAt=clock.elapsedTime+3.2;setHealth(playerHealth-10);mission.textContent='POLİS ARABASI UZAKTAN VURDU · -10 CAN';if(playerHealth<=0){caught=true;catchOverlay.style.display='flex';}}}else{patrolCar2.position.lerp(new THREE.Vector3(63,0,30),Math.min(1,dt*1.2));patrolCar2.rotation.y=Math.PI;}
      police.forEach((off,i)=>{if(off.respawnAt&&clock.elapsedTime>=off.respawnAt){off.g.visible=true;off.g.position.set(off.originX,0,off.originZ);off.respawnAt=0;off.stunned=false;off.hitUntil=0;}if(off.stunned){if(off.hitUntil&&clock.elapsedTime>=off.hitUntil){off.g.visible=false;off.respawnAt=clock.elapsedTime+10;off.hitUntil=0;}return;}const dx=px-off.g.position.x,dz=pz-off.g.position.z,dist=Math.hypot(dx,dz);const facing=Math.atan2(dx,dz),delta=Math.atan2(Math.sin(facing-off.g.rotation.y),Math.cos(facing-off.g.rotation.y));const inView=dist<17&&Math.abs(delta)<.72;
        if(policeAlert>0 && inView){seen=true;policeLastSeen=clock.elapsedTime;off.g.rotation.y=facing;}if(policeAlert>0){redLight.material.emissive=new THREE.Color(0x550000);blueLight.material.emissive=new THREE.Color(0x001155);}else{redLight.material.emissive=new THREE.Color(0x000000);blueLight.material.emissive=new THREE.Color(0x000000);}
-       if(policeAlert>0&&clock.elapsedTime-policeLastSeen<=10){const a=Math.atan2(dx,dz);if(dist>6.6){off.g.position.x+=Math.sin(a)*6.2*dt;off.g.position.z+=Math.cos(a)*6.2*dt;const sw=Math.sin(clock.elapsedTime*8+i)*.45;off.g.userData.limbs.forEach((l,j)=>l.rotation.x=sw*(j%2?1:-1));}else if(clock.elapsedTime>policeHitCooldown){policeHitCooldown=clock.elapsedTime+1.35;setHealth(playerHealth-10);showNpcSpeech(off,'Dur bakalım! Seni yakaladım!',1.5);const arms=off.g.userData.limbs;if(arms[0])arms[0].rotation.z=-.9;if(arms[1])arms[1].rotation.z=.9;if(playerHealth<=0){caught=true;catchOverlay.style.display='flex';policeAlert=0;}}}
+       if(policeAlert>0){const a=Math.atan2(dx,dz);if(dist>6.6){off.g.position.x+=Math.sin(a)*6.2*dt;off.g.position.z+=Math.cos(a)*6.2*dt;const sw=Math.sin(clock.elapsedTime*8+i)*.45;off.g.userData.limbs.forEach((l,j)=>l.rotation.x=sw*(j%2?1:-1));}else if(clock.elapsedTime>policeHitCooldown){policeHitCooldown=clock.elapsedTime+1.35;setHealth(playerHealth-10);showNpcSpeech(off,'Dur bakalım! Seni yakaladım!',1.5);const arms=off.g.userData.limbs;if(arms[0])arms[0].rotation.z=-.9;if(arms[1])arms[1].rotation.z=.9;if(playerHealth<=0){caught=true;catchOverlay.style.display='flex';setWanted(0);}}}
        else{const t=clock.elapsedTime*.48+off.phase;off.g.position.x=off.originX+Math.sin(t)*3.5;off.g.position.z=off.originZ+Math.cos(t)*3.5;off.g.rotation.y=Math.atan2(Math.cos(t),-Math.sin(t));}
-     });if(!seen&&policeAlert>0&&clock.elapsedTime-policeLastSeen>10)policeAlert=0;
+     });
+     zabita.forEach((off,i)=>{const dx=px-off.g.position.x,dz=pz-off.g.position.z,dist=Math.hypot(dx,dz);if(policeAlert>0){if(dist>2.8){const a=Math.atan2(dx,dz);off.g.rotation.y=a;off.g.position.x+=Math.sin(a)*8.4*dt;off.g.position.z+=Math.cos(a)*8.4*dt;const sw=Math.sin(clock.elapsedTime*10+i)*.52;off.g.userData.limbs.forEach((l,j)=>l.rotation.x=sw*(j%2?1:-1));}else if(clock.elapsedTime>off.speechAt){off.speechAt=clock.elapsedTime+2.5;showNpcSpeech(off,'ZABITA! DUR!',1.8);}}else{const t=clock.elapsedTime*.42+off.phase;off.g.position.x+=(off.originX+Math.sin(t)*2.4-off.g.position.x)*Math.min(1,dt*1.4);off.g.position.z+=(off.originZ+Math.cos(t)*2.4-off.g.position.z)*Math.min(1,dt*1.4);off.g.rotation.y=Math.atan2(Math.cos(t),-Math.sin(t));}});
    }
     const target=new THREE.Vector3(mover.position.x,driving?2.1:1.8,mover.position.z);
    const horizontalDistance=cameraDistance*Math.cos(cameraPitch);
