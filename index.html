@@ -164,7 +164,7 @@
   window.addEventListener('error',e=>showBootError((e.message||'Bilinmeyen JavaScript hatası')+'\n'+(e.filename||'')+':'+(e.lineno||'?')));
   window.addEventListener('unhandledrejection',e=>showBootError('İşlem hatası: '+String(e.reason||'Bilinmeyen hata')));
   const b=document.getElementById('startBtn');
-  if(b)b.addEventListener('click',()=>{setTimeout(()=>{if(!window.__adanaBootReady&&!document.getElementById('bootError')){showBootError('Ana oyun başlatma koduna ulaşamadı. THREE yükleme durumu: '+(window.THREE?'yüklendi':'yüklenmedi')+'.');}},150);},true);
+  if(b)b.addEventListener('click',()=>{setTimeout(()=>{if(!window.__adanaBootReady){showBootError('BAŞLA koduna ulaşılmadı. Ana oyun hazırlanırken hata oluşmuş olabilir. THREE yükleme durumu: '+(window.THREE?'yüklendi':'yüklenmedi')+'.');}},150);},true);
 })();
 </script>
 <script src="./three.min.js" onerror="document.dispatchEvent(new CustomEvent('adana-three-error'))"></script>
@@ -620,8 +620,6 @@
  let gangHitCooldown=0,gangSpeechTarget=null,gangSpeechUntil=0,speechText='';
  const npcSpeech=document.getElementById('npcSpeech');
  function showNpcSpeech(target,message,duration=4){gangSpeechTarget=target;speechText=message;gangSpeechUntil=clock.elapsedTime+duration;}
- const dialogSpeechObserver=new MutationObserver(()=>{if(dialog.style.display!=='block'||!nearbyPerson)return;const speaker=dialog.querySelector('.speaker');if(!speaker)return;let line='';for(const child of dialog.children){if(child!==speaker&&!child.classList.contains('dialogActions')){line=(child.innerText||child.textContent||'').trim();if(line)break;}}if(line)showNpcSpeech(nearbyPerson,line,4);});
- dialogSpeechObserver.observe(dialog,{childList:true,subtree:true,characterData:true});
 
  // Deli Ahmet'in köşesi: ahır, eski Toros ve plastik sandalye.
  const ahmetArea=new THREE.Group();scene.add(ahmetArea);ahmetArea.position.set(-38,0,-37);
@@ -669,6 +667,9 @@
  const talkBtn=document.getElementById('talkbtn'),dialog=document.getElementById('dialog');
  const kebabBuy=document.getElementById('kebabBuy');
  let nearbyPerson=null,dialogTimer=0;
+ // dialog ve nearbyPerson oluşturulduktan sonra gözlemciyi başlat; TDZ hatasını önler.
+ const dialogSpeechObserver=new MutationObserver(()=>{if(dialog.style.display!=='block'||!nearbyPerson)return;const speaker=dialog.querySelector('.speaker');if(!speaker)return;let line='';for(const child of dialog.children){if(child!==speaker&&!child.classList.contains('dialogActions')){line=(child.innerText||child.textContent||'').trim();if(line)break;}}if(line)showNpcSpeech(nearbyPerson,line,4);});
+ dialogSpeechObserver.observe(dialog,{childList:true,subtree:true,characterData:true});
  talkBtn.addEventListener('pointerdown',e=>{e.preventDefault();if(!nearbyPerson||kekos.includes(nearbyPerson))return;
    if(nearbyPerson===abdurrahman){
      dialog.innerHTML='<div class="speaker">ABDURRAHMAN ABİ</div><div>Buyur aslanım, bir sıkıntı mı oldu?</div><div class="dialogActions"><button type="button" class="buyChoice" data-dialog-action="abd_yes">EVET ABİ, ŞU KEKOLAR BANA SATAŞTI</button><button type="button" class="byeChoice" data-dialog-action="abd_no">YOK ABİ, Bİ UĞRADIM SADECE</button></div>';dialog.style.display='block';dialogTimer=0;
