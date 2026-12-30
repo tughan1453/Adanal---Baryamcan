@@ -908,9 +908,7 @@
  cameraSurface.addEventListener('pointerup',endCameraDrag);
  cameraSurface.addEventListener('pointercancel',endCameraDrag);
  cameraSurface.addEventListener('lostpointercapture',()=>{cameraDrag=null;});
- let pinchStart=null;
- document.addEventListener('touchstart',e=>{if(e.touches.length===2){cameraDrag=null;pinchStart={distance:Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY),zoom:cameraDistance};}},{passive:true});
- document.addEventListener('touchmove',e=>{if(e.touches.length===2&&pinchStart){e.preventDefault();const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);cameraDistance=Math.max(6,Math.min(22,pinchStart.zoom*pinchStart.distance/Math.max(1,d)));}},{passive:false});
+ // Parmak hareketleri kamera yakınlaştırmasını otomatik değiştirmez; yakınlaştırma yalnızca +/- düğmeleriyle yapılır.
 
  const slapBtn=document.getElementById('slapBtn');
  function doGesture(kind){
@@ -1050,7 +1048,6 @@
   });
   refreshSellCard();
  document.getElementById('respawnBtn').addEventListener('pointerdown',e=>{e.preventDefault();caught=false;capturePenaltyApplied=false;stopEngineSound();catchOverlay.style.display='none';setHealth(100);setWanted(0);player.position.set(0,0,0);player.visible=true;driving=false;carControls.style.display='none';carDrive.style.display='none';carSpeedEl.style.display='none';joy.style.display='block';jump.style.display='block';});
-  document.addEventListener('touchend',e=>{if(e.touches.length<2)pinchStart=null;},{passive:true});
  addEventListener('wheel',e=>{changeZoom(e.deltaY>0?1:-1);},{passive:true});
  // Kamera sürükleme kontrolleri yukarıda renderer alanına bağlandı.
 
