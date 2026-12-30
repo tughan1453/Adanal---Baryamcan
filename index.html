@@ -124,6 +124,11 @@
   body:not(.playing) #handBtn,body:not(.playing) #galleryBtn{display:none!important}
   @media (orientation:landscape){#galleryBtn{right:88px;bottom:28px}}
 
+
+  #settingsBtn{position:absolute;bottom:4%;left:calc(50% + 105px);z-index:51;border:2px solid #fff9;border-radius:15px;padding:12px 16px;background:#263746;color:#fff;font-weight:1000;font-size:clamp(14px,2.8vw,19px);box-shadow:0 5px 0 #1118;touch-action:manipulation}
+  #settingsPanel{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:60;display:none;width:min(82vw,360px);padding:18px;background:#fff7df;color:#302315;border:3px solid #8a5730;border-radius:17px;box-shadow:0 10px 30px #0009}
+  #settingsPanel h2{margin:0 0 16px;text-align:center}#settingsPanel input{display:block;width:100%;margin:18px 0;accent-color:#b85a28}#settingsClose{width:100%;padding:11px;border:0;border-radius:10px;background:#a94b37;color:white;font-weight:900}
+  #ownedCarSell{display:flex;align-items:center;gap:10px;padding:10px;margin-top:10px;background:#e8e0ce;border-radius:12px}#ownedCarImage{width:76px;height:48px;display:grid;place-items:center;font-size:37px;background:#c8d1d6;border-radius:8px}#ownedCarSell>div:nth-child(2){flex:1;font-size:13px}#sellCarBtn{border:0;border-radius:10px;padding:11px 15px;background:#27834b;color:white;font-weight:1000}
 </style>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script>
 </head>
@@ -146,14 +151,14 @@
     <path d="M54 124 L85 124 L92 142 L55 142Z" fill="#fff1b2"/><path d="M432 122 L463 120 L464 140 L433 140Z" fill="#d94737"/>
     <circle cx="139" cy="164" r="31" fill="#151b22" stroke="#87939d" stroke-width="7"/><circle cx="139" cy="164" r="13" fill="#c8d1d8"/><circle cx="382" cy="164" r="31" fill="#151b22" stroke="#87939d" stroke-width="7"/><circle cx="382" cy="164" r="13" fill="#c8d1d8"/>
   </svg>
-  <button id="startBtn">BAŞLA</button>
+  <button id="startBtn">BAŞLA</button><button id="settingsBtn">⚙ AYARLAR</button>
 </div>
-<div id="shopPanel"><h2>MAHALLE MARKETİ</h2><div id="shopItems"><button data-item="Ekmek" data-price="20">EKMEK · 20 TL</button><button data-item="Su" data-price="10">SU · 10 TL</button><button data-item="Kola" data-price="30">KOLA · 30 TL</button><button data-item="Çekirdek" data-price="20">ÇEKİRDEK · 20 TL</button></div><button id="closeShop">KAPAT</button></div>
+<div id="settingsPanel"><h2>AYARLAR</h2><label for="musicVolume">MÜZİK SESİ: <b id="musicVolumeValue">70</b>%</label><input id="musicVolume" type="range" min="0" max="100" value="70"><button id="settingsClose">KAPAT</button></div><div id="shopPanel"><h2>MAHALLE MARKETİ</h2><div id="shopItems"><button data-item="Ekmek" data-price="20">EKMEK · 20 TL</button><button data-item="Su" data-price="10">SU · 10 TL</button><button data-item="Kola" data-price="30">KOLA · 30 TL</button><button data-item="Çekirdek" data-price="20">ÇEKİRDEK · 20 TL</button></div><button id="closeShop">KAPAT</button></div>
 <div id="rotateNotice">Adana Bayramcan yatay oynanır.<br>Telefonunu yana çevir! ↻</div>
 <div id="hud">ADANA BAYRAMCAN</div>
 <div id="money">PARA: 0 TL</div><div id="healthHud">❤️ CAN: 100</div><div id="needsHud"><div>🍞 AÇLIK: <span id="hungerValue">100</span></div><div>💧 SUSUZLUK: <span id="thirstValue">100</span></div></div><div id="wantedHud" aria-label="Aranma seviyesi">☆☆</div><button id="musicBtn">♫ MÜZİK AÇ</button><div id="catchOverlay">YAKALANDIN!<button id="respawnBtn">TEKRAR BAŞLA</button></div>
 <button id="shopbtn">ÜRÜNLERE BAK</button><button id="secondMarketBtn" style="display:none;position:fixed;right:18px;bottom:245px;z-index:14;padding:12px 18px;border:0;border-radius:13px;background:#b83c32;color:white;font-weight:1000">GİR</button>
-<button id="talkbtn">KONUŞ</button><button id="handBtn" type="button" aria-label="Eldeki eşyayı değiştir">✋</button><button id="galleryBtn" type="button">OTO GALERİ</button><div id="galleryPanel"><h2>OTO GALERİ</h2><p>Vitrindeki araçlardan birini seç.</p><div class="galleryItems"><button data-car="tofas">TOFAŞ · HIZ 70 · 6.000 TL</button><button data-car="sahin">ŞAHİN · HIZ 80 · 7.000 TL</button><button data-car="bmw">BMW · HIZ 90 · 9.000 TL</button></div><button id="galleryClose">KAPAT</button></div><div id="aimMark" aria-hidden="true">+</div><div id="energyHud">ETİKET ENERJİSİ: <b id="energyClipValue">7</b>/<span id="energyReserveValue">0</span></div><button id="pistolBtn">ETİKETLE</button><button id="energyReloadBtn" type="button">ŞARJ ET</button><div id="actionControls"><button id="slapBtn">OSMANLI TOKADI</button></div><button id="kebabBuy" style="display:none!important">KEBAP AL · 120 TL</button><div id="dialog" aria-live="polite"></div><div id="npcSpeech" aria-live="polite"></div>
+<button id="talkbtn">KONUŞ</button><button id="handBtn" type="button" aria-label="Eldeki eşyayı değiştir">✋</button><button id="galleryBtn" type="button">OTO GALERİ</button><div id="galleryPanel"><h2>OTO GALERİ</h2><p>Vitrindeki araçlardan birini seç.</p><div class="galleryItems"><button data-car="tofas">TOFAŞ · HIZ 70 · 6.000 TL</button><button data-car="sahin">ŞAHİN · HIZ 80 · 7.000 TL</button><button data-car="bmw">BMW · HIZ 90 · 9.000 TL</button></div><div id="ownedCarSell"><div id="ownedCarImage" aria-hidden="true">🚙</div><div><b id="ownedCarName">ESKİ ARABA</b><br><span id="ownedCarPrice">2.500 TL</span></div><button id="sellCarBtn">SAT</button></div><button id="galleryClose">KAPAT</button></div><div id="aimMark" aria-hidden="true">+</div><div id="energyHud">ETİKET ENERJİSİ: <b id="energyClipValue">7</b>/<span id="energyReserveValue">0</span></div><button id="pistolBtn">ETİKETLE</button><button id="energyReloadBtn" type="button">ŞARJ ET</button><div id="actionControls"><button id="slapBtn">OSMANLI TOKADI</button></div><button id="kebabBuy" style="display:none!important">KEBAP AL · 120 TL</button><div id="dialog" aria-live="polite"></div><div id="npcSpeech" aria-live="polite"></div>
 <div id="help">5 görevi istediğin sırayla yap, para kazan.<br>ARABA: yakında bin / in.<br>Sıradan mahalleliye yaklaşınca hareket tuşları çıkar. Deli Ahmet ayrı konuşur; ondan para alınmaz.<br>Rüstem Usta’dan iş al; mavi işareti takip et.<br>Yasal silahçıda dekoratif aksesuar ve kurgusal etiket enerjisi var.<br>Sağ tarafı sürükle: kamera.</div>
 <div id="joy"><div id="knob"></div></div>
 <button id="jump" aria-hidden="true" tabindex="-1">ZIPLA</button>
@@ -746,7 +751,7 @@
  const secondMarketKeeper={g:createResident(0x9a4a32,0x30343b,true,0x29211d),originX:-19,originZ:44.3,phase:0,hitUntil:0,respawnAt:0,stunned:false};scene.add(secondMarketKeeper.g);secondMarketKeeper.g.visible=false;
  let secondMarketBusy=false,secondMarketPhase=0,secondMarketPaid=false,secondMarketWait=0;
  const wantedHud=document.getElementById('wantedHud');
- function setWanted(level){policeAlert=Math.max(0,Math.min(2,level));wantedHud.textContent='★'.repeat(policeAlert)+'☆'.repeat(2-policeAlert);wantedHud.style.display=gameStarted?'block':'none';if(policeAlert>0){wantedDecayAt=clock.elapsedTime+10;policeLastSeen=clock.elapsedTime;}}
+ function setWanted(level){policeAlert=Math.max(0,Math.min(2,level));wantedHud.textContent='★'.repeat(policeAlert)+'☆'.repeat(2-policeAlert);wantedHud.style.display=gameStarted?'block':'none';if(policeAlert>0){wantedDecayAt=clock.elapsedTime+(policeAlert===2?20:10);policeLastSeen=clock.elapsedTime;}}
  const secondMarketBtn=document.getElementById('secondMarketBtn');
  secondMarketBtn.addEventListener('pointerdown',e=>{e.preventDefault();if(secondMarketBusy||secondMarketCooldown>clock.elapsedTime)return;if(!(ownedItems.pistol||ownedItems.akProp)){mission.textContent='GİRMEK İÇİN OYUN İÇİ EKİPMAN GEREKİYOR';return;}secondMarketBusy=true;secondMarketPaid=false;secondMarketPhase=1;secondMarketWait=0;secondMarketBtn.style.display='none';secondMarketKeeper.g.visible=true;secondMarketKeeper.g.position.set(-19,0,49.2);secondMarketKeeper.g.rotation.y=Math.PI;mission.textContent='MARKETÇİ DIŞARI ÇIKIYOR…';});
  // Abdurrahman Abi: yeşil üstlü, evin önünde alçak oturuşta; iki mahalle arkadaşı yanında.
@@ -800,7 +805,7 @@
  let hunger=100,thirst=100,hungerClock=0,thirstClock=0,kebabBoost=0;const needsHud=document.getElementById('needsHud');const hungerValue=document.getElementById('hungerValue');const thirstValue=document.getElementById('thirstValue');
  function updateNeeds(){hungerValue.textContent=hunger;thirstValue.textContent=thirst;}
  // Hazır CC0 motor kayıtları: marş, rölanti döngüsü ve motor kapatma.
- let musicCtx=null,musicTimer=null,musicOn=false;const musicBtn=document.getElementById('musicBtn');
+ let musicCtx=null,musicTimer=null,musicOn=false,musicVolume=.7,musicMasterGain=null;const musicBtn=document.getElementById('musicBtn');
  function getAudio(){if(!musicCtx)musicCtx=new (window.AudioContext||window.webkitAudioContext)();if(musicCtx.state==='suspended')musicCtx.resume();return musicCtx;}
  const engineStartAudio=new Audio('https://sfxmint.com/dl/mechanical-engine-93.mp3');
  const engineIdleAudio=new Audio('https://sfxmint.com/dl/mechanical-engine-41.mp3');
@@ -813,9 +818,17 @@
  function stopEngineSound(){if(!engineActive)return;engineActive=false;clearTimeout(engineStartTimer);engineStartAudio.pause();engineStartAudio.currentTime=0;engineIdleAudio.pause();engineIdleAudio.currentTime=0;engineStopAudio.pause();engineStopAudio.currentTime=0;engineStopAudio.play().catch(()=>{});}
  function playTagSound(){const c=getAudio(),t=c.currentTime;const osc=c.createOscillator(),g=c.createGain();osc.type='sine';osc.frequency.setValueAtTime(740,t);osc.frequency.exponentialRampToValueAtTime(520,t+.09);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.075,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+.14);osc.connect(g);g.connect(c.destination);osc.start(t);osc.stop(t+.15);}
 
- function toggleMusic(){const c=getAudio();musicOn=!musicOn;musicBtn.textContent=musicOn?'♫ MÜZİĞİ KAPAT':'♫ MÜZİK AÇ';if(musicTimer){clearInterval(musicTimer);musicTimer=null;}if(musicOn){const melody=[220,261.63,293.66,329.63,293.66,261.63,246.94,220,196,220,261.63,293.66,261.63,246.94,220,196];const chords=[[110,130.81,164.81],[98,123.47,146.83],[87.31,110,130.81],[98,123.47,146.83]];let step=0;const master=c.createGain();master.gain.value=.82;master.connect(c.destination);const play=()=>{if(!musicOn)return;const t=c.currentTime,idx=step%melody.length;const lead=c.createOscillator(),lg=c.createGain();lead.type='triangle';lead.frequency.setValueAtTime(melody[idx],t);lg.gain.setValueAtTime(.0001,t);lg.gain.exponentialRampToValueAtTime(.14,t+.08);lg.gain.exponentialRampToValueAtTime(.0001,t+.82);lead.connect(lg);lg.connect(master);lead.start(t);lead.stop(t+.84);if(step%4===0){const chord=chords[(step/4)%chords.length];chord.forEach((hz,j)=>{const pad=c.createOscillator(),pg=c.createGain();pad.type=j===0?'sawtooth':'triangle';pad.frequency.value=hz;pg.gain.setValueAtTime(.0001,t);pg.gain.exponentialRampToValueAtTime(.042,t+.32);pg.gain.exponentialRampToValueAtTime(.0001,t+2.6);pad.connect(pg);pg.connect(master);pad.start(t);pad.stop(t+2);});}step++;};play();musicTimer=setInterval(play,560);}}
+ function toggleMusic(){const c=getAudio();musicOn=!musicOn;musicBtn.textContent=musicOn?'♫ MÜZİĞİ KAPAT':'♫ MÜZİK AÇ';if(musicTimer){clearInterval(musicTimer);musicTimer=null;}if(musicOn){const melody=[220,261.63,293.66,329.63,293.66,261.63,246.94,220,196,220,261.63,293.66,261.63,246.94,220,196];const chords=[[110,130.81,164.81],[98,123.47,146.83],[87.31,110,130.81],[98,123.47,146.83]];let step=0;const master=c.createGain();musicMasterGain=master;master.gain.value=musicVolume;master.connect(c.destination);const play=()=>{if(!musicOn)return;const t=c.currentTime,idx=step%melody.length;const lead=c.createOscillator(),lg=c.createGain();lead.type='triangle';lead.frequency.setValueAtTime(melody[idx],t);lg.gain.setValueAtTime(.0001,t);lg.gain.exponentialRampToValueAtTime(.14,t+.08);lg.gain.exponentialRampToValueAtTime(.0001,t+.82);lead.connect(lg);lg.connect(master);lead.start(t);lead.stop(t+.84);if(step%4===0){const chord=chords[(step/4)%chords.length];chord.forEach((hz,j)=>{const pad=c.createOscillator(),pg=c.createGain();pad.type=j===0?'sawtooth':'triangle';pad.frequency.value=hz;pg.gain.setValueAtTime(.0001,t);pg.gain.exponentialRampToValueAtTime(.042,t+.32);pg.gain.exponentialRampToValueAtTime(.0001,t+2.6);pad.connect(pg);pg.connect(master);pad.start(t);pad.stop(t+2);});}step++;};play();musicTimer=setInterval(play,560);}}
  musicBtn.addEventListener('pointerdown',e=>{e.preventDefault();toggleMusic();});
+ const settingsPanel=document.getElementById('settingsPanel'),musicVolumeSlider=document.getElementById('musicVolume'),musicVolumeValue=document.getElementById('musicVolumeValue');
+ document.getElementById('settingsBtn').addEventListener('pointerdown',e=>{e.preventDefault();settingsPanel.style.display='block';});
+ document.getElementById('settingsClose').addEventListener('pointerdown',()=>settingsPanel.style.display='none');
+ musicVolumeSlider.addEventListener('input',()=>{musicVolume=Number(musicVolumeSlider.value)/100;musicVolumeValue.textContent=musicVolumeSlider.value;if(musicMasterGain)musicMasterGain.gain.setTargetAtTime(musicVolume,getAudio().currentTime,.04);});
+
  function addMoney(amount){money+=amount;moneyEl.textContent=`PARA: ${money} TL`;}
+ let capturePenaltyApplied=false;
+ function applyCapturePenalty(){if(capturePenaltyApplied)return;capturePenaltyApplied=true;ownedItems.pistol=false;ownedItems.akProp=false;gameAmmo.pistol=0;energyClip=0;updateEnergyHud();addMoney(-Math.min(3000,money));mission.textContent='YAKALANDIN · EKİPMAN VE 3000 TL KAYBETTİN';}
+
  const energyHud=document.getElementById('energyHud'),energyClipValue=document.getElementById('energyClipValue'),energyReserveValue=document.getElementById('energyReserveValue'),energyReloadBtn=document.getElementById('energyReloadBtn');
  function updateEnergyHud(){energyClipValue.textContent=energyClip;energyReserveValue.textContent=gameAmmo.pistol;}
  updateEnergyHud();
@@ -894,9 +907,16 @@
   function refreshHandProp(){if(handProp){arm2.remove(handProp);handProp=null;}const available=handOptions.filter(k=>k==='none'||(k==='bat'&&ownedItems.bat)||(k==='tesbih'&&ownedItems.tesbih)||(k==='pistol'&&ownedItems.pistol));handIndex=Math.min(handIndex,available.length-1);const item=available[handIndex]||'none';handBtn.textContent=item==='bat'?'🪵':item==='tesbih'?'📿':item==='pistol'?'✋':'✋';handBtn.title='Eldeki: '+(item==='none'?'Boş':item==='bat'?'Sopa':item==='tesbih'?'Tesbih':'Etiket cihazı');if(item==='bat'){handProp=new THREE.Group();const shaft=new THREE.Mesh(new THREE.CylinderGeometry(.055,.075,.78,10),mat(0x80502d));shaft.rotation.x=Math.PI/2;shaft.position.set(.04,-.53,.34);handProp.add(shaft);const grip=new THREE.Mesh(new THREE.CylinderGeometry(.07,.07,.18,10),mat(0x3c271b));grip.rotation.x=Math.PI/2;grip.position.set(.04,-.88,.34);handProp.add(grip);}else if(item==='tesbih'){handProp=new THREE.Group();for(let i=0;i<11;i++){const a=i/11*Math.PI*2;const bead=new THREE.Mesh(new THREE.SphereGeometry(.045,8,8),mat(0x7b3e24));bead.position.set(.04+Math.cos(a)*.13,-.68+Math.sin(a)*.13,.34);handProp.add(bead);}}else if(item==='pistol'){handProp=new THREE.Group();const core=new THREE.Mesh(new THREE.BoxGeometry(.16,.16,.35),mat(0x7e8a91));core.position.set(.04,-.58,.34);handProp.add(core);const grip=new THREE.Mesh(new THREE.BoxGeometry(.13,.24,.13),mat(0x303a40));grip.position.set(.04,-.76,.34);handProp.add(grip);}if(handProp)arm2.add(handProp);}
   handBtn.addEventListener('pointerdown',e=>{e.preventDefault();const available=handOptions.filter(k=>k==='none'||(k==='bat'&&ownedItems.bat)||(k==='tesbih'&&ownedItems.tesbih)||(k==='pistol'&&ownedItems.pistol));handIndex=(handIndex+1)%available.length;refreshHandProp();});refreshHandProp();
   const galleryBtn=document.getElementById('galleryBtn'),galleryPanel=document.getElementById('galleryPanel');galleryBtn.addEventListener('pointerdown',e=>{e.preventDefault();if(Math.hypot(player.position.x-50,player.position.z+11)<11)galleryPanel.style.display='block';});document.getElementById('galleryClose').addEventListener('pointerdown',()=>galleryPanel.style.display='none');
-  const galleryCars={tofas:{price:6000,speed:70,name:'TOFAŞ'},sahin:{price:7000,speed:80,name:'ŞAHİN'},bmw:{price:9000,speed:90,name:'BMW'}};
-  galleryPanel.querySelectorAll('[data-car]').forEach(btn=>btn.addEventListener('pointerdown',e=>{e.preventDefault();const v=galleryCars[btn.dataset.car];if(money<v.price){mission.textContent=v.price+' TL GEREKİYOR';return;}addMoney(-v.price);car.userData.maxSpeed=v.speed;car.position.set(50,0,-4);mission.textContent=v.name+' SATIN ALINDI · HIZ '+v.speed;galleryPanel.style.display='none';}));
- document.getElementById('respawnBtn').addEventListener('pointerdown',e=>{e.preventDefault();caught=false;stopEngineSound();catchOverlay.style.display='none';setHealth(100);setWanted(0);player.position.set(0,0,0);player.visible=true;driving=false;carControls.style.display='none';carDrive.style.display='none';carSpeedEl.style.display='none';joy.style.display='block';jump.style.display='block';});
+  const galleryCars={tofas:{price:6000,speed:70,name:'TOFAŞ',resale:4500,color:0xd9d9d4,emoji:'🚗'},sahin:{price:7000,speed:80,name:'ŞAHİN',resale:5250,color:0x2468a8,emoji:'🚙'},bmw:{price:9000,speed:90,name:'BMW',resale:6750,color:0x222a31,emoji:'🚘'}};
+  let currentOwnedCar={key:'old',name:'ESKİ ARABA',speed:60,resale:2500,color:0xe7e8e4,emoji:'🚙'};
+  function refreshSellCard(){document.getElementById('ownedCarName').textContent=currentOwnedCar.name;document.getElementById('ownedCarPrice').textContent=currentOwnedCar.resale.toLocaleString('tr-TR')+' TL';document.getElementById('ownedCarImage').textContent=currentOwnedCar.emoji;}
+  galleryPanel.querySelectorAll('[data-car]').forEach(btn=>btn.addEventListener('pointerdown',e=>{e.preventDefault();const key=btn.dataset.car,v=galleryCars[key];if(money<v.price){mission.textContent=v.price+' TL GEREKİYOR';return;}addMoney(-v.price);currentOwnedCar={key,name:v.name,speed:v.speed,resale:v.resale,color:v.color,emoji:v.emoji};car.userData.maxSpeed=v.speed;vanPaint.color.setHex(v.color);
+    vanBody.scale.set(1,v.key==='bmw'?.72:.78,1);vanBody.position.y=v.key==='bmw'?.92:.98;
+    vanCab.scale.set(1,v.key==='bmw'?.68:.72,.82);vanCab.position.y=v.key==='bmw'?1.78:1.86;
+    bonnet.position.y=1.48;car.position.set(50,0,-4);refreshSellCard();mission.textContent=v.name+' SATIN ALINDI · HIZ '+v.speed;galleryPanel.style.display='none';}));
+  document.getElementById('sellCarBtn').addEventListener('pointerdown',e=>{e.preventDefault();if(driving){mission.textContent='SATMAK İÇİN ARABADAN İN';return;}const value=currentOwnedCar.resale;addMoney(value);mission.textContent=currentOwnedCar.name+' '+value.toLocaleString('tr-TR')+' TL’YE SATILDI';currentOwnedCar={key:'old',name:'ESKİ ARABA',speed:60,resale:2500,color:0xe7e8e4,emoji:'🚙'};car.userData.maxSpeed=60;vanPaint.color.setHex(currentOwnedCar.color);vanBody.scale.set(1,1,1);vanBody.position.y=1.05;vanCab.scale.set(1,1,1);vanCab.position.y=2.05;bonnet.position.y=1.63;refreshSellCard();galleryPanel.style.display='none';});
+  refreshSellCard();
+ document.getElementById('respawnBtn').addEventListener('pointerdown',e=>{e.preventDefault();caught=false;capturePenaltyApplied=false;stopEngineSound();catchOverlay.style.display='none';setHealth(100);setWanted(0);player.position.set(0,0,0);player.visible=true;driving=false;carControls.style.display='none';carDrive.style.display='none';carSpeedEl.style.display='none';joy.style.display='block';jump.style.display='block';});
   document.addEventListener('touchend',e=>{if(e.touches.length<2)pinchStart=null;},{passive:true});
  addEventListener('wheel',e=>{changeZoom(e.deltaY>0?1:-1);},{passive:true});
  addEventListener('pointerdown',e=>{if(e.clientX>innerWidth*.52 && !['BUTTON'].includes(e.target.tagName) && !['joy','talkbtn','shopbtn','kebabBuy','money','mission','help','startBtn'].includes(e.target.id)){cameraPointer=e.pointerId;lastPointerX=e.clientX;lastPointerY=e.clientY;}});
@@ -960,8 +980,8 @@
      if(!blocked){player.position.x=nx;player.position.z=nz;player.rotation.y=Math.atan2(wx,wz);}
      else {const bx=solidRects.some(r=>nx+radius>r.minX&&nx-radius<r.maxX&&player.position.z+radius>r.minZ&&player.position.z-radius<r.maxZ);const bz=solidRects.some(r=>player.position.x+radius>r.minX&&player.position.x-radius<r.maxX&&nz+radius>r.minZ&&nz-radius<r.maxZ);if(!bx)player.position.x=nx;if(!bz)player.position.z=nz;}
    }
-   mover.position.x=THREE.MathUtils.clamp(mover.position.x,-48,68);
-   mover.position.z=THREE.MathUtils.clamp(mover.position.z,-68,68);
+   mover.position.x=THREE.MathUtils.clamp(mover.position.x,-85,85);
+   mover.position.z=THREE.MathUtils.clamp(mover.position.z,-90,90);
    if(!driving){player.position.y=0;jumping=false;vy=0;}
    if(!driving){const air=player.position.y>.05;arm1.rotation.z=air?-.65:-.12;arm2.rotation.z=air?.65:.12;}
    people.forEach((p,i)=>{
@@ -1014,7 +1034,7 @@
        k.g.position.y=Math.abs(Math.sin(clock.elapsedTime*30+i))*.075;
        k.g.userData.limbs.forEach((limb,j)=>{limb.rotation.x=swing*(j%2?1:-1);});
        if(!k.tauntUntil||clock.elapsedTime>k.tauntUntil){k.tauntUntil=clock.elapsedTime+3.8;showNpcSpeech(k,'GEL LAN BURAYA!',2.6);}
-       if(dist<2.15&&clock.elapsedTime>gangHitCooldown){gangHitCooldown=clock.elapsedTime+1.15;setHealth(playerHealth-(5+Math.floor(Math.random()*3)));const arms=k.g.userData.limbs;if(arms[0])arms[0].rotation.z=-.95;if(arms[1])arms[1].rotation.z=.95;if(playerHealth<=0){caught=true;catchOverlay.style.display='flex';}}
+       if(dist<2.15&&clock.elapsedTime>gangHitCooldown){gangHitCooldown=clock.elapsedTime+1.15;setHealth(playerHealth-(5+Math.floor(Math.random()*3)));const arms=k.g.userData.limbs;if(arms[0])arms[0].rotation.z=-.95;if(arms[1])arms[1].rotation.z=.95;if(playerHealth<=0){caught=true;applyCapturePenalty();catchOverlay.style.display='flex';}}
      }else{
        const phase=clock.elapsedTime*.48+k.phase;
        const tx=k.homeX+Math.sin(phase)*2.3, tz=k.homeZ+Math.cos(phase*.83)*2.1;
@@ -1069,21 +1089,45 @@
 
    // Devriye zabıtaları: oyuncuyu görüş konisi içinde görür, görüş kaybolursa 10 sn sonra aramayı bırakır.
    if(gameStarted&&!caught){const px=driving?car.position.x:player.position.x,pz=driving?car.position.z:player.position.z;let seen=false;
-     if(policeAlert>0&&clock.elapsedTime>=wantedDecayAt){setWanted(policeAlert-1);if(policeAlert>0)wantedDecayAt=clock.elapsedTime+10;else{policeLastSeen=0;mission.textContent='POLİS VE ZABITA PEŞİNİ BIRAKTI';}}
-     if(policeAlert>0){const pdx=px-patrolCar2.position.x,pdz=pz-patrolCar2.position.z,pdist=Math.hypot(pdx,pdz);if(pdist>5){const pa=Math.atan2(pdx,pdz);patrolCar2.rotation.y=pa;patrolCar2.position.x+=Math.sin(pa)*7.2*dt;patrolCar2.position.z+=Math.cos(pa)*7.2*dt;}if(pdist<38&&pdist>8&&clock.elapsedTime>patrolCarHitAt){patrolCarHitAt=clock.elapsedTime+3.2;setHealth(playerHealth-10);mission.textContent='POLİS ARABASI UZAKTAN VURDU · -10 CAN';if(playerHealth<=0){caught=true;catchOverlay.style.display='flex';}}}else{patrolCar2.position.lerp(new THREE.Vector3(63,0,30),Math.min(1,dt*1.2));patrolCar2.rotation.y=Math.PI;}
+     if(policeAlert>0&&clock.elapsedTime>=wantedDecayAt){if(policeAlert===2){setWanted(0);policeLastSeen=0;mission.textContent='20 SANİYE GEÇTİ · POLİS VE ZABITA PEŞİNİ BIRAKTI';}else{setWanted(0);policeLastSeen=0;mission.textContent='POLİS VE ZABITA PEŞİNİ BIRAKTI';}}
+     if(policeAlert>0){const pdx=px-patrolCar2.position.x,pdz=pz-patrolCar2.position.z,pdist=Math.hypot(pdx,pdz);if(pdist>5){const pa=Math.atan2(pdx,pdz);patrolCar2.rotation.y=pa;patrolCar2.position.x+=Math.sin(pa)*7.0*dt;patrolCar2.position.z+=Math.cos(pa)*7.0*dt;}if(pdist<38&&pdist>8&&clock.elapsedTime>patrolCarHitAt){patrolCarHitAt=clock.elapsedTime+3.2;setHealth(playerHealth-10);mission.textContent='POLİS ARABASI UZAKTAN VURDU · -10 CAN';if(playerHealth<=0){caught=true;applyCapturePenalty();catchOverlay.style.display='flex';}}}else{patrolCar2.position.lerp(new THREE.Vector3(63,0,30),Math.min(1,dt*1.2));patrolCar2.rotation.y=Math.PI;}
      police.forEach((off,i)=>{if(off.respawnAt&&clock.elapsedTime>=off.respawnAt){off.g.visible=true;off.g.position.set(off.originX,0,off.originZ);off.respawnAt=0;off.stunned=false;off.hitUntil=0;}if(off.stunned){if(off.hitUntil&&clock.elapsedTime>=off.hitUntil){off.g.visible=false;off.respawnAt=clock.elapsedTime+10;off.hitUntil=0;}return;}const dx=px-off.g.position.x,dz=pz-off.g.position.z,dist=Math.hypot(dx,dz);const facing=Math.atan2(dx,dz),delta=Math.atan2(Math.sin(facing-off.g.rotation.y),Math.cos(facing-off.g.rotation.y));const inView=dist<17&&Math.abs(delta)<.72;
        if(policeAlert>0 && inView){seen=true;policeLastSeen=clock.elapsedTime;off.g.rotation.y=facing;}if(policeAlert>0){redLight.material.emissive=new THREE.Color(0x550000);blueLight.material.emissive=new THREE.Color(0x001155);}else{redLight.material.emissive=new THREE.Color(0x000000);blueLight.material.emissive=new THREE.Color(0x000000);}
-       if(policeAlert>0){const a=Math.atan2(dx,dz);if(dist>6.6){off.g.position.x+=Math.sin(a)*6.2*dt;off.g.position.z+=Math.cos(a)*6.2*dt;const sw=Math.sin(clock.elapsedTime*8+i)*.45;off.g.userData.limbs.forEach((l,j)=>l.rotation.x=sw*(j%2?1:-1));}else if(clock.elapsedTime>policeHitCooldown){policeHitCooldown=clock.elapsedTime+1.35;setHealth(playerHealth-10);showNpcSpeech(off,'Dur bakalım! Seni yakaladım!',1.5);const arms=off.g.userData.limbs;if(arms[0])arms[0].rotation.z=-.9;if(arms[1])arms[1].rotation.z=.9;if(playerHealth<=0){caught=true;catchOverlay.style.display='flex';setWanted(0);}}}
+       if(policeAlert>0){const a=Math.atan2(dx,dz);if(dist>6.6){off.g.position.x+=Math.sin(a)*6.2*dt;off.g.position.z+=Math.cos(a)*6.2*dt;const sw=Math.sin(clock.elapsedTime*8+i)*.45;off.g.userData.limbs.forEach((l,j)=>l.rotation.x=sw*(j%2?1:-1));}else if(clock.elapsedTime>policeHitCooldown){policeHitCooldown=clock.elapsedTime+1.35;setHealth(playerHealth-10);showNpcSpeech(off,'Dur bakalım! Seni yakaladım!',1.5);const arms=off.g.userData.limbs;if(arms[0])arms[0].rotation.z=-.9;if(arms[1])arms[1].rotation.z=.9;if(playerHealth<=0){caught=true;applyCapturePenalty();catchOverlay.style.display='flex';setWanted(0);}}}
        else{const t=clock.elapsedTime*.48+off.phase;off.g.position.x=off.originX+Math.sin(t)*3.5;off.g.position.z=off.originZ+Math.cos(t)*3.5;off.g.rotation.y=Math.atan2(Math.cos(t),-Math.sin(t));}
      });
      zabita.forEach((off,i)=>{const dx=px-off.g.position.x,dz=pz-off.g.position.z,dist=Math.hypot(dx,dz);if(policeAlert>0){if(dist>2.8){const a=Math.atan2(dx,dz);off.g.rotation.y=a;off.g.position.x+=Math.sin(a)*8.4*dt;off.g.position.z+=Math.cos(a)*8.4*dt;const sw=Math.sin(clock.elapsedTime*10+i)*.52;off.g.userData.limbs.forEach((l,j)=>l.rotation.x=sw*(j%2?1:-1));}else if(clock.elapsedTime>off.speechAt){off.speechAt=clock.elapsedTime+2.5;showNpcSpeech(off,'ZABITA! DUR!',1.8);}}else{const t=clock.elapsedTime*.42+off.phase;off.g.position.x+=(off.originX+Math.sin(t)*2.4-off.g.position.x)*Math.min(1,dt*1.4);off.g.position.z+=(off.originZ+Math.cos(t)*2.4-off.g.position.z)*Math.min(1,dt*1.4);off.g.rotation.y=Math.atan2(Math.cos(t),-Math.sin(t));}});
    }
+    roadsideWalkers.forEach((p,i)=>{const t=clock.elapsedTime*.55+p.phase;if(p.axis==='x'){p.g.position.x=p.x+Math.sin(t)*p.range;p.g.position.z=p.z;p.g.rotation.y=Math.cos(t)>0?Math.PI/2:-Math.PI/2;}else{p.g.position.x=p.x;p.g.position.z=p.z+Math.sin(t)*p.range;p.g.rotation.y=Math.cos(t)>0?0:Math.PI;}const swing=Math.sin(t*5)*.3;p.g.userData.limbs.forEach((l,j)=>l.rotation.x=swing*(j%2?1:-1));});
     const target=new THREE.Vector3(mover.position.x,driving?2.1:1.8,mover.position.z);
    const horizontalDistance=cameraDistance*Math.cos(cameraPitch);
    const desired=new THREE.Vector3(mover.position.x+Math.sin(cameraYaw)*horizontalDistance,cameraDistance*.683+Math.sin(cameraPitch)*cameraDistance,mover.position.z+Math.cos(cameraYaw)*horizontalDistance);
    camera.position.lerp(desired,1-Math.pow(.001,dt));camera.lookAt(target);
    renderer.render(scene,camera);
  }
+
+ // Yeni bölgeleri ana mahalleye bağlayan asfalt yol.
+ box(0,.035,-45,154,.07,9,0x55585b);box(0,.08,-45,154,.02,3.2,0x686b6d);
+ for(let x=-72;x<75;x+=9)box(x,.095,-45,.18,.025,3.1,0xf5e7a0);
+ // Yeni genişletilmiş mahalle: hastane ve okul (dekoratif, çarpışma sınırlarıyla).
+ function addPublicBuilding(name,x,z,wallColor,accentColor){
+   const g=new THREE.Group();scene.add(g);g.position.set(x,0,z);
+   const wall=new THREE.MeshStandardMaterial({color:wallColor,roughness:.82}),accent=new THREE.MeshStandardMaterial({color:accentColor,roughness:.7}),glass=new THREE.MeshStandardMaterial({color:0x8ec4d7,roughness:.25,metalness:.08});
+   const base=new THREE.Mesh(new THREE.BoxGeometry(22,7,15),wall);base.position.y=3.5;base.castShadow=true;base.receiveShadow=true;g.add(base);
+   const roof=new THREE.Mesh(new THREE.BoxGeometry(23,.55,16),accent);roof.position.y=7.25;roof.castShadow=true;g.add(roof);
+   for(let side of [-1,1])for(let row=0;row<2;row++)for(let col=0;col<4;col++){const w=new THREE.Mesh(new THREE.BoxGeometry(.08,1.35,1.8),glass);w.position.set(side*11.05,2.1+row*2.25,-5.2+col*3.4);g.add(w);}
+   const signCanvas=document.createElement('canvas');signCanvas.width=512;signCanvas.height=128;const cx=signCanvas.getContext('2d');cx.fillStyle='#f5f0df';cx.fillRect(0,0,512,128);cx.fillStyle='#172a35';cx.font='bold 54px Arial';cx.textAlign='center';cx.textBaseline='middle';cx.fillText(name,256,64);const signTex=new THREE.CanvasTexture(signCanvas);const sign=new THREE.Mesh(new THREE.PlaneGeometry(10,2.5),new THREE.MeshBasicMaterial({map:signTex}));sign.position.set(0,5.5,7.58);g.add(sign);
+   solidRects.push({minX:x-11.5,maxX:x+11.5,minZ:z-8,maxZ:z+8});return g;
+ }
+ addPublicBuilding('HASTANE',-66,-62,0xe6e8e7,0x2b9b75);
+ addPublicBuilding('OKUL',66,-62,0xd7c39b,0x3b6f9c);
+ // Yol kenarlarında yürüyen mahalleliler.
+ const roadsideWalkers=[];
+ [[-42,-48],[ -24,-58],[0,-58],[25,-56],[44,-42],[-52,22],[-35,57],[12,68],[38,72],[70,10],[-72,5]].forEach((p,i)=>{
+   const g=createResident([0x315c8a,0x8b4c2f,0x4f6b3e,0x7a526d,0x77706a][i%5],[0x272b32,0x34383c,0x2a3430][i%3],i%3===0,[0x33251e,0x211b18,0x514033][i%3]);scene.add(g);g.position.set(p[0],0,p[1]);
+   roadsideWalkers.push({g,x:p[0],z:p[1],phase:i*.9,axis:i%2?'x':'z',range:5.5});
+ });
+
  animate();
  addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);});
  window.__adanaBootReady=true;
