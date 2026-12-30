@@ -158,8 +158,8 @@
 <div id="hud">ADANA BAYRAMCAN</div>
 <div id="money">PARA: 0 TL</div><div id="healthHud">❤️ CAN: 100</div><div id="needsHud"><div>🍞 AÇLIK: <span id="hungerValue">100</span></div><div>💧 SUSUZLUK: <span id="thirstValue">100</span></div></div><div id="wantedHud" aria-label="Aranma seviyesi">☆☆</div><button id="musicBtn">♫ MÜZİK AÇ</button><div id="catchOverlay">YAKALANDIN!<button id="respawnBtn">TEKRAR BAŞLA</button></div>
 <button id="shopbtn">ÜRÜNLERE BAK</button><button id="secondMarketBtn" style="display:none;position:fixed;right:18px;bottom:245px;z-index:14;padding:12px 18px;border:0;border-radius:13px;background:#b83c32;color:white;font-weight:1000">GİR</button>
-<button id="talkbtn">KONUŞ</button><button id="handBtn" type="button" aria-label="Eldeki eşyayı değiştir">✋</button><button id="galleryBtn" type="button">OTO GALERİ</button><div id="galleryPanel"><h2>OTO GALERİ</h2><p>Vitrindeki araçlardan birini seç.</p><div class="galleryItems"><button data-car="tofas">TOFAŞ · HIZ 70 · 6.000 TL</button><button data-car="sahin">ŞAHİN · HIZ 80 · 7.000 TL</button><button data-car="bmw">BMW · HIZ 90 · 9.000 TL</button></div><div id="ownedCarSell"><div id="ownedCarImage" aria-hidden="true">🚙</div><div><b id="ownedCarName">ESKİ ARABA</b><br><span id="ownedCarPrice">2.500 TL</span></div><button id="sellCarBtn">SAT</button></div><button id="galleryClose">KAPAT</button></div><div id="aimMark" aria-hidden="true">+</div><div id="energyHud">ETİKET ENERJİSİ: <b id="energyClipValue">7</b>/<span id="energyReserveValue">0</span></div><button id="pistolBtn">ETİKETLE</button><button id="energyReloadBtn" type="button">ŞARJ ET</button><div id="actionControls"><button id="slapBtn">OSMANLI TOKADI</button></div><button id="kebabBuy" style="display:none!important">KEBAP AL · 120 TL</button><div id="dialog" aria-live="polite"></div><div id="npcSpeech" aria-live="polite"></div>
-<div id="help">5 görevi istediğin sırayla yap, para kazan.<br>ARABA: yakında bin / in.<br>Sıradan mahalleliye yaklaşınca hareket tuşları çıkar. Deli Ahmet ayrı konuşur; ondan para alınmaz.<br>Rüstem Usta’dan iş al; mavi işareti takip et.<br>Yasal silahçıda dekoratif aksesuar ve kurgusal etiket enerjisi var.<br>Sağ tarafı sürükle: kamera.</div>
+<button id="talkbtn">KONUŞ</button><button id="handBtn" type="button" aria-label="Eldeki eşyayı değiştir">✋</button><button id="galleryBtn" type="button">OTO GALERİ</button><div id="galleryPanel"><h2>OTO GALERİ</h2><p>Vitrindeki araçlardan birini seç.</p><div class="galleryItems"><button data-car="tofas">TOFAŞ · HIZ 70 · 6.000 TL</button><button data-car="sahin">ŞAHİN · HIZ 80 · 7.000 TL</button><button data-car="bmw">BMW · HIZ 90 · 9.000 TL</button></div><div id="ownedCarSell"><div id="ownedCarImage" aria-hidden="true">🚙</div><div><b id="ownedCarName">ESKİ ARABA</b><br><span id="ownedCarPrice">2.500 TL</span></div><button id="sellCarBtn">SAT</button></div><button id="galleryClose">KAPAT</button></div><div id="aimMark" aria-hidden="true">+</div><div id="energyHud">ETİKET ENERJİSİ: <b id="energyClipValue">7</b>/<span id="energyReserveValue">0</span></div><button id="pistolBtn">ENERJİ ATIŞI</button><button id="energyReloadBtn" type="button">ŞARJ ET</button><div id="actionControls"><button id="slapBtn">OSMANLI TOKADI</button></div><button id="kebabBuy" style="display:none!important">KEBAP AL · 120 TL</button><div id="dialog" aria-live="polite"></div><div id="npcSpeech" aria-live="polite"></div>
+<div id="help">6 görevi istediğin sırayla yap, para kazan.<br>ARABA: yakında bin / in.<br>Sıradan mahalleliye yaklaşınca hareket tuşları çıkar. Deli Ahmet ayrı konuşur; ondan para alınmaz.<br>Rüstem Usta’dan iş al; mavi işareti takip et.<br>Yasal dükkândaki ışık etiketi cihazı elde görünür; ETİKETLE tuşu kurgusal oyun etkisi oluşturur.<br>Sağ tarafı sürükle: kamera.</div>
 <div id="joy"><div id="knob"></div></div>
 <button id="jump" aria-hidden="true" tabindex="-1">ZIPLA</button>
 <div id="carControls" style="display:none;position:fixed;right:18px;bottom:22px;z-index:9;gap:12px;align-items:center"><button id="steerLeft" class="steer">◀</button><button id="steerRight" class="steer">▶</button></div><div id="carDrive"><button id="forwardBtn">İLERİ ▲</button><button id="reverseBtn">▼ GERİ</button></div><div id="carSpeed" style="display:none;position:fixed;right:18px;top:58px;z-index:9;background:#101820dd;color:#fff;padding:9px 13px;border-radius:12px;font-weight:900">HIZ: 0 KM/SA</div>
@@ -371,7 +371,7 @@
  // Yol kenarındaki ağaçlar kaldırıldı; yol tamamen açık bırakıldı.
  // Keep the neighborhood open: four homes only, with clear space around shops.
  // Small neighborhood park with grass, path, benches and lamps
- const park=new THREE.Group();scene.add(park);park.position.set(43,0,-19);
+ const park=new THREE.Group();scene.add(park);park.position.set(-43,0,-19);
  const parkGrass=new THREE.Mesh(new THREE.BoxGeometry(17,.12,18),mat(0x72ad59));parkGrass.position.y=.08;park.add(parkGrass);
  const parkPath=new THREE.Mesh(new THREE.BoxGeometry(2,.14,18),mat(0xd7c69b));parkPath.position.set(0,.16,0);park.add(parkPath);
  function parkBench(x,z){
@@ -735,7 +735,7 @@
  const legalBody=new THREE.Mesh(new THREE.BoxGeometry(5.8,3.6,4.8),legalWall);legalBody.position.y=1.8;legalShop.add(legalBody);
  const legalTop=new THREE.Mesh(new THREE.BoxGeometry(6.05,.5,5.05),legalRoof);legalTop.position.y=3.65;legalShop.add(legalTop);
  const legalDoor=new THREE.Mesh(new THREE.BoxGeometry(1.05,2.05,.12),legalWood);legalDoor.position.set(0,1.03,2.46);legalShop.add(legalDoor);
- makeSign(legalShop,'YASAL SİLAHÇI','#344d60','#fff1c8',4.35,2.52);
+ makeSign(legalShop,'OYUN EKİPMAN DÜKKÂNI','#344d60','#fff1c8',4.35,2.52);
  addSolid(23.5,8,5.8,4.8,.75);
  const gunSeller={g:createResident(0x344d60,0x30343b,false,0x29211d),originX:23.5,originZ:11.0,phase:0,hitUntil:0,respawnAt:0,stunned:false,isLegalShop:true};
  scene.add(gunSeller.g);gunSeller.g.position.set(gunSeller.originX,0,gunSeller.originZ);people.push(gunSeller);
@@ -776,11 +776,11 @@
    }else if(nearbyPerson===kebabSeller){
      dialog.innerHTML='<div class="speaker">RÜSTEM USTA</div><div>Buyur evlat, Adana’nın kebapçısıyız. Kebaplar adamın enerjisini yerine getirir!</div><div class="dialogActions"><button type="button" class="buyChoice" data-dialog-action="buy">KEBAP AL · 120 TL</button><button type="button" class="buyChoice" data-dialog-action="job">'+(kebabDeliveryDone?'İŞ TAMAMLANDI':(kebabDeliveryActive?'SİPARİŞ YOLDA':'İŞ AL · 130 TL'))+'</button><button type="button" class="byeChoice" data-dialog-action="bye">GÖRÜŞÜRÜZ USTA</button></div>';
      dialog.style.display='block';dialogTimer=0;
-   }else if(nearbyPerson===gunSeller){dialog.innerHTML='<div class="speaker">YASAL SİLAHÇI</div><div>Hoş geldin. Tamamen dekoratif oyun aksesuarları.</div><div class="dialogActions"><button class="buyChoice" data-dialog-action="buypistol">NORMAL TABANCA AKSESUARI · 1080 TL</button><button class="buyChoice" data-dialog-action="buyakprop">AK TARZI DEKORATİF AKSESUAR · 2850 TL</button><div class="shopTabs"><button type="button" data-dialog-action="shopinventory">ENVANTER</button><button type="button" data-dialog-action="shopproducts">ÜRÜNLER</button><button type="button" data-dialog-action="shopcharges">ŞARJÖR</button></div><button class="byeChoice" data-dialog-action="bye">KAPAT</button></div>';dialog.style.display='block';dialogTimer=0;}else if(nearbyPerson===ahmet){dialog.innerHTML='<div class="speaker">DELİ AHMET</div><div>Ne var evlat? Elimde ne mi var? Sopa mı, tesbih mi?</div><div class="dialogActions"><button class="buyChoice" data-dialog-action="ahmet">EŞYALARINA BAK</button><button class="byeChoice" data-dialog-action="bye">GÖRÜŞÜRÜZ</button></div>';dialog.style.display='block';dialogTimer=0;}else{dialog.innerHTML='<div class="speaker">MAHALLELİ</div><div>Kolay gelsin genç, bir ihtiyacın mı var?</div><div class="dialogActions"><button class="buyChoice" data-dialog-action="beg">50 KURUŞ İSTE</button><button class="byeChoice" data-dialog-action="bye">VAZGEÇ</button></div>';dialog.style.display='block';dialogTimer=0;}
+   }else if(nearbyPerson===gunSeller){dialog.innerHTML='<div class="speaker">OYUN EKİPMAN DÜKKÂNI</div><div>Hoş geldin. Işık etiketi oyun cihazları burada.</div><div class="dialogActions"><button class="buyChoice" data-dialog-action="buypistol">IŞIK ETİKETİ CİHAZI · 1080 TL</button><button class="buyChoice" data-dialog-action="buyakprop">GELİŞMİŞ IŞIK ETİKETİ CİHAZI · 2850 TL</button><div class="shopTabs"><button type="button" data-dialog-action="shopinventory">ENVANTER</button><button type="button" data-dialog-action="shopproducts">ÜRÜNLER</button><button type="button" data-dialog-action="shopcharges">ŞARJÖR</button></div><button class="byeChoice" data-dialog-action="bye">KAPAT</button></div>';dialog.style.display='block';dialogTimer=0;}else if(nearbyPerson===ahmet){dialog.innerHTML='<div class="speaker">DELİ AHMET</div><div>Ne var evlat? Elimde ne mi var? Sopa mı, tesbih mi?</div><div class="dialogActions"><button class="buyChoice" data-dialog-action="ahmet">EŞYALARINA BAK</button><button class="byeChoice" data-dialog-action="bye">GÖRÜŞÜRÜZ</button></div>';dialog.style.display='block';dialogTimer=0;}else{dialog.innerHTML='<div class="speaker">MAHALLELİ</div><div>Kolay gelsin genç, bir ihtiyacın mı var?</div><div class="dialogActions"><button class="buyChoice" data-dialog-action="beg">50 KURUŞ İSTE</button><button class="byeChoice" data-dialog-action="bye">VAZGEÇ</button></div>';dialog.style.display='block';dialogTimer=0;}
  });
  dialog.addEventListener('pointerdown',e=>{const action=e.target&&e.target.dataset?e.target.dataset.dialogAction:null;if(!action)return;e.preventDefault();e.stopPropagation();if(action==='abd_no'){dialog.innerHTML='<div class="speaker">ABDURRAHMAN ABİ</div><div>Eyvallah aslanım, ne zaman istersen uğra.</div><div class="dialogActions"><button class="byeChoice" data-dialog-action="bye">SAĞ OL ABİ</button></div>';dialogTimer=0;return;}if(action==='abd_yes'){if(abdMissionState==='done'&&abdCooldown<=0)abdMissionState='idle';if(abdMissionState==='idle'){dialog.innerHTML='<div class="speaker">ABDURRAHMAN ABİ</div><div>Ne bekle, arkadaşlar! Mahallede huzur istiyoruz!</div>';abdMissionState='performing';abdMissionElapsed=0;abdMissionTargets=kekos.slice();abdMissionTargets.forEach(k=>{k.fleeing=false;k.fleeDone=false;k.g.visible=true;});showNpcSpeech(abdurrahman,'HADİ ASLANIM, BİZ BURADAYIZ!',3);}else{dialog.innerHTML='<div class="speaker">ABDURRAHMAN ABİ</div><div>Biraz bekle aslanım, 20 saniyede bir yardımcı olabiliyoruz.</div>';}dialogTimer=0;return;}if(action==='bye'){dialog.style.display='none';dialog.innerHTML='';dialogTimer=0;return;}
  if(action==='job'){if(kebabDeliveryDone&&kebabJobCooldown>0){dialog.innerHTML='<div class="speaker">RÜSTEM USTA</div><div>Eyvallah evlat, siparişi güzel teslim ettin!</div><div class="dialogActions"><button class="byeChoice" data-dialog-action="bye">SAĞ OL USTA</button></div>';}else if(kebabDeliveryDone&&kebabJobCooldown<=0){kebabDeliveryDone=false;dialog.innerHTML='<div class="speaker">RÜSTEM USTA</div><div>Yeni paket hazır evlat. İstersen götür, yine 130 TL kazan!</div><div class="dialogActions"><button class="buyChoice" data-dialog-action="job">YENİ İŞ AL</button><button class="byeChoice" data-dialog-action="bye">SONRA</button></div>';}else if(kebabDeliveryActive){dialog.innerHTML='<div class="speaker">RÜSTEM USTA</div><div>Siparişi teslim noktasına götür evlat. 130 TL senin!</div><div class="dialogActions"><button class="byeChoice" data-dialog-action="bye">TAMAM USTA</button></div>';}else{kebabDeliveryActive=true;deliveryMarker.visible=true;dialog.innerHTML='<div class="speaker">RÜSTEM USTA</div><div>Şu siparişi teslim noktasına götür evlat. Sağ salim ulaştır, 130 TL senin!</div><div class="dialogActions"><button class="byeChoice" data-dialog-action="bye">HEMEN GÖTÜRÜRÜM</button></div>';mission.textContent='RÜSTEM USTA: SİPARİŞİ TESLİM ET';}dialogTimer=0;return;}
- if(action==='shopcharges'){dialog.innerHTML='<div class="speaker">OYUN ENVANTERİ · YEDEKLER</div><div class="shopInfo">Etiket enerjisi yedeği: '+gameAmmo.pistol+'<br>AK tarzı dekoratif aksesuar puanı: '+gameAmmo.ak+'<br><small>Bunlar yalnızca kurgusal oyun enerjisi ve koleksiyon puanlarıdır; gerçek mühimmat değildir.</small></div><div class="dialogActions"><button class="buyChoice" data-dialog-action="buypistolcharge">ETİKET ENERJİSİ +20 · 125 TL</button><button class="buyChoice" data-dialog-action="buyakcharge">AK AKSESUAR KOLEKSİYON PUANI +30 · 300 TL</button></div><div class="dialogActions"><button class="byeChoice" data-dialog-action="shopinventory">ENVANTERE DÖN</button><button class="byeChoice" data-dialog-action="bye">KAPAT</button></div>';dialogTimer=0;return;}if(action==='buypistolcharge'||action==='buyakcharge'){const isPistol=action==='buypistolcharge',price=isPistol?125:300,qty=isPistol?20:30;if(money<price){mission.textContent=price+' TL GEREKİYOR';}else{addMoney(-price);gameAmmo[isPistol?'pistol':'ak']+=qty;updateEnergyHud();mission.textContent=(isPistol?'ETİKET ENERJİSİ':'KOLEKSİYON PUANI')+' ALINDI · +'+qty;}dialog.innerHTML='<div class="speaker">ALIŞVERİŞ</div><div>Kurgusal oyun puanları envantere eklendi.</div><div class="dialogActions"><button class="buyChoice" data-dialog-action="shopcharges">ŞARJÖR SEKmesine DÖN</button><button class="byeChoice" data-dialog-action="bye">KAPAT</button></div>';dialogTimer=0;return;}if(action==='shopinventory'){dialog.innerHTML='<div class="speaker">ENVANTERİM</div><div class="shopInfo">Tabanca aksesuarı: '+(ownedItems.pistol?'SATIN ALINDI':'YOK')+'<br>AK tarzı dekoratif aksesuar: '+(ownedItems.akProp?'SATIN ALINDI':'YOK')+'<br>Sopa: '+(ownedItems.bat?'VAR':'YOK')+'<br>Tespih: '+(ownedItems.tesbih?'VAR':'YOK')+'<br><small>Bu envanter yalnızca dekoratif oyun eşyalarını gösterir.</small></div><div class="dialogActions"><button class="byeChoice" data-dialog-action="bye">KAPAT</button></div>';dialogTimer=0;return;}if(action==='shopproducts'){dialog.innerHTML='<div class="speaker">YASAL SİLAHÇI · ÜRÜNLER</div><div class="dialogActions"><button class="buyChoice" data-dialog-action="buypistol">NORMAL TABANCA AKSESUARI · 1080 TL</button><button class="buyChoice" data-dialog-action="buyakprop">AK TARZI DEKORATİF AKSESUAR · 2850 TL</button></div><div class="dialogActions"><button class="byeChoice" data-dialog-action="bye">KAPAT</button></div>';dialogTimer=0;return;}if(action==='buypistol'){if(ownedItems.pistol){mission.textContent='ZATEN SAHİPSİN';}else if(money>=1080){addMoney(-1080);ownedItems.pistol=true;if(typeof refreshHandProp==='function')refreshHandProp();mission.textContent='NORMAL TABANCA ALINDI · ATEŞ BUTONU AÇILDI';dialog.innerHTML='<div class="speaker">YASAL SİLAHÇI</div><div>Alışveriş tamamlandı.</div><div class="dialogActions"><button class="byeChoice" data-dialog-action="bye">KAPAT</button></div>';}else{mission.textContent='1080 TL GEREKİYOR';}dialogTimer=0;return;}if(action==='buyakprop'){if(ownedItems.akProp){mission.textContent='ZATEN SAHİPSİN';}else if(money>=2850){addMoney(-2850);ownedItems.akProp=true;mission.textContent='AK TARZI DEKORATİF AKSESUAR ALINDI · -2850 TL';dialog.innerHTML='<div class="speaker">YASAL SİLAHÇI</div><div>Dekoratif aksesuar satın alındı. Savaş veya ateş etme işlevi yoktur.</div><div class="dialogActions"><button class="byeChoice" data-dialog-action="bye">KAPAT</button></div>';}else{mission.textContent='2850 TL GEREKİYOR';}dialogTimer=0;return;}
+ if(action==='shopcharges'){dialog.innerHTML='<div class="speaker">OYUN ENVANTERİ · YEDEKLER</div><div class="shopInfo">Etiket enerjisi yedeği: '+gameAmmo.pistol+'<br>gelişmiş ışık etiketi cihazı puanı: '+gameAmmo.ak+'<br><small>Bunlar kurgusal oyun enerjileridir.</small></div><div class="dialogActions"><button class="buyChoice" data-dialog-action="buypistolcharge">ETİKET ENERJİSİ +20 · 125 TL</button><button class="buyChoice" data-dialog-action="buyakcharge">GELİŞMİŞ CİHAZ ENERJİSİ +30 · 300 TL</button></div><div class="dialogActions"><button class="byeChoice" data-dialog-action="shopinventory">ENVANTERE DÖN</button><button class="byeChoice" data-dialog-action="bye">KAPAT</button></div>';dialogTimer=0;return;}if(action==='buypistolcharge'||action==='buyakcharge'){const isPistol=action==='buypistolcharge',price=isPistol?125:300,qty=isPistol?20:30;if(money<price){mission.textContent=price+' TL GEREKİYOR';}else{addMoney(-price);gameAmmo[isPistol?'pistol':'ak']+=qty;updateEnergyHud();mission.textContent=(isPistol?'ETİKET ENERJİSİ':'KOLEKSİYON PUANI')+' ALINDI · +'+qty;}dialog.innerHTML='<div class="speaker">ALIŞVERİŞ</div><div>Kurgusal oyun puanları envantere eklendi.</div><div class="dialogActions"><button class="buyChoice" data-dialog-action="shopcharges">ŞARJÖR SEKmesine DÖN</button><button class="byeChoice" data-dialog-action="bye">KAPAT</button></div>';dialogTimer=0;return;}if(action==='shopinventory'){dialog.innerHTML='<div class="speaker">ENVANTERİM</div><div class="shopInfo">Işık etiketi cihazı: '+(ownedItems.pistol?'SATIN ALINDI':'YOK')+'<br>gelişmiş ışık etiketi cihazı: '+(ownedItems.akProp?'SATIN ALINDI':'YOK')+'<br>Sopa: '+(ownedItems.bat?'VAR':'YOK')+'<br>Tespih: '+(ownedItems.tesbih?'VAR':'YOK')+'<br><small>Bu envanter yalnızca dekoratif oyun eşyalarını gösterir.</small></div><div class="dialogActions"><button class="byeChoice" data-dialog-action="bye">KAPAT</button></div>';dialogTimer=0;return;}if(action==='shopproducts'){dialog.innerHTML='<div class="speaker">OYUN EKİPMAN DÜKKÂNI · ÜRÜNLER</div><div class="dialogActions"><button class="buyChoice" data-dialog-action="buypistol">IŞIK ETİKETİ CİHAZI · 1080 TL</button><button class="buyChoice" data-dialog-action="buyakprop">GELİŞMİŞ IŞIK ETİKETİ CİHAZI · 2850 TL</button></div><div class="dialogActions"><button class="byeChoice" data-dialog-action="bye">KAPAT</button></div>';dialogTimer=0;return;}if(action==='buypistol'){if(ownedItems.pistol){mission.textContent='ZATEN SAHİPSİN';}else if(money>=1080){addMoney(-1080);ownedItems.pistol=true;if(typeof refreshHandProp==='function')refreshHandProp();mission.textContent='IŞIK ETİKETİ CİHAZI ALINDI · ETİKETLE TUŞU AÇILDI';dialog.innerHTML='<div class="speaker">OYUN EKİPMAN DÜKKÂNI</div><div>Alışveriş tamamlandı.</div><div class="dialogActions"><button class="byeChoice" data-dialog-action="bye">KAPAT</button></div>';}else{mission.textContent='1080 TL GEREKİYOR';}dialogTimer=0;return;}if(action==='buyakprop'){if(ownedItems.akProp){mission.textContent='ZATEN SAHİPSİN';}else if(money>=2850){addMoney(-2850);ownedItems.akProp=true;if(typeof refreshHandProp==='function')refreshHandProp();mission.textContent='GELİŞMİŞ ENERJİ CİHAZI ALINDI · -2850 TL';dialog.innerHTML='<div class="speaker">OYUN EKİPMAN DÜKKÂNI</div><div>Gelişmiş enerji cihazı envanterine eklendi. El tuşuyla seçebilirsin.</div><div class="dialogActions"><button class="byeChoice" data-dialog-action="bye">KAPAT</button></div>';}else{mission.textContent='2850 TL GEREKİYOR';}dialogTimer=0;return;}
  if(action==='ahmet'){dialog.innerHTML='<div class="speaker">DELİ AHMET</div><div>Ne alacaksın evlat?</div><div class="dialogActions"><button class="buyChoice" data-dialog-action="buybat">SOPA · 480 TL</button><button class="buyChoice" data-dialog-action="buytesbih">TESBİH · 900 TL</button><button class="byeChoice" data-dialog-action="bye">VAZGEÇ</button></div>';dialogTimer=0;return;}
  if(action==='buybat'||action==='buytesbih'){const isBat=action==='buybat',price=isBat?480:900,key=isBat?'bat':'tesbih';if(ownedItems[key]){mission.textContent=isBat?'ZATEN SOPAN VAR':'ZATEN TESBİHİN VAR';}else if(money>=price){addMoney(-price);ownedItems[key]=true;if(typeof refreshHandProp==='function')refreshHandProp();mission.textContent=isBat?'SOPAN VAR':'TESBİHİN VAR';dialog.innerHTML='<div class="speaker">DELİ AHMET</div><div>Hayırlı olsun evlat!</div><div class="dialogActions"><button class="byeChoice" data-dialog-action="bye">SAĞ OL</button></div>';}else{mission.textContent='YETERLİ PARAN YOK!';}dialogTimer=0;return;}if(action==='beg'){
    // 40% 20 TL, 35% tersleme, 25% 30 TL: toplam %100.
@@ -793,12 +793,12 @@
  const carBtn=document.getElementById('carbtn');
  const mission=document.getElementById('mission');
  let driving=false;
- const missionFlags={market:false,talk:false,park:false,car:false,kebab:false};
- const missionLabels={market:'Marketin önüne git',talk:'Bir mahalleliyle konuş',park:'Parkı ziyaret et',car:'Arabaya bin',kebab:'Kebapçıyla konuş'};
+ const missionFlags={market:false,talk:false,park:false,car:false,kebab:false,otogar:false};
+ const missionLabels={market:'Marketin önüne git',talk:'Bir mahalleliyle konuş',park:'Parkı ziyaret et',car:'Arabaya bin',kebab:'Kebapçıyla konuş',otogar:'Otogara git'};
  function refreshMissions(){
    const done=Object.values(missionFlags).filter(Boolean).length;
    const next=Object.keys(missionFlags).filter(k=>!missionFlags[k]).map(k=>missionLabels[k]);
-   mission.textContent=done===5?'TÜM GÖREVLER TAMAMLANDI!':`GÖREVLER: ${done}/5 • Sıradaki: ${next.slice(0,2).join(' / ')}`;
+   mission.textContent=done===6?'TÜM GÖREVLER TAMAMLANDI!':`GÖREVLER: ${done}/6 • Sıradaki: ${next.slice(0,2).join(' / ')}`;
  }
  function completeMission(key,reward){if(!missionFlags[key]){missionFlags[key]=true;addMoney(reward);refreshMissions();}}
  let money=0;const moneyEl=document.getElementById('money');const shopBtn=document.getElementById('shopbtn');
@@ -812,13 +812,46 @@
  const engineStopAudio=new Audio('https://sfxmint.com/dl/truck-07.mp3');
  [engineStartAudio,engineIdleAudio,engineStopAudio].forEach(a=>{a.preload='auto';a.volume=.09;});
  engineIdleAudio.loop=false;
- let engineActive=false,engineStartTimer=null;
- engineIdleAudio.addEventListener('ended',()=>{if(!engineActive)return;const d=Number.isFinite(engineIdleAudio.duration)?engineIdleAudio.duration:0;if(d>12)engineIdleAudio.currentTime=Math.random()*Math.max(0,d-10);engineIdleAudio.playbackRate=.94+Math.random()*.12;engineIdleAudio.play().catch(()=>{});});
- function startEngineSound(){if(engineActive)return;engineActive=true;getAudio();engineIdleAudio.pause();engineIdleAudio.currentTime=0;engineStartAudio.pause();engineStartAudio.currentTime=0;engineStopAudio.pause();engineStopAudio.currentTime=0;engineStartAudio.play().then(()=>{clearTimeout(engineStartTimer);engineStartTimer=setTimeout(()=>{if(engineActive){engineIdleAudio.currentTime=0;engineIdleAudio.play().catch(()=>{});}},7200);}).catch(()=>{engineIdleAudio.play().catch(()=>{});});}
- function stopEngineSound(){if(!engineActive)return;engineActive=false;clearTimeout(engineStartTimer);engineStartAudio.pause();engineStartAudio.currentTime=0;engineIdleAudio.pause();engineIdleAudio.currentTime=0;engineStopAudio.pause();engineStopAudio.currentTime=0;engineStopAudio.play().catch(()=>{});}
- function playTagSound(){const c=getAudio(),t=c.currentTime;const osc=c.createOscillator(),g=c.createGain();osc.type='sine';osc.frequency.setValueAtTime(740,t);osc.frequency.exponentialRampToValueAtTime(520,t+.09);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.075,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+.14);osc.connect(g);g.connect(c.destination);osc.start(t);osc.stop(t+.15);}
+ let engineActive=false,engineStartTimer=null,engineWasDriving=false;
+ function playDriveSound(){
+   if(!engineActive || engineIdleAudio.paused===false)return;
+   engineStopAudio.pause();engineStopAudio.currentTime=0;
+   engineIdleAudio.currentTime=0;
+   engineIdleAudio.playbackRate=1;
+   engineIdleAudio.play().catch(()=>{});
+ }
+ function pauseDriveSoundWithStop(){
+   if(engineIdleAudio.paused)return;
+   engineIdleAudio.pause();engineIdleAudio.currentTime=0;
+   engineStopAudio.pause();engineStopAudio.currentTime=0;
+   engineStopAudio.play().catch(()=>{});
+ }
+ function startEngineSound(){
+   if(engineActive)return;
+   engineActive=true;engineWasDriving=false;getAudio();
+   engineIdleAudio.pause();engineIdleAudio.currentTime=0;
+   engineStartAudio.pause();engineStartAudio.currentTime=0;
+   engineStopAudio.pause();engineStopAudio.currentTime=0;
+   engineStartAudio.play().catch(()=>{});
+ }
+ function updateEngineThrottle(throttle){
+   if(!engineActive)return;
+   const wantsDrive=Math.abs(throttle)>.08;
+   if(wantsDrive && !engineWasDriving)playDriveSound();
+   else if(!wantsDrive && engineWasDriving)pauseDriveSoundWithStop();
+   engineWasDriving=wantsDrive;
+ }
+ function stopEngineSound(){
+   if(!engineActive)return;
+   engineActive=false;engineWasDriving=false;clearTimeout(engineStartTimer);
+   engineStartAudio.pause();engineStartAudio.currentTime=0;
+   engineIdleAudio.pause();engineIdleAudio.currentTime=0;
+   engineStopAudio.pause();engineStopAudio.currentTime=0;
+   engineStopAudio.play().catch(()=>{});
+ }
+ function playTagSound(){const c=getAudio(),t=c.currentTime;[[880,520,.16,.11,'sawtooth'],[1320,760,.10,.07,'triangle'],[190,95,.12,.045,'sine']].forEach(([f1,f2,d,v,type],i)=>{const o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(c.destination);o.start(t+i*.008);o.stop(t+d+.02);});}
 
- function toggleMusic(){const c=getAudio();musicOn=!musicOn;musicBtn.textContent=musicOn?'♫ MÜZİĞİ KAPAT':'♫ MÜZİK AÇ';if(musicTimer){clearInterval(musicTimer);musicTimer=null;}if(musicOn){const melody=[220,261.63,293.66,329.63,293.66,261.63,246.94,220,196,220,261.63,293.66,261.63,246.94,220,196];const chords=[[110,130.81,164.81],[98,123.47,146.83],[87.31,110,130.81],[98,123.47,146.83]];let step=0;const master=c.createGain();musicMasterGain=master;master.gain.value=musicVolume;master.connect(c.destination);const play=()=>{if(!musicOn)return;const t=c.currentTime,idx=step%melody.length;const lead=c.createOscillator(),lg=c.createGain();lead.type='triangle';lead.frequency.setValueAtTime(melody[idx],t);lg.gain.setValueAtTime(.0001,t);lg.gain.exponentialRampToValueAtTime(.14,t+.08);lg.gain.exponentialRampToValueAtTime(.0001,t+.82);lead.connect(lg);lg.connect(master);lead.start(t);lead.stop(t+.84);if(step%4===0){const chord=chords[(step/4)%chords.length];chord.forEach((hz,j)=>{const pad=c.createOscillator(),pg=c.createGain();pad.type=j===0?'sawtooth':'triangle';pad.frequency.value=hz;pg.gain.setValueAtTime(.0001,t);pg.gain.exponentialRampToValueAtTime(.042,t+.32);pg.gain.exponentialRampToValueAtTime(.0001,t+2.6);pad.connect(pg);pg.connect(master);pad.start(t);pad.stop(t+2);});}step++;};play();musicTimer=setInterval(play,560);}}
+ function toggleMusic(){const c=getAudio();musicOn=!musicOn;musicBtn.textContent=musicOn?'♫ MÜZİĞİ KAPAT':'♫ MÜZİK AÇ';if(musicTimer){clearInterval(musicTimer);musicTimer=null;}if(musicOn){const melody=[220,261.63,293.66,329.63,293.66,261.63,246.94,220,196,220,261.63,293.66,261.63,246.94,220,196];const chords=[[110,130.81,164.81],[98,123.47,146.83],[87.31,110,130.81],[98,123.47,146.83]];let step=0;const master=c.createGain();musicMasterGain=master;master.gain.value=musicVolume;master.connect(c.destination);const play=()=>{if(!musicOn)return;const t=c.currentTime,idx=step%melody.length;const lead=c.createOscillator(),lg=c.createGain();lead.type='sine';lead.frequency.setValueAtTime(melody[idx],t);lg.gain.setValueAtTime(.0001,t);lg.gain.exponentialRampToValueAtTime(.14,t+.08);lg.gain.exponentialRampToValueAtTime(.0001,t+.82);lead.connect(lg);lg.connect(master);lead.start(t);lead.stop(t+.84);if(step%4===0){const chord=chords[(step/4)%chords.length];chord.forEach((hz,j)=>{const pad=c.createOscillator(),pg=c.createGain();pad.type=j===0?'sawtooth':'triangle';pad.frequency.value=hz;pg.gain.setValueAtTime(.0001,t);pg.gain.exponentialRampToValueAtTime(.055,t+.38);pg.gain.exponentialRampToValueAtTime(.0001,t+2.6);pad.connect(pg);pg.connect(master);pad.start(t);pad.stop(t+2);});}step++;};play();musicTimer=setInterval(play,620);}}
  musicBtn.addEventListener('pointerdown',e=>{e.preventDefault();toggleMusic();});
  const settingsPanel=document.getElementById('settingsPanel'),musicVolumeSlider=document.getElementById('musicVolume'),musicVolumeValue=document.getElementById('musicVolumeValue');
  document.getElementById('settingsBtn').addEventListener('pointerdown',e=>{e.preventDefault();settingsPanel.style.display='block';});
@@ -835,6 +868,7 @@
  energyReloadBtn.addEventListener('pointerdown',e=>{e.preventDefault();if(!ownedItems.pistol)return;const take=Math.min(7-energyClip,gameAmmo.pistol);if(take<=0){mission.textContent=gameAmmo.pistol<=0?'YEDEK ENERJİ YOK':'ENERJİ ZATEN DOLU';return;}energyClip+=take;gameAmmo.pistol-=take;updateEnergyHud();mission.textContent='ETİKET ENERJİSİ DOLDU';});
  carBtn.addEventListener('pointerdown',e=>{
    e.preventDefault();
+   if(!currentOwnedCar || !car.visible){mission.textContent='ARACIN YOK · OTO GALERİDEN ARAÇ AL';return;}
    const distance=Math.hypot(player.position.x-car.position.x,player.position.z-car.position.z);
    if(!driving && distance<5.5){
      driving=true;startEngineSound();player.visible=false;carBtn.textContent='İN';mission.textContent='ARABA KULLANIYORSUN';carControls.style.display='flex';carDrive.style.display='flex';carSpeedEl.style.display='block';joy.style.display='none';jump.style.display='none';carVelocity=0;carThrottle=0;
@@ -875,8 +909,9 @@
  slapBtn.addEventListener('pointerdown',e=>{e.preventDefault();doGesture('slap');});
  const pistolBtn=document.getElementById('pistolBtn'),aimMark=document.getElementById('aimMark');
  let arcadeHitCooldown=0;
+ function showArcadePulse(target){const pulse=new THREE.Mesh(new THREE.SphereGeometry(.34,12,10),new THREE.MeshBasicMaterial({color:0x8afff4,transparent:true,opacity:.9}));pulse.position.set(target.g.position.x,1.25,target.g.position.z);scene.add(pulse);const ring=new THREE.Mesh(new THREE.TorusGeometry(.48,.045,8,24),new THREE.MeshBasicMaterial({color:0xc7fff7,transparent:true,opacity:.85}));ring.position.copy(pulse.position);ring.rotation.x=Math.PI/2;scene.add(ring);let age=0;const tick=()=>{age+=.04;pulse.scale.setScalar(1+age*3);ring.scale.setScalar(1+age*2.2);pulse.material.opacity=Math.max(0,.9-age*5);ring.material.opacity=Math.max(0,.85-age*4);if(age<.18)requestAnimationFrame(tick);else{scene.remove(pulse,ring);pulse.geometry.dispose();pulse.material.dispose();ring.geometry.dispose();ring.material.dispose();}};requestAnimationFrame(tick);}
  function arcadeTargetTap(){
-   if(!ownedItems.pistol||!gameStarted||caught||driving||arcadeHitCooldown>0)return;
+   if(!(ownedItems.pistol||ownedItems.akProp)||!['pistol','taggerPlus'].includes(equippedHandItem)||!gameStarted||caught||driving||arcadeHitCooldown>0)return;
    if(energyClip<=0){mission.textContent='ETİKET ENERJİSİ BİTTİ · ŞARJ ET';return;}
    energyClip--;updateEnergyHud();arcadeHitCooldown=.42;
    playTagSound();
@@ -889,8 +924,8 @@
      const angle=Math.atan2(dx,dz),delta=Math.atan2(Math.sin(angle-player.rotation.y),Math.cos(angle-player.rotation.y));
      if(Math.abs(delta)<.34&&distance<best){best=distance;chosen=target;}
    }
-   if(!chosen){mission.textContent='ETİKET MESAFESİ DIŞINDA';return;}
-   chosen.arcadeHits=(chosen.arcadeHits||0)+1;
+   if(!chosen){mission.textContent='HEDEF YOK · YAKLAŞ VE ORTALA';return;}
+   showArcadePulse(chosen);chosen.arcadeHits=(chosen.arcadeHits||0)+1;
    if(chosen.arcadeHits>=4){
      chosen.arcadeHits=0;chosen.stunned=true;chosen.hitUntil=clock.elapsedTime+.2;
      // Zararsız arcade karşılaşması tamamlanınca rastgele oyun parası ödülü.
@@ -903,18 +938,94 @@
  }
  pistolBtn.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();arcadeTargetTap();});
   // Sağ elde görünen ekipman: el simgesiyle sahip olunan eşyalar arasında geçiş.
-  const handBtn=document.getElementById('handBtn');let handIndex=0;const handOptions=['none','bat','tesbih','pistol'];let handProp=null;
-  function refreshHandProp(){if(handProp){arm2.remove(handProp);handProp=null;}const available=handOptions.filter(k=>k==='none'||(k==='bat'&&ownedItems.bat)||(k==='tesbih'&&ownedItems.tesbih)||(k==='pistol'&&ownedItems.pistol));handIndex=Math.min(handIndex,available.length-1);const item=available[handIndex]||'none';handBtn.textContent=item==='bat'?'🪵':item==='tesbih'?'📿':item==='pistol'?'✋':'✋';handBtn.title='Eldeki: '+(item==='none'?'Boş':item==='bat'?'Sopa':item==='tesbih'?'Tesbih':'Etiket cihazı');if(item==='bat'){handProp=new THREE.Group();const shaft=new THREE.Mesh(new THREE.CylinderGeometry(.055,.075,.78,10),mat(0x80502d));shaft.rotation.x=Math.PI/2;shaft.position.set(.04,-.53,.34);handProp.add(shaft);const grip=new THREE.Mesh(new THREE.CylinderGeometry(.07,.07,.18,10),mat(0x3c271b));grip.rotation.x=Math.PI/2;grip.position.set(.04,-.88,.34);handProp.add(grip);}else if(item==='tesbih'){handProp=new THREE.Group();for(let i=0;i<11;i++){const a=i/11*Math.PI*2;const bead=new THREE.Mesh(new THREE.SphereGeometry(.045,8,8),mat(0x7b3e24));bead.position.set(.04+Math.cos(a)*.13,-.68+Math.sin(a)*.13,.34);handProp.add(bead);}}else if(item==='pistol'){handProp=new THREE.Group();const core=new THREE.Mesh(new THREE.BoxGeometry(.16,.16,.35),mat(0x7e8a91));core.position.set(.04,-.58,.34);handProp.add(core);const grip=new THREE.Mesh(new THREE.BoxGeometry(.13,.24,.13),mat(0x303a40));grip.position.set(.04,-.76,.34);handProp.add(grip);}if(handProp)arm2.add(handProp);}
-  handBtn.addEventListener('pointerdown',e=>{e.preventDefault();const available=handOptions.filter(k=>k==='none'||(k==='bat'&&ownedItems.bat)||(k==='tesbih'&&ownedItems.tesbih)||(k==='pistol'&&ownedItems.pistol));handIndex=(handIndex+1)%available.length;refreshHandProp();});refreshHandProp();
+  const handBtn=document.getElementById('handBtn');let handIndex=0;const handOptions=['none','bat','tesbih','pistol','taggerPlus'];let handProp=null,equippedHandItem='none';
+  function refreshHandProp(){if(handProp){arm2.remove(handProp);handProp=null;}const available=handOptions.filter(k=>k==='none'||(k==='bat'&&ownedItems.bat)||(k==='tesbih'&&ownedItems.tesbih)||(k==='pistol'&&ownedItems.pistol)||(k==='taggerPlus'&&ownedItems.akProp));handIndex=Math.min(handIndex,available.length-1);const item=available[handIndex]||'none';equippedHandItem=item;handBtn.textContent=item==='bat'?'🪵':item==='tesbih'?'📿':item==='pistol'?'🔆':item==='taggerPlus'?'✨':'✋';handBtn.title='Eldeki: '+(item==='none'?'Boş':item==='bat'?'Sopa':item==='tesbih'?'Tesbih':item==='taggerPlus'?'Gelişmiş ışık etiketi cihazı':'Işık etiketi cihazı');if(item==='bat'){handProp=new THREE.Group();const shaft=new THREE.Mesh(new THREE.CylinderGeometry(.055,.075,.78,10),mat(0x80502d));shaft.rotation.x=Math.PI/2;shaft.position.set(.04,-.53,.34);handProp.add(shaft);const grip=new THREE.Mesh(new THREE.CylinderGeometry(.07,.07,.18,10),mat(0x3c271b));grip.rotation.x=Math.PI/2;grip.position.set(.04,-.88,.34);handProp.add(grip);}else if(item==='tesbih'){handProp=new THREE.Group();for(let i=0;i<11;i++){const a=i/11*Math.PI*2;const bead=new THREE.Mesh(new THREE.SphereGeometry(.045,8,8),mat(0x7b3e24));bead.position.set(.04+Math.cos(a)*.13,-.68+Math.sin(a)*.13,.34);handProp.add(bead);}}else if(item==='pistol'||item==='taggerPlus'){handProp=new THREE.Group();const advanced=item==='taggerPlus';const dark=mat(advanced?0x263746:0x303b42),metal=mat(advanced?0x647d87:0x78858a),accent=mat(advanced?0x2c9b9b:0x367c8b),glow=new THREE.MeshStandardMaterial({color:advanced?0x9affed:0x7deeff,emissive:advanced?0x1c8e7b:0x146a7a,emissiveIntensity:1.5,metalness:.15,roughness:.25});
+    // Deliberately fictional arcade energy tool: layered casing, grip, side cells and glowing emitter.
+    const body=new THREE.Mesh(new THREE.BoxGeometry(advanced?.34:.29,.25,.48),dark);body.position.set(.04,-.55,.34);handProp.add(body);
+    const upper=new THREE.Mesh(new THREE.BoxGeometry(advanced?.29:.25,.095,.39),metal);upper.position.set(.04,-.405,.32);handProp.add(upper);
+    const emitter=new THREE.Mesh(new THREE.CylinderGeometry(advanced?.105:.085,advanced?.105:.085,.10,20),glow);emitter.rotation.x=Math.PI/2;emitter.position.set(.04,-.55,.62);handProp.add(emitter);
+    const rim=new THREE.Mesh(new THREE.TorusGeometry(advanced?.11:.09,.018,8,20),metal);rim.position.set(.04,-.55,.675);handProp.add(rim);
+    const grip=new THREE.Mesh(new THREE.BoxGeometry(.17,.31,.19),dark);grip.position.set(.04,-.80,.20);grip.rotation.x=-.20;handProp.add(grip);
+    const gripPanel=new THREE.Mesh(new THREE.BoxGeometry(.12,.19,.025),accent);gripPanel.position.set(.04,-.79,.095);gripPanel.rotation.x=-.20;handProp.add(gripPanel);
+    for(let i=0;i<(advanced?3:2);i++){const cell=new THREE.Mesh(new THREE.BoxGeometry(.055,.11,.15),i===0?accent:metal);cell.position.set((advanced?.22:.19)+i*.035,-.55,.34-i*.12);handProp.add(cell);}
+    const sight=new THREE.Mesh(new THREE.BoxGeometry(.10,.075,.12),accent);sight.position.set(.04,-.335,.22);handProp.add(sight);
+    if(advanced){const stock=new THREE.Mesh(new THREE.BoxGeometry(.25,.18,.24),dark);stock.position.set(.04,-.55,.04);handProp.add(stock);const topRail=new THREE.Mesh(new THREE.BoxGeometry(.10,.045,.34),metal);topRail.position.set(.04,-.34,.27);handProp.add(topRail);for(let i=0;i<4;i++){const rib=new THREE.Mesh(new THREE.BoxGeometry(.36,.035,.045),metal);rib.position.set(.04,-.68,.22+i*.08);handProp.add(rib);}}
+    }if(handProp)arm2.add(handProp);}
+  handBtn.addEventListener('pointerdown',e=>{e.preventDefault();const available=handOptions.filter(k=>k==='none'||(k==='bat'&&ownedItems.bat)||(k==='tesbih'&&ownedItems.tesbih)||(k==='pistol'&&ownedItems.pistol)||(k==='taggerPlus'&&ownedItems.akProp));handIndex=(handIndex+1)%available.length;refreshHandProp();});refreshHandProp();
   const galleryBtn=document.getElementById('galleryBtn'),galleryPanel=document.getElementById('galleryPanel');galleryBtn.addEventListener('pointerdown',e=>{e.preventDefault();if(Math.hypot(player.position.x-50,player.position.z+11)<11)galleryPanel.style.display='block';});document.getElementById('galleryClose').addEventListener('pointerdown',()=>galleryPanel.style.display='none');
   const galleryCars={tofas:{price:6000,speed:70,name:'TOFAŞ',resale:4500,color:0xd9d9d4,emoji:'🚗'},sahin:{price:7000,speed:80,name:'ŞAHİN',resale:5250,color:0x2468a8,emoji:'🚙'},bmw:{price:9000,speed:90,name:'BMW',resale:6750,color:0x222a31,emoji:'🚘'}};
-  let currentOwnedCar={key:'old',name:'ESKİ ARABA',speed:60,resale:2500,color:0xe7e8e4,emoji:'🚙'};
-  function refreshSellCard(){document.getElementById('ownedCarName').textContent=currentOwnedCar.name;document.getElementById('ownedCarPrice').textContent=currentOwnedCar.resale.toLocaleString('tr-TR')+' TL';document.getElementById('ownedCarImage').textContent=currentOwnedCar.emoji;}
-  galleryPanel.querySelectorAll('[data-car]').forEach(btn=>btn.addEventListener('pointerdown',e=>{e.preventDefault();const key=btn.dataset.car,v=galleryCars[key];if(money<v.price){mission.textContent=v.price+' TL GEREKİYOR';return;}addMoney(-v.price);currentOwnedCar={key,name:v.name,speed:v.speed,resale:v.resale,color:v.color,emoji:v.emoji};car.userData.maxSpeed=v.speed;vanPaint.color.setHex(v.color);
-    vanBody.scale.set(1,v.key==='bmw'?.72:.78,1);vanBody.position.y=v.key==='bmw'?.92:.98;
-    vanCab.scale.set(1,v.key==='bmw'?.68:.72,.82);vanCab.position.y=v.key==='bmw'?1.78:1.86;
-    bonnet.position.y=1.48;car.position.set(50,0,-4);refreshSellCard();mission.textContent=v.name+' SATIN ALINDI · HIZ '+v.speed;galleryPanel.style.display='none';}));
-  document.getElementById('sellCarBtn').addEventListener('pointerdown',e=>{e.preventDefault();if(driving){mission.textContent='SATMAK İÇİN ARABADAN İN';return;}const value=currentOwnedCar.resale;addMoney(value);mission.textContent=currentOwnedCar.name+' '+value.toLocaleString('tr-TR')+' TL’YE SATILDI';currentOwnedCar={key:'old',name:'ESKİ ARABA',speed:60,resale:2500,color:0xe7e8e4,emoji:'🚙'};car.userData.maxSpeed=60;vanPaint.color.setHex(currentOwnedCar.color);vanBody.scale.set(1,1,1);vanBody.position.y=1.05;vanCab.scale.set(1,1,1);vanCab.position.y=2.05;bonnet.position.y=1.63;refreshSellCard();galleryPanel.style.display='none';});
+  // Eski aracın referans değeri 2.500 TL; satış bedeli bunun %75'idir.
+  let currentOwnedCar={key:'old',name:'ESKİ ARABA',speed:60,basePrice:2500,resale:1875,color:0xe7e8e4,emoji:'🚙'};
+  let parkedSaleCount=0;
+  function refreshSellCard(){
+    const card=document.getElementById('ownedCarSell');
+    if(!currentOwnedCar){card.style.display='none';return;}
+    card.style.display='flex';
+    document.getElementById('ownedCarName').textContent=currentOwnedCar.name;
+    document.getElementById('ownedCarPrice').textContent=currentOwnedCar.resale.toLocaleString('tr-TR')+' TL (%75)';
+    document.getElementById('ownedCarImage').textContent=currentOwnedCar.emoji;
+  }
+  function moveSoldCarBesideGallery(){
+    // Satılan aracın bir kopyası galerinin yanındaki satış parkına taşınır.
+    const displayCopy=car.clone(true);
+    displayCopy.visible=true;
+    displayCopy.position.set(65.4,0,-25+parkedSaleCount*5.2);
+    displayCopy.rotation.y=Math.PI/2;
+    displayCopy.scale.setScalar(.78);
+    scene.add(displayCopy);
+    parkedSaleCount++;
+    car.visible=false;
+  }
+  function applyCarAppearance(v){
+    car.visible=true;
+    car.userData.maxSpeed=v.speed;
+    vanPaint.color.setHex(v.color);
+    if(v.key==='bmw'){
+      vanBody.scale.set(1,.72,1);vanBody.position.y=.92;
+      vanCab.scale.set(1,.68,.82);vanCab.position.y=1.78;
+      bonnet.position.y=1.48;
+    }else if(v.key==='old'){
+      vanBody.scale.set(1,1,1);vanBody.position.y=1.05;
+      vanCab.scale.set(1,1,1);vanCab.position.y=2.05;
+      bonnet.position.y=1.63;
+    }else{
+      vanBody.scale.set(1,.78,1);vanBody.position.y=.98;
+      vanCab.scale.set(1,.72,.82);vanCab.position.y=1.86;
+      bonnet.position.y=1.48;
+    }
+  }
+  galleryPanel.querySelectorAll('[data-car]').forEach(btn=>btn.addEventListener('pointerdown',e=>{
+    e.preventDefault();
+    const key=btn.dataset.car,v=galleryCars[key];
+    const tradeValue=currentOwnedCar?currentOwnedCar.resale:0;
+    if(money+tradeValue<v.price){mission.textContent=(v.price-tradeValue)+' TL DAHA GEREKİYOR';return;}
+    // Yeni araç alınırken eski araç %75 bedelle takasa verilir ve galerinin yanına alınır.
+    if(currentOwnedCar){
+      const oldName=currentOwnedCar.name;
+      moveSoldCarBesideGallery();
+      addMoney(tradeValue);
+      mission.textContent=oldName+' TAKASA VERİLDİ · +'+tradeValue.toLocaleString('tr-TR')+' TL';
+    }
+    addMoney(-v.price);
+    currentOwnedCar={key,name:v.name,speed:v.speed,basePrice:v.price,resale:Math.round(v.price*.75),color:v.color,emoji:v.emoji};
+    applyCarAppearance(currentOwnedCar);
+    car.position.set(65.4,0,-18+parkedSaleCount*5.2);car.rotation.y=Math.PI/2;
+    refreshSellCard();
+    mission.textContent=v.name+' SATIN ALINDI · SATIŞ DEĞERİ '+currentOwnedCar.resale.toLocaleString('tr-TR')+' TL';
+    galleryPanel.style.display='none';
+  }));
+  document.getElementById('sellCarBtn').addEventListener('pointerdown',e=>{
+    e.preventDefault();
+    if(driving){mission.textContent='SATMAK İÇİN ARABADAN İN';return;}
+    if(!currentOwnedCar){mission.textContent='SATILACAK ARACIN YOK';return;}
+    const sold=currentOwnedCar,value=sold.resale;
+    moveSoldCarBesideGallery();
+    addMoney(value);
+    mission.textContent=sold.name+' GALERİNİN YANINA BIRAKILDI · +'+value.toLocaleString('tr-TR')+' TL (%75)';
+    currentOwnedCar=null;
+    refreshSellCard();
+    galleryPanel.style.display='none';
+  });
   refreshSellCard();
  document.getElementById('respawnBtn').addEventListener('pointerdown',e=>{e.preventDefault();caught=false;capturePenaltyApplied=false;stopEngineSound();catchOverlay.style.display='none';setHealth(100);setWanted(0);player.position.set(0,0,0);player.visible=true;driving=false;carControls.style.display='none';carDrive.style.display='none';carSpeedEl.style.display='none';joy.style.display='block';jump.style.display='block';});
   document.addEventListener('touchend',e=>{if(e.touches.length<2)pinchStart=null;},{passive:true});
@@ -960,6 +1071,7 @@
    if(driving){
      // Vehicle-like controls: joystick vertical accelerates/brakes; arrows steer gradually.
      const throttle=carThrottle;
+     updateEngineThrottle(throttle);
      const maxCarSpeed=car.userData.maxSpeed||60;const desiredVelocity=throttle>=0?throttle*(maxCarSpeed/7.5):throttle*5;
      carVelocity=THREE.MathUtils.damp(carVelocity,desiredVelocity,throttle===0?1.7:3.2,dt);
      const steering=steerInput || input.x;
@@ -1050,14 +1162,14 @@
    }else{npcSpeech.style.display='none';if(gangSpeechTarget&&clock.elapsedTime>=gangSpeechUntil){gangSpeechTarget=null;speechText='';}}
 
    if(arcadeHitCooldown>0)arcadeHitCooldown=Math.max(0,arcadeHitCooldown-dt);
-   pistolBtn.style.display=gameStarted&&ownedItems.pistol&&!driving?'block':'none';handBtn.style.display=gameStarted&&!driving?'block':'none';const galleryNear=Math.hypot(mover.position.x-50,mover.position.z+11)<11;galleryBtn.style.display=gameStarted&&!driving&&galleryNear?'block':'none';
-   aimMark.style.display=gameStarted&&ownedItems.pistol&&!driving?'block':'none';
+   pistolBtn.style.display=gameStarted&&(ownedItems.pistol||ownedItems.akProp)&&!driving?'block':'none';handBtn.style.display=gameStarted&&!driving?'block':'none';const galleryNear=Math.hypot(mover.position.x-50,mover.position.z+11)<11;galleryBtn.style.display=gameStarted&&!driving&&galleryNear?'block':'none';
+   aimMark.style.display=gameStarted&&(ownedItems.pistol||ownedItems.akProp)&&!driving?'block':'none';
    energyHud.style.display=gameStarted&&ownedItems.pistol&&!driving?'block':'none';
    energyReloadBtn.style.display=gameStarted&&ownedItems.pistol&&!driving?'block':'none';
    nearbyPerson=null;let nearest=Infinity;if(!driving){people.concat(police,kekos).forEach(p=>{if(!p.g.visible||p.respawnAt||p.stunned)return;const d=Math.hypot(player.position.x-p.g.position.x,player.position.z-p.g.position.z);if(d<nearest){nearest=d;nearbyPerson=p;}});}
    if(nearest<7.5){
      talkBtn.style.display=kekos.includes(nearbyPerson)?'none':'block';
-     talkBtn.textContent=police.includes(nearbyPerson)?'ZABITA':(nearbyPerson===kebabSeller?'RÜSTEM USTA':(nearbyPerson===ahmet?'DELİ AHMET':(nearbyPerson===abdurrahman?'ABDURRAHMAN ABİ':(nearbyPerson===gunSeller?'YASAL SİLAHÇI':'KONUŞ'))));
+     talkBtn.textContent=police.includes(nearbyPerson)?'ZABITA':(nearbyPerson===kebabSeller?'RÜSTEM USTA':(nearbyPerson===ahmet?'DELİ AHMET':(nearbyPerson===abdurrahman?'ABDURRAHMAN ABİ':(nearbyPerson===gunSeller?'OYUN EKİPMAN DÜKKÂNI':'KONUŞ'))));
      // Hareket tuşları yalnızca sıradan mahallelilerde görünür. Deli Ahmet ve Rüstem Usta'dan para alınmaz.
      if((police.includes(nearbyPerson)||kekos.includes(nearbyPerson)||(nearbyPerson!==kebabSeller && nearbyPerson!==ahmet && nearbyPerson!==abdurrahman && nearbyPerson!==gunSeller)) && nearest<6.2){
        gestureTarget=nearbyPerson;actionControls.style.display='flex';slapBtn.style.display='block';
@@ -1071,6 +1183,7 @@
    if(distToMarket<5)completeMission('market',100);
    if(nearbyPerson && nearest<7.5 && dialog.style.display==='block' && nearbyPerson!==kebabSeller && nearbyPerson!==ahmet && nearbyPerson!==abdurrahman && nearbyPerson!==gunSeller)completeMission('talk',50);
    if(distToPark<8)completeMission('park',75);
+   if(Math.hypot(mover.position.x-busTerminal.position.x,mover.position.z-busTerminal.position.z)<19)completeMission('otogar',100);
    if(driving)completeMission('car',100);
    if(nearbyPerson===kebabSeller && nearest<6.2 && dialog.style.display==='block')completeMission('kebab',125);
    shopBtn.style.display=gameStarted&&distToMarket<7?'block':'none';const secondMarketDistance=Math.hypot(mover.position.x-secondMarket.position.x,mover.position.z-(secondMarket.position.z+3));secondMarketBtn.style.display=gameStarted&&!driving&&!caught&&secondMarketDistance<7&&(ownedItems.pistol||ownedItems.akProp)&&!secondMarketBusy&&secondMarketCooldown<=clock.elapsedTime?'block':'none';
@@ -1109,7 +1222,16 @@
  // Yeni bölgeleri ana mahalleye bağlayan asfalt yol.
  box(0,.035,-45,154,.07,9,0x55585b);box(0,.08,-45,154,.02,3.2,0x686b6d);
  for(let x=-72;x<75;x+=9)box(x,.095,-45,.18,.025,3.1,0xf5e7a0);
- // Yeni genişletilmiş mahalle: hastane ve okul (dekoratif, çarpışma sınırlarıyla).
+ // ADANA OTOGARI: açık peronlu terminal binası, otobüs cepleri ve tabela.
+ const busTerminal=new THREE.Group();scene.add(busTerminal);busTerminal.position.set(54,0,48);
+ const terminalMat=detailMat(0xd8d4c8),terminalBlue=detailMat(0x315d78),terminalGlass=new THREE.MeshStandardMaterial({color:0x8fc1d0,roughness:.24,transparent:true,opacity:.72});
+ const terminalBase=new THREE.Mesh(new THREE.BoxGeometry(30,6.5,12),terminalMat);terminalBase.position.set(0,3.25,0);terminalBase.castShadow=true;busTerminal.add(terminalBase);
+ const terminalRoof=new THREE.Mesh(new THREE.BoxGeometry(32,.55,14),terminalBlue);terminalRoof.position.set(0,6.7,0);terminalRoof.castShadow=true;busTerminal.add(terminalRoof);
+ for(let x=-12;x<=12;x+=6){const win=new THREE.Mesh(new THREE.BoxGeometry(5,2.6,.12),terminalGlass);win.position.set(x,3.7,6.08);busTerminal.add(win);const pillar=new THREE.Mesh(new THREE.BoxGeometry(.35,5.7,.35),detailMat(0xeee8dc));pillar.position.set(x+2.7,2.85,6.15);busTerminal.add(pillar);}
+ const terminalSignCanvas=document.createElement('canvas');terminalSignCanvas.width=768;terminalSignCanvas.height=160;const tsc=terminalSignCanvas.getContext('2d');tsc.fillStyle='#244c66';tsc.fillRect(0,0,768,160);tsc.fillStyle='#fff';tsc.font='bold 82px Arial';tsc.textAlign='center';tsc.textBaseline='middle';tsc.fillText('ADANA OTOGARI',384,82);const terminalTex=new THREE.CanvasTexture(terminalSignCanvas);const terminalSign=new THREE.Mesh(new THREE.PlaneGeometry(18,3.8),new THREE.MeshBasicMaterial({map:terminalTex}));terminalSign.position.set(0,5.1,6.18);busTerminal.add(terminalSign);
+ for(let i=0;i<3;i++){const bay=box(54-9+i*9,.09,58,7,.12,8,0x55595d);const stripe=box(54-9+i*9,.17,54.2,5,.025,.18,0xf1d36a);}
+ solidRects.push({minX:38.5,maxX:69.5,minZ:41.5,maxZ:54.5});
+  // Yeni genişletilmiş mahalle: hastane ve okul (dekoratif, çarpışma sınırlarıyla).
  function addPublicBuilding(name,x,z,wallColor,accentColor){
    const g=new THREE.Group();scene.add(g);g.position.set(x,0,z);
    const wall=new THREE.MeshStandardMaterial({color:wallColor,roughness:.82}),accent=new THREE.MeshStandardMaterial({color:accentColor,roughness:.7}),glass=new THREE.MeshStandardMaterial({color:0x8ec4d7,roughness:.25,metalness:.08});
