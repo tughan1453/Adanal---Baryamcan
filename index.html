@@ -189,13 +189,13 @@
  const requestLandscape=()=>{try{if(screen.orientation&&screen.orientation.lock)screen.orientation.lock('landscape').catch(()=>{});}catch(e){}};
  document.addEventListener('pointerdown',requestLandscape,{once:true});
  const renderer=new THREE.WebGLRenderer({canvas,antialias:true});
- renderer.setPixelRatio(Math.min(devicePixelRatio,1.35));
+ renderer.setPixelRatio(Math.min(devicePixelRatio,1.0));
  renderer.setSize(innerWidth,innerHeight);
  renderer.outputColorSpace=THREE.SRGBColorSpace;
  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.04;
  renderer.shadowMap.enabled=true;
- renderer.shadowMap.type=THREE.PCFSoftShadowMap;
- renderer.shadowMap.autoUpdate=true;
+ renderer.shadowMap.type=THREE.BasicShadowMap;
+ renderer.shadowMap.autoUpdate=false;
  renderer.physicallyCorrectLights=true;
  renderer.info.autoReset=true;
  const scene=new THREE.Scene(); scene.background=new THREE.Color(0x91d5f0);
@@ -206,7 +206,7 @@
  const sky=new THREE.Mesh(skyGeo,skyMat);sky.renderOrder=-100;scene.add(sky);
  const camera=new THREE.PerspectiveCamera(62,innerWidth/innerHeight,.1,230);
  const hemi=new THREE.HemisphereLight(0xdcecff,0x77624b,1.45);scene.add(hemi);
- const sun=new THREE.DirectionalLight(0xfff1dc,2.0);sun.position.set(-15,25,12);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.camera.left=-65;sun.shadow.camera.right=65;sun.shadow.camera.top=65;sun.shadow.camera.bottom=-65;sun.shadow.bias=-0.00018;sun.shadow.normalBias=0.025;sun.shadow.radius=3;scene.add(sun);
+ const sun=new THREE.DirectionalLight(0xfff1dc,2.0);sun.position.set(-15,25,12);sun.castShadow=true;sun.shadow.mapSize.set(512,512);sun.shadow.camera.left=-65;sun.shadow.camera.right=65;sun.shadow.camera.top=65;sun.shadow.camera.bottom=-65;sun.shadow.bias=-0.00018;sun.shadow.normalBias=0.025;sun.shadow.radius=3;scene.add(sun);
  // Procedural surface maps: fine grain, plaster pores, asphalt aggregate and grass variation.
  function makeNoiseTexture(kind){
    const cv=document.createElement('canvas');cv.width=cv.height=256;const cx=cv.getContext('2d');
@@ -879,8 +879,8 @@
      mission.textContent='Arabaya yaklaşınca ARABA düğmesine bas';
    }
  });
- let cameraYaw=0, cameraPitch=0, cameraPointer=null, lastPointerX=0, lastPointerY=0;
- let cameraDistance=12;
+ let cameraYaw=0, cameraPitch=-.10, cameraPointer=null, lastPointerX=0, lastPointerY=0;
+ let cameraDistance=10.5;
  const zoomInBtn=document.getElementById('zoomIn'), zoomOutBtn=document.getElementById('zoomOut');
  function changeZoom(amount){cameraDistance=Math.max(6,Math.min(22,cameraDistance+amount));}
  zoomInBtn.addEventListener('pointerdown',e=>{e.preventDefault();changeZoom(-1.2);});
@@ -1030,10 +1030,7 @@
  document.getElementById('respawnBtn').addEventListener('pointerdown',e=>{e.preventDefault();caught=false;capturePenaltyApplied=false;stopEngineSound();catchOverlay.style.display='none';setHealth(100);setWanted(0);player.position.set(0,0,0);player.visible=true;driving=false;carControls.style.display='none';carDrive.style.display='none';carSpeedEl.style.display='none';joy.style.display='block';jump.style.display='block';});
   document.addEventListener('touchend',e=>{if(e.touches.length<2)pinchStart=null;},{passive:true});
  addEventListener('wheel',e=>{changeZoom(e.deltaY>0?1:-1);},{passive:true});
- addEventListener('pointerdown',e=>{if(e.clientX>innerWidth*.52 && !['BUTTON'].includes(e.target.tagName) && !['joy','talkbtn','shopbtn','kebabBuy','money','mission','help','startBtn'].includes(e.target.id)){cameraPointer=e.pointerId;lastPointerX=e.clientX;lastPointerY=e.clientY;}});
- addEventListener('pointermove',e=>{if(cameraPointer===e.pointerId){const dx=e.clientX-lastPointerX,dy=e.clientY-lastPointerY;cameraYaw-=dx*.008;cameraPitch=THREE.MathUtils.clamp(cameraPitch-dy*.006,-.48,.62);lastPointerX=e.clientX;lastPointerY=e.clientY;}});
- addEventListener('pointerup',e=>{if(cameraPointer===e.pointerId)cameraPointer=null;});
- addEventListener('pointercancel',e=>{if(cameraPointer===e.pointerId)cameraPointer=null;});
+ // Kamera sürükleme ile dönmez; sabit takip açısı kullanılır.
  const shopPanel=document.getElementById('shopPanel');
  document.querySelectorAll('#shopItems button').forEach(b=>b.addEventListener('pointerdown',e=>{e.preventDefault();const price=Number(b.dataset.price),item=b.dataset.item;if(money>=price){if(item==='Beyzbol sopası'&&ownedItems.bat||item==='Tesbih'&&ownedItems.tesbih){mission.textContent='ZATEN SAHİPSİN!';return;}addMoney(-price);if(item==='Beyzbol sopası'){ownedItems.bat=true;mission.textContent='SOPAN VAR';}else if(item==='Tesbih'){ownedItems.tesbih=true;mission.textContent='TESBİHİN VAR';}else {if(item==='Çekirdek')hunger=Math.min(100,hunger+10);if(item==='Ekmek')hunger=Math.min(100,hunger+20);if(item==='Kola')thirst=Math.min(100,thirst+10);if(item==='Su')thirst=Math.min(100,thirst+20);updateNeeds();mission.textContent=item.toUpperCase()+' ALDIN! -'+price+' TL';}}else{mission.textContent='YETERLİ PARAN YOK! '+price+' TL GEREKİYOR';}}));
  shopBtn.addEventListener('pointerdown',e=>{e.preventDefault();shopPanel.style.display='block';});
@@ -1213,9 +1210,10 @@
    }
     roadsideWalkers.forEach((p,i)=>{const t=clock.elapsedTime*.55+p.phase;if(p.axis==='x'){p.g.position.x=p.x+Math.sin(t)*p.range;p.g.position.z=p.z;p.g.rotation.y=Math.cos(t)>0?Math.PI/2:-Math.PI/2;}else{p.g.position.x=p.x;p.g.position.z=p.z+Math.sin(t)*p.range;p.g.rotation.y=Math.cos(t)>0?0:Math.PI;}const swing=Math.sin(t*5)*.3;p.g.userData.limbs.forEach((l,j)=>l.rotation.x=swing*(j%2?1:-1));});
     const target=new THREE.Vector3(mover.position.x,driving?2.1:1.8,mover.position.z);
+   const followYaw=Math.PI; // Kamera yönü sabit; karakter döndüğünde görüş açısı dönmez.
    const horizontalDistance=cameraDistance*Math.cos(cameraPitch);
-   const desired=new THREE.Vector3(mover.position.x+Math.sin(cameraYaw)*horizontalDistance,cameraDistance*.683+Math.sin(cameraPitch)*cameraDistance,mover.position.z+Math.cos(cameraYaw)*horizontalDistance);
-   camera.position.lerp(desired,1-Math.pow(.001,dt));camera.lookAt(target);
+   const desired=new THREE.Vector3(mover.position.x+Math.sin(followYaw)*horizontalDistance,cameraDistance*.62+Math.sin(cameraPitch)*cameraDistance,mover.position.z+Math.cos(followYaw)*horizontalDistance);
+   camera.position.copy(desired);camera.lookAt(target);
    renderer.render(scene,camera);
  }
 
